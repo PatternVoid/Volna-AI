@@ -1,0 +1,17 @@
+{
+  "tool": {
+    "name": "check_stock",
+    "description": "Check stock by product, site and batch.",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "product": {"type": "string"},
+        "site": {"type": "string"},
+        "batch": {"type": "string"}
+      },
+      "required": ["product", "site", "batch"],
+      "additionalProperties": false
+    }
+  },
+  "text": "Check stock for each triple. Submit all requests in order. product T62 site ST40 batch GKJ83, product P73 site OX41 batch UTR25, product C29 site NR54 batch GHC72, product X38 site TK91 batch QVD67."
+}

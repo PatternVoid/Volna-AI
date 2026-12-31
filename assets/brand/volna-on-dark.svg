@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="276" height="64" viewBox="0 0 276 64">
+<title>Volna AI</title>
+<defs><linearGradient id="surf" x2="1" y2=".8"><stop stop-color="#80ffdf"/><stop offset=".5" stop-color="#28dfff"/><stop offset="1" stop-color="#8793ff"/></linearGradient></defs>
+<path d="M8 28C19 28 20 14 32 14S45 28 56 28M8 39C19 39 20 25 32 25S45 39 56 39M8 50C19 50 20 36 32 36S45 50 56 50" fill="none" stroke="url(#surf)" stroke-linecap="round" stroke-width="5"/><text x="73" y="51" font-family="Arial, Helvetica, sans-serif" font-size="53" letter-spacing="-2.6" font-weight="bold" fill="#f6fbff">Volna<tspan dx="12" fill="url(#surf)">AI</tspan></text>
+</svg>

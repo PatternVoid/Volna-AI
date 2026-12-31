@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Volna model comparison · Apple M4 Max</title><style>
+:root { color-scheme:light; --ink:#132b43; --muted:#51667b; --line:#d8e2eb; --green:#006758; --amber:#8c400d }
+* { box-sizing:border-box }
+body { margin:0; background:#f0f5fa; color:var(--ink); font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+       font-variant-numeric:tabular-nums; -webkit-print-color-adjust:exact; print-color-adjust:exact }
+main { margin:clamp(0px,3vw,42px) auto; background:white; max-width:1120px; padding:26px clamp(18px,4vw,46px);
+       border:1px solid var(--line); border-radius:22px }
+header, .brand, .summary, .status, .legend { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+header, .summary { justify-content:space-between }
+header { padding-bottom:19px; border-bottom:1px solid var(--line) }
+.brand { font-size:21px; font-weight:720; letter-spacing:-.6px }
+.brand span { border-left:1px solid var(--line); padding-left:12px; font-size:15px; color:var(--muted); font-weight:530; letter-spacing:0 }
+.model, footer, .kicker { color:var(--muted); font-size:13px }
+.model, .kicker { font-weight:600 }
+h1,h2,p,figure,ul { margin:0 }
+h1 { font-size:clamp(32px,4vw,44px); line-height:1.14; letter-spacing:-.045em; margin:4px 0 8px }
+h2 { font-size:19px; letter-spacing:-.5px; font-weight:650; margin-bottom:5px }
+.summary { padding:22px 0 18px }
+.summary p, figcaption, .legend, .note { color:var(--muted); font-size:14px }
+.score { text-align:right; color:var(--green); font-weight:650; font-size:14px }
+.score strong { display:block; font-size:clamp(37px,5vw,53px); letter-spacing:-.045em; line-height:1.12 }
+.score.neutral { color:var(--ink) }
+.status { color:var(--muted); font-size:13px; gap:8px 22px }
+.ok, .bad { display:inline-block; font-weight:650; color:var(--green); background:#def5ed; border-radius:7px; padding:6px 11px }
+.bad, .warn { color:var(--amber); background:#fff2de }
+.warn { font-size:14px; padding:10px 14px 10px 30px; border-radius:8px; margin-top:14px }
+.pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:34px; margin:24px 0 }
+figure, section, table, footer { break-inside:avoid }
+.chart { display:block; width:100%; margin-top:10px; overflow:visible }
+.empty { background:#f3f7fb; border-radius:10px; color:var(--muted); padding:24px; margin-top:16px }
+.legend { gap:14px; font-size:13px; font-weight:600 }
+.legend svg { vertical-align:middle; margin-right:5px }
+table { width:100%; border-collapse:collapse; text-align:right; font-size:14px }
+td,th { padding:7px 6px; border-bottom:1px solid #e6ecf2 }
+thead th { border-bottom:1px solid #c6d4e2; font-size:13px; font-weight:650 }
+th:first-child { text-align:left; padding-left:0 }
+td:last-child,th:last-child { padding-right:0 }
+tbody th, .na { color:var(--muted); font-weight:400 }
+.note { background:#f3f7fb; padding:14px 18px; border-radius:10px; font-size:13px }
+.note p+p { margin-top:6px }
+footer { margin-top:16px; display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:12px }
+code { font:inherit; font-family:ui-monospace,monospace }
+@media screen and (max-width:900px) {
+  main { margin:0; border:none; border-radius:0 }
+  .pair { gap:18px }
+  td, th { font-size:13px; padding:7px 3px }
+}
+@media screen and (max-width:760px) {
+  .pair { grid-template-columns:minmax(0,1fr); gap:24px }
+  .chart { max-width:520px }
+  main { max-width:600px }
+}
+@media screen and (max-width:540px) {
+  .score { text-align:left; display:flex; align-items:center; gap:12px }
+  .summary { gap:14px }
+  .brand span,.model { font-size:13px }
+  td, th { padding:7px 2px; font-size:clamp(11px,3.2vw,14px) }
+  .legend { gap:9px }
+  .note { padding:12px }
+}
+@page { margin:11mm }
+@media print {
+  main { border:none; padding:0; margin:0 }
+  body { background:white }
+  h1 { font-size:29px }
+  h2 { font-size:15px }
+  .score strong { font-size:34px }
+  .summary, header { padding:8px 0 }
+  .pair { gap:16px; margin:14px 0 }
+  td, th, thead th { padding:4px 2px; font-size:10px }
+  .note, .warn, .legend, figcaption, .model, .summary p, .status, footer { font-size:10px }
+}
+
+.scroll { overflow-x:auto; margin-bottom:20px }
+.scroll table { min-width:830px; break-inside:auto; white-space:nowrap }
+.scroll tbody { break-inside:avoid }
+.scroll .group th { border:none; padding:18px 0 5px; white-space:normal }
+.group .status { gap:6px 12px; background:#f0f5fa; border-radius:8px; padding:10px 12px }
+.group a { color:#174da2; font-size:14px; font-weight:650; text-underline-offset:3px }
+.group .ok, .group .bad { padding:3px 7px; margin-left:auto }
+.scroll .mode { font-weight:650; padding-left:8px }
+.scroll td:last-child { padding-right:8px }
+@media print {
+  .scroll { overflow:visible }
+  .scroll table { min-width:0; font-size:10px }
+  .group .status, .group a { font-size:10px }
+  .scroll .group th { padding-top:8px }
+}
+</style></head>
+<body><main>
+<header><div class="brand"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+<rect width="40" height="40" rx="13" fill="#1559d5"/>
+<g stroke-width="2.9" stroke-linecap="round" fill="none">
+<path d="M7 17C14 17 13 8 20 8S26 17 33 17" stroke="#96f4f5"/>
+<path d="M7 24C14 24 13 15 20 15S26 24 33 24" stroke="white"/>
+<path d="M7 31C14 31 13 22 20 22S26 31 33 31" stroke="#96d6ff"/>
+</g></svg> Volna <span>Model comparison</span></div>
+<div class="model">Text only · Russian and English</div></header>
+<div class="summary"><div><div class="kicker">MacBook Pro · 36 GiB memory</div>
+<h1>Apple M4 Max</h1>
+<p>Select a model to see its timing details and GPU temperature charts.</p></div></div>
+<div class="scroll" role="region" aria-label="Model results" tabindex="0">
+<table aria-label="Decode speed, GPU temperatures and token agreement">
+<thead><tr><th scope="col">Mode</th><th scope="col">Tok/s</th><th scope="col">RU</th><th scope="col">EN</th><th scope="col">vs. Original</th><th scope="col">Start °C</th><th scope="col">End °C</th><th scope="col">Peak °C</th><th scope="col">GPU W</th><th scope="col">Thermal</th><th scope="col">Exact</th></tr></thead><tbody><tr class="group"><th scope="rowgroup" colspan="11"><div class="status"><a href="text-original/report.html">LFM3-1.7B-QAD-Q4_0 · Stock weights</a><span>Standard · AC power</span><span class="ok">Token IDs matched</span></div></th></tr><tr><th class="mode" scope="row" style="color:#536882">Original</th><td>216.7</td><td>216.9</td><td>216.6</td><td><span class="na" aria-label="Unavailable">—</span></td><td><span class="na" aria-label="Unavailable">—</span></td><td>68.7</td><td>74.3</td><td>21.57</td><td>Nominal</td><td>24/24</td></tr><tr><th class="mode" scope="row" style="color:#195bcd">Fast</th><td>313.3</td><td>297.1</td><td>331.4</td><td>1.45×</td><td>52.6</td><td>76.3</td><td>79.0</td><td>30.52</td><td>Nominal</td><td>24/24</td></tr><tr><th class="mode" scope="row" style="color:#007563">Flow</th><td>329.1</td><td>309.6</td><td>351.2</td><td>1.52×</td><td>54.9</td><td>77.1</td><td>78.0</td><td>31.09</td><td>Nominal</td><td>24/24</td></tr></tbody><tbody><tr class="group"><th scope="rowgroup" colspan="11"><div class="status"><a href="vl-original/report.html">LFM3-VL-2B-QAD-Q4_0 · Stock weights</a><span>Standard · AC power</span><span class="ok">Token IDs matched</span></div></th></tr><tr><th class="mode" scope="row" style="color:#536882">Original</th><td>215.9</td><td>216.2</td><td>215.5</td><td><span class="na" aria-label="Unavailable">—</span></td><td>59.8</td><td>76.6</td><td>78.8</td><td>22.27</td><td>Nominal</td><td>24/24</td></tr><tr><th class="mode" scope="row" style="color:#195bcd">Fast</th><td>281.2</td><td>266.8</td><td>297.6</td><td>1.30×</td><td><span class="na" aria-label="Unavailable">—</span></td><td>83.5</td><td>85.1</td><td>31.20</td><td>Nominal</td><td>24/24</td></tr><tr><th class="mode" scope="row" style="color:#007563">Flow</th><td>295.6</td><td>280.3</td><td>313.1</td><td>1.37×</td><td>61.1</td><td>83.9</td><td>84.8</td><td>31.67</td><td>Nominal</td><td>24/24</td></tr></tbody><tbody><tr class="group"><th scope="rowgroup" colspan="11"><div class="status"><a href="omni-original/report.html">LFM3-Omni-2B-Q4_0 · Stock weights</a><span>Standard · AC power</span><span class="ok">Token IDs matched</span></div></th></tr><tr><th class="mode" scope="row" style="color:#536882">Original</th><td>215.7</td><td>215.5</td><td>216.0</td><td><span class="na" aria-label="Unavailable">—</span></td><td>59.0</td><td>75.4</td><td>75.8</td><td>22.26</td><td>Nominal</td><td>24/24</td></tr><tr><th class="mode" scope="row" style="color:#195bcd">Fusion</th><td>228.5</td><td>210.5</td><td>249.6</td><td>1.06×</td><td>59.4</td><td>78.3</td><td>79.8</td><td>24.94</td><td>Nominal</td><td>24/24</td></tr><tr><th class="mode" scope="row" style="color:#007563">Spark</th><td>237.1</td><td>216.7</td><td>261.4</td><td>1.10×</td><td>59.8</td><td>78.5</td><td>79.8</td><td>24.93</td><td>Nominal</td><td>24/24</td></tr></tbody></table></div>
+<div class="note"><p>Decode speed covers all tokens after the first one in each reply. RU and EN show tokens per second.
+Original generates one token at a time with the same model and weights. Each ratio uses this baseline. A token mismatch hides the ratios for that run.</p>
+<p>GPU temperature shows the average start and end readings and the highest observed sample.
+Thermal shows the highest macOS thermal state. Dashes indicate unavailable or inapplicable values.</p></div>
+<footer><span>Volna · Mac benchmark</span><span>Offline report</span></footer>
+</main></body></html>

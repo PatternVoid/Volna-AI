@@ -1,0 +1,1538 @@
+{
+  "summary": {
+    "protocol": "volna-mac-v1",
+    "model": "LFM3-1.7B-QAD-Q4_0",
+    "suite": "standard",
+    "hardware": {
+      "chip": "Apple M4 Max",
+      "device": "MacBook Pro",
+      "gpu_cores": 32,
+      "ram_gb": 36,
+      "macos": 27
+    },
+    "power": "ac",
+    "low_power": false,
+    "runs": [
+      {
+        "mode": "greedy",
+        "responses": 24,
+        "matches": 24,
+        "tokens": 4608,
+        "tps": 223.1,
+        "ru_tps": 223.16,
+        "en_tps": 223.04,
+        "ttft_ms": 52.21,
+        "wall_ms": 909.01,
+        "temp_start_c": null,
+        "temp_end_c": 77.55,
+        "temp_peak_c": 83.8,
+        "thermal_max": 0,
+        "gpu_watts": 22.96,
+        "joules_1k": 115.06,
+        "gpu_top_pct": 98.21
+      },
+      {
+        "mode": "fast",
+        "responses": 24,
+        "matches": 24,
+        "tokens": 4608,
+        "tps": 323.46,
+        "ru_tps": 306.43,
+        "en_tps": 342.5,
+        "ttft_ms": 53.14,
+        "wall_ms": 644.14,
+        "temp_start_c": 61.9,
+        "temp_end_c": 85.58,
+        "temp_peak_c": 88.7,
+        "thermal_max": 0,
+        "gpu_watts": 32.23,
+        "joules_1k": 117.12,
+        "gpu_top_pct": 97.37
+      },
+      {
+        "mode": "flow",
+        "responses": 24,
+        "matches": 24,
+        "tokens": 4608,
+        "tps": 340.65,
+        "ru_tps": 321.49,
+        "en_tps": 362.24,
+        "ttft_ms": 53.14,
+        "wall_ms": 614.34,
+        "temp_start_c": 62.6,
+        "temp_end_c": 87.07,
+        "temp_peak_c": 88.05,
+        "thermal_max": 0,
+        "gpu_watts": 33.1,
+        "joules_1k": 115.06,
+        "gpu_top_pct": 97.51
+      }
+    ]
+  },
+  "temperatures": {
+    "greedy": [
+      [
+        null,
+        59.5,
+        62.25,
+        63.55,
+        64.6,
+        65.9,
+        66.55,
+        67.35,
+        68.15,
+        69.15,
+        69.95,
+        70.55,
+        71.3
+      ],
+      [
+        67.0,
+        73.5,
+        76.65,
+        77.3,
+        78.3,
+        79.15,
+        79.85,
+        80.7,
+        81.55,
+        81.85,
+        82.55,
+        83.15,
+        83.8
+      ]
+    ],
+    "fast": [
+      [
+        57.9,
+        57.9,
+        71.2,
+        74.8,
+        74.8,
+        76.2,
+        77.9,
+        79.85,
+        79.85,
+        79.75,
+        81.15,
+        82.45,
+        82.45
+      ],
+      [
+        65.9,
+        78.5,
+        78.5,
+        81.85,
+        83.85,
+        84.95,
+        84.85,
+        86.55,
+        87.05,
+        87.05,
+        87.6,
+        88.7,
+        88.7
+      ]
+    ],
+    "flow": [
+      [
+        61.3,
+        73.7,
+        73.7,
+        77.9,
+        77.9,
+        80.15,
+        80.65,
+        82.8,
+        82.8,
+        83.1,
+        85.3,
+        86.15,
+        86.1
+      ],
+      [
+        63.9,
+        76.85,
+        76.85,
+        80.7,
+        83.3,
+        83.3,
+        83.2,
+        85.4,
+        85.4,
+        85.4,
+        86.5,
+        86.5,
+        88.05
+      ]
+    ]
+  },
+  "blocks": [
+    {
+      "mode": "greedy",
+      "rows": [
+        {
+          "case": "ru_0",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "e91dae55a38b0a2fc55ceef9c807b2340b0115a37e4392153771b9b137b9ad04",
+          "ttft_ms": 55.014208999998345,
+          "wall_ms": 910.8557919999996,
+          "decode_ms": 855.121583,
+          "sensors": {
+            "temp": 59.5,
+            "channels": 44,
+            "fan_rpm": 1398,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_0",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "ecc70361be08f5047905042e2e2e511aa6a1d10e26cfaaf2d287c5e503fa1027",
+          "ttft_ms": 45.46349999999874,
+          "wall_ms": 907.8511670000005,
+          "decode_ms": 861.6259580000001,
+          "sensors": {
+            "temp": 62.25,
+            "channels": 44,
+            "fan_rpm": 1399,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_1",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "ed5874f0e0e4fa836a3c21b700dd643c5398ba8a69cd3edd2cd7427d5bd2039a",
+          "ttft_ms": 50.23916699999874,
+          "wall_ms": 915.4807080000005,
+          "decode_ms": 864.508375,
+          "sensors": {
+            "temp": 63.55,
+            "channels": 44,
+            "fan_rpm": 1414,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_1",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "26fcb49ccd118c842aa21541cbd34131b5f3a8f5e5b129e72aa0e6f4bd340a11",
+          "ttft_ms": 34.12508200000213,
+          "wall_ms": 902.9902080000021,
+          "decode_ms": 868.248125,
+          "sensors": {
+            "temp": 64.6,
+            "channels": 44,
+            "fan_rpm": 1401,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_2",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "85de3d16d3057eb5d8ba76bae8c577bd0654b067d8865e72fcf09bf39e6910c1",
+          "ttft_ms": 72.16020899999874,
+          "wall_ms": 928.5234999999972,
+          "decode_ms": 855.673708,
+          "sensors": {
+            "temp": 65.9,
+            "channels": 44,
+            "fan_rpm": 1400,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_2",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "c8ca519df0d4f2f2a1c6f3524d9229bbde9379f57997c40bfdfaef6675a7f872",
+          "ttft_ms": 53.0923339999989,
+          "wall_ms": 913.6354169999983,
+          "decode_ms": 859.8895409999999,
+          "sensors": {
+            "temp": 66.55,
+            "channels": 44,
+            "fan_rpm": 1402,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_3",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "c55a31358ef7af0dd38c74fa1b1550a503f30a7adc79e5793b5ce19841900cd1",
+          "ttft_ms": 52.94245799999874,
+          "wall_ms": 916.7860829999981,
+          "decode_ms": 863.20575,
+          "sensors": {
+            "temp": 67.35,
+            "channels": 44,
+            "fan_rpm": 1407,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_3",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "08a286ab8d2e0e00f10fc1b2cbfebbdae3d0e9d652851ede39b395ecead54dbf",
+          "ttft_ms": 45.86079200000229,
+          "wall_ms": 900.5515410000022,
+          "decode_ms": 854.043958,
+          "sensors": {
+            "temp": 68.15,
+            "channels": 44,
+            "fan_rpm": 1395,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_4",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "108a1a9e9d9b67e76f7d54593ccd40315eeb144d6507a167f4c311ce194c77de",
+          "ttft_ms": 42.30433399999874,
+          "wall_ms": 896.9668330000004,
+          "decode_ms": 853.963625,
+          "sensors": {
+            "temp": 69.15,
+            "channels": 44,
+            "fan_rpm": 1402,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_4",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "2b6c4bc8906f786ca99e2f27a4a5b8e9d287d3746c2e2180c7f8e45cb2632501",
+          "ttft_ms": 51.75812500000253,
+          "wall_ms": 915.6814170000018,
+          "decode_ms": 863.223542,
+          "sensors": {
+            "temp": 69.95,
+            "channels": 44,
+            "fan_rpm": 1397,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_5",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "028bf7e1c2b0023e921378f563bdec6f12de21b7dadb1698c6704e09c248b402",
+          "ttft_ms": 51.453124999998735,
+          "wall_ms": 910.9549579999978,
+          "decode_ms": 858.866166,
+          "sensors": {
+            "temp": 70.55,
+            "channels": 44,
+            "fan_rpm": 1407,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_5",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "8549875208fd4ccebba0f46f5d798bef9ecd904ce14c2e67a79626d7373713c7",
+          "ttft_ms": 68.2121670000023,
+          "wall_ms": 926.4225420000009,
+          "decode_ms": 857.5347079999999,
+          "sensors": {
+            "temp": 71.3,
+            "channels": 44,
+            "fan_rpm": 1409,
+            "thermal": 0,
+            "low": false
+          }
+        }
+      ],
+      "start": {
+        "temp": null,
+        "channels": 0,
+        "fan_rpm": 1406,
+        "thermal": 0,
+        "low": false
+      },
+      "supply": [
+        "ac",
+        "ac"
+      ],
+      "counters": {
+        "seconds": 11.589787333330605,
+        "joules": 256.2000027,
+        "top_pct": 98.25989524458534
+      },
+      "metal": {
+        "gpu": "Apple M4 Max",
+        "gpu_layers": 25,
+        "total_layers": 25,
+        "gpu_verified": true,
+        "dflash": false,
+        "feature_transport": null,
+        "draft_vocab": null,
+        "tree_attention_groups": [],
+        "metal_log": true,
+        "kernels": []
+      }
+    },
+    {
+      "mode": "fast",
+      "rows": [
+        {
+          "case": "ru_0",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "e91dae55a38b0a2fc55ceef9c807b2340b0115a37e4392153771b9b137b9ad04",
+          "ttft_ms": 52.66362500000568,
+          "wall_ms": 597.3577500000005,
+          "decode_ms": 544.104958,
+          "sensors": {
+            "temp": 57.9,
+            "channels": 44,
+            "fan_rpm": 1418,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_0",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "ecc70361be08f5047905042e2e2e511aa6a1d10e26cfaaf2d287c5e503fa1027",
+          "ttft_ms": 48.263084000002216,
+          "wall_ms": 574.7658750000041,
+          "decode_ms": 525.944583,
+          "sensors": {
+            "temp": 71.2,
+            "channels": 44,
+            "fan_rpm": 1422,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_1",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "ed5874f0e0e4fa836a3c21b700dd643c5398ba8a69cd3edd2cd7427d5bd2039a",
+          "ttft_ms": 53.116167000002214,
+          "wall_ms": 678.8082919999994,
+          "decode_ms": 625.130709,
+          "sensors": {
+            "temp": 74.8,
+            "channels": 44,
+            "fan_rpm": 1413,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_1",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "26fcb49ccd118c842aa21541cbd34131b5f3a8f5e5b129e72aa0e6f4bd340a11",
+          "ttft_ms": 41.16141599999874,
+          "wall_ms": 468.34641699999935,
+          "decode_ms": 426.768834,
+          "sensors": {
+            "temp": 74.8,
+            "channels": 44,
+            "fan_rpm": 1409,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_2",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "85de3d16d3057eb5d8ba76bae8c577bd0654b067d8865e72fcf09bf39e6910c1",
+          "ttft_ms": 69.23608299999874,
+          "wall_ms": 583.2006669999998,
+          "decode_ms": 513.4265419999999,
+          "sensors": {
+            "temp": 76.2,
+            "channels": 44,
+            "fan_rpm": 1405,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_2",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "c8ca519df0d4f2f2a1c6f3524d9229bbde9379f57997c40bfdfaef6675a7f872",
+          "ttft_ms": 49.968084000002214,
+          "wall_ms": 623.8378749999995,
+          "decode_ms": 573.3600829999999,
+          "sensors": {
+            "temp": 77.9,
+            "channels": 44,
+            "fan_rpm": 1404,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_3",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "c55a31358ef7af0dd38c74fa1b1550a503f30a7adc79e5793b5ce19841900cd1",
+          "ttft_ms": 53.09125000000568,
+          "wall_ms": 900.9357080000058,
+          "decode_ms": 847.259166,
+          "sensors": {
+            "temp": 79.85,
+            "channels": 44,
+            "fan_rpm": 1402,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_3",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "08a286ab8d2e0e00f10fc1b2cbfebbdae3d0e9d652851ede39b395ecead54dbf",
+          "ttft_ms": 42.68350000000237,
+          "wall_ms": 530.6884580000002,
+          "decode_ms": 487.564625,
+          "sensors": {
+            "temp": 79.85,
+            "channels": 44,
+            "fan_rpm": 1405,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_4",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "108a1a9e9d9b67e76f7d54593ccd40315eeb144d6507a167f4c311ce194c77de",
+          "ttft_ms": 52.71262499999874,
+          "wall_ms": 631.8982080000026,
+          "decode_ms": 578.6605,
+          "sensors": {
+            "temp": 79.75,
+            "channels": 44,
+            "fan_rpm": 1402,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_4",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "2b6c4bc8906f786ca99e2f27a4a5b8e9d287d3746c2e2180c7f8e45cb2632501",
+          "ttft_ms": 54.9951669999989,
+          "wall_ms": 871.5883340000019,
+          "decode_ms": 816.0214169999999,
+          "sensors": {
+            "temp": 81.15,
+            "channels": 44,
+            "fan_rpm": 1404,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_5",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "028bf7e1c2b0023e921378f563bdec6f12de21b7dadb1698c6704e09c248b402",
+          "ttft_ms": 50.93054199999858,
+          "wall_ms": 673.1130000000007,
+          "decode_ms": 621.6979170000001,
+          "sensors": {
+            "temp": 82.45,
+            "channels": 44,
+            "fan_rpm": 1390,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_5",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "8549875208fd4ccebba0f46f5d798bef9ecd904ce14c2e67a79626d7373713c7",
+          "ttft_ms": 63.2220009999989,
+          "wall_ms": 560.9431669999979,
+          "decode_ms": 497.2736660000001,
+          "sensors": {
+            "temp": 82.45,
+            "channels": 44,
+            "fan_rpm": 1394,
+            "thermal": 0,
+            "low": false
+          }
+        }
+      ],
+      "start": {
+        "temp": 57.9,
+        "channels": 44,
+        "fan_rpm": 1403,
+        "thermal": 0,
+        "low": false
+      },
+      "supply": [
+        "ac",
+        "ac"
+      ],
+      "counters": {
+        "seconds": 8.332240749965422,
+        "joules": 265.22780372,
+        "top_pct": 97.52946332654884
+      },
+      "metal": {
+        "gpu": "Apple M4 Max",
+        "gpu_layers": 31,
+        "total_layers": 31,
+        "gpu_verified": true,
+        "dflash": true,
+        "feature_transport": "device",
+        "draft_vocab": 30687,
+        "tree_attention_groups": [
+          8
+        ],
+        "metal_log": true,
+        "kernels": [
+          "tree8"
+        ]
+      }
+    },
+    {
+      "mode": "flow",
+      "rows": [
+        {
+          "case": "ru_0",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "e91dae55a38b0a2fc55ceef9c807b2340b0115a37e4392153771b9b137b9ad04",
+          "ttft_ms": 54.37466600000537,
+          "wall_ms": 573.0861250000032,
+          "decode_ms": 518.18525,
+          "sensors": {
+            "temp": 73.7,
+            "channels": 44,
+            "fan_rpm": 1418,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_0",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "ecc70361be08f5047905042e2e2e511aa6a1d10e26cfaaf2d287c5e503fa1027",
+          "ttft_ms": 43.478791000002055,
+          "wall_ms": 542.2306669999983,
+          "decode_ms": 498.2415,
+          "sensors": {
+            "temp": 73.7,
+            "channels": 44,
+            "fan_rpm": 1427,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_1",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "ed5874f0e0e4fa836a3c21b700dd643c5398ba8a69cd3edd2cd7427d5bd2039a",
+          "ttft_ms": 53.37820800000237,
+          "wall_ms": 652.54075,
+          "decode_ms": 598.619667,
+          "sensors": {
+            "temp": 77.9,
+            "channels": 44,
+            "fan_rpm": 1398,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_1",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "26fcb49ccd118c842aa21541cbd34131b5f3a8f5e5b129e72aa0e6f4bd340a11",
+          "ttft_ms": 47.459875999995425,
+          "wall_ms": 454.8375419999928,
+          "decode_ms": 406.96004100000005,
+          "sensors": {
+            "temp": 77.9,
+            "channels": 44,
+            "fan_rpm": 1397,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_2",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "85de3d16d3057eb5d8ba76bae8c577bd0654b067d8865e72fcf09bf39e6910c1",
+          "ttft_ms": 62.01274999999874,
+          "wall_ms": 580.8449580000001,
+          "decode_ms": 518.309833,
+          "sensors": {
+            "temp": 80.15,
+            "channels": 44,
+            "fan_rpm": 1404,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_2",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "c8ca519df0d4f2f2a1c6f3524d9229bbde9379f57997c40bfdfaef6675a7f872",
+          "ttft_ms": 52.944167000002366,
+          "wall_ms": 601.3861249999906,
+          "decode_ms": 547.924208,
+          "sensors": {
+            "temp": 80.65,
+            "channels": 44,
+            "fan_rpm": 1401,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_3",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "c55a31358ef7af0dd38c74fa1b1550a503f30a7adc79e5793b5ce19841900cd1",
+          "ttft_ms": 50.866041999998735,
+          "wall_ms": 873.7909590000044,
+          "decode_ms": 822.356083,
+          "sensors": {
+            "temp": 82.8,
+            "channels": 44,
+            "fan_rpm": 1392,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_3",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "08a286ab8d2e0e00f10fc1b2cbfebbdae3d0e9d652851ede39b395ecead54dbf",
+          "ttft_ms": 43.20258299999511,
+          "wall_ms": 507.4712920000053,
+          "decode_ms": 463.838375,
+          "sensors": {
+            "temp": 82.8,
+            "channels": 44,
+            "fan_rpm": 1410,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_4",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "108a1a9e9d9b67e76f7d54593ccd40315eeb144d6507a167f4c311ce194c77de",
+          "ttft_ms": 56.54679199999511,
+          "wall_ms": 573.0242089999962,
+          "decode_ms": 515.939584,
+          "sensors": {
+            "temp": 83.1,
+            "channels": 44,
+            "fan_rpm": 1393,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_4",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "2b6c4bc8906f786ca99e2f27a4a5b8e9d287d3746c2e2180c7f8e45cb2632501",
+          "ttft_ms": 53.05312599999179,
+          "wall_ms": 814.9569170000035,
+          "decode_ms": 761.345375,
+          "sensors": {
+            "temp": 85.3,
+            "channels": 44,
+            "fan_rpm": 1401,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_5",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "028bf7e1c2b0023e921378f563bdec6f12de21b7dadb1698c6704e09c248b402",
+          "ttft_ms": 54.18895899999511,
+          "wall_ms": 658.136374999998,
+          "decode_ms": 603.463875,
+          "sensors": {
+            "temp": 86.15,
+            "channels": 44,
+            "fan_rpm": 1407,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_5",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "8549875208fd4ccebba0f46f5d798bef9ecd904ce14c2e67a79626d7373713c7",
+          "ttft_ms": 63.38958399999148,
+          "wall_ms": 535.6249169999927,
+          "decode_ms": 471.76699999999994,
+          "sensors": {
+            "temp": 86.1,
+            "channels": 44,
+            "fan_rpm": 1415,
+            "thermal": 0,
+            "low": false
+          }
+        }
+      ],
+      "start": {
+        "temp": 61.3,
+        "channels": 44,
+        "fan_rpm": 1414,
+        "thermal": 0,
+        "low": false
+      },
+      "supply": [
+        "ac",
+        "ac"
+      ],
+      "counters": {
+        "seconds": 7.991671083320398,
+        "joules": 263.937205242,
+        "top_pct": 97.58415404333213
+      },
+      "metal": {
+        "gpu": "Apple M4 Max",
+        "gpu_layers": 31,
+        "total_layers": 31,
+        "gpu_verified": true,
+        "dflash": true,
+        "feature_transport": "device",
+        "draft_vocab": 30687,
+        "tree_attention_groups": [
+          8
+        ],
+        "metal_log": true,
+        "kernels": [
+          "tree8"
+        ]
+      }
+    },
+    {
+      "mode": "flow",
+      "rows": [
+        {
+          "case": "en_5",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "8549875208fd4ccebba0f46f5d798bef9ecd904ce14c2e67a79626d7373713c7",
+          "ttft_ms": 62.81179199999811,
+          "wall_ms": 510.19829199999833,
+          "decode_ms": 446.863625,
+          "sensors": {
+            "temp": 76.85,
+            "channels": 44,
+            "fan_rpm": 1446,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_5",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "028bf7e1c2b0023e921378f563bdec6f12de21b7dadb1698c6704e09c248b402",
+          "ttft_ms": 55.54787499999874,
+          "wall_ms": 638.8384159999987,
+          "decode_ms": 582.755834,
+          "sensors": {
+            "temp": 76.85,
+            "channels": 44,
+            "fan_rpm": 1440,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_4",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "2b6c4bc8906f786ca99e2f27a4a5b8e9d287d3746c2e2180c7f8e45cb2632501",
+          "ttft_ms": 54.342541999991795,
+          "wall_ms": 815.0195839999981,
+          "decode_ms": 760.114417,
+          "sensors": {
+            "temp": 80.7,
+            "channels": 44,
+            "fan_rpm": 1469,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_4",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "108a1a9e9d9b67e76f7d54593ccd40315eeb144d6507a167f4c311ce194c77de",
+          "ttft_ms": 55.42187599999511,
+          "wall_ms": 571.5289999999982,
+          "decode_ms": 515.586625,
+          "sensors": {
+            "temp": 83.3,
+            "channels": 44,
+            "fan_rpm": 1444,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_3",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "08a286ab8d2e0e00f10fc1b2cbfebbdae3d0e9d652851ede39b395ecead54dbf",
+          "ttft_ms": 46.554374999991474,
+          "wall_ms": 514.3102079999977,
+          "decode_ms": 467.31750000000005,
+          "sensors": {
+            "temp": 83.3,
+            "channels": 44,
+            "fan_rpm": 1441,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_3",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "c55a31358ef7af0dd38c74fa1b1550a503f30a7adc79e5793b5ce19841900cd1",
+          "ttft_ms": 51.937749999988156,
+          "wall_ms": 859.4577079999937,
+          "decode_ms": 806.950958,
+          "sensors": {
+            "temp": 83.2,
+            "channels": 44,
+            "fan_rpm": 1458,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_2",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "c8ca519df0d4f2f2a1c6f3524d9229bbde9379f57997c40bfdfaef6675a7f872",
+          "ttft_ms": 53.84662500000568,
+          "wall_ms": 643.268875000004,
+          "decode_ms": 588.920541,
+          "sensors": {
+            "temp": 85.4,
+            "channels": 44,
+            "fan_rpm": 1449,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_2",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "85de3d16d3057eb5d8ba76bae8c577bd0654b067d8865e72fcf09bf39e6910c1",
+          "ttft_ms": 73.29974999999874,
+          "wall_ms": 601.4355829999971,
+          "decode_ms": 527.625083,
+          "sensors": {
+            "temp": 85.4,
+            "channels": 44,
+            "fan_rpm": 1457,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_1",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "26fcb49ccd118c842aa21541cbd34131b5f3a8f5e5b129e72aa0e6f4bd340a11",
+          "ttft_ms": 35.32920799999874,
+          "wall_ms": 449.16612500000497,
+          "decode_ms": 413.413875,
+          "sensors": {
+            "temp": 85.4,
+            "channels": 44,
+            "fan_rpm": 1453,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_1",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "ed5874f0e0e4fa836a3c21b700dd643c5398ba8a69cd3edd2cd7427d5bd2039a",
+          "ttft_ms": 51.73633299999874,
+          "wall_ms": 653.1844159999878,
+          "decode_ms": 600.903709,
+          "sensors": {
+            "temp": 86.5,
+            "channels": 44,
+            "fan_rpm": 1455,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_0",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "ecc70361be08f5047905042e2e2e511aa6a1d10e26cfaaf2d287c5e503fa1027",
+          "ttft_ms": 45.978999999998734,
+          "wall_ms": 547.085917000004,
+          "decode_ms": 500.62050000000005,
+          "sensors": {
+            "temp": 86.5,
+            "channels": 44,
+            "fan_rpm": 1465,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_0",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "e91dae55a38b0a2fc55ceef9c807b2340b0115a37e4392153771b9b137b9ad04",
+          "ttft_ms": 53.67549900000568,
+          "wall_ms": 572.7999580000045,
+          "decode_ms": 518.6242920000001,
+          "sensors": {
+            "temp": 88.05,
+            "channels": 44,
+            "fan_rpm": 1458,
+            "thermal": 0,
+            "low": false
+          }
+        }
+      ],
+      "start": {
+        "temp": 63.9,
+        "channels": 44,
+        "fan_rpm": 1442,
+        "thermal": 0,
+        "low": false
+      },
+      "supply": [
+        "ac",
+        "ac"
+      ],
+      "counters": {
+        "seconds": 8.027101374987978,
+        "joules": 266.265792442,
+        "top_pct": 97.44342343881169
+      },
+      "metal": {
+        "gpu": "Apple M4 Max",
+        "gpu_layers": 31,
+        "total_layers": 31,
+        "gpu_verified": true,
+        "dflash": true,
+        "feature_transport": "device",
+        "draft_vocab": 30687,
+        "tree_attention_groups": [
+          8
+        ],
+        "metal_log": true,
+        "kernels": [
+          "tree8"
+        ]
+      }
+    },
+    {
+      "mode": "fast",
+      "rows": [
+        {
+          "case": "en_5",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "8549875208fd4ccebba0f46f5d798bef9ecd904ce14c2e67a79626d7373713c7",
+          "ttft_ms": 63.189832999991154,
+          "wall_ms": 533.8491250000033,
+          "decode_ms": 470.1195,
+          "sensors": {
+            "temp": 78.5,
+            "channels": 44,
+            "fan_rpm": 1555,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_5",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "028bf7e1c2b0023e921378f563bdec6f12de21b7dadb1698c6704e09c248b402",
+          "ttft_ms": 43.94041699999874,
+          "wall_ms": 678.7919589999944,
+          "decode_ms": 634.303417,
+          "sensors": {
+            "temp": 78.5,
+            "channels": 44,
+            "fan_rpm": 1564,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_4",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "2b6c4bc8906f786ca99e2f27a4a5b8e9d287d3746c2e2180c7f8e45cb2632501",
+          "ttft_ms": 56.45074999999842,
+          "wall_ms": 897.0183339999949,
+          "decode_ms": 839.970125,
+          "sensors": {
+            "temp": 81.85,
+            "channels": 44,
+            "fan_rpm": 1578,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_4",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "108a1a9e9d9b67e76f7d54593ccd40315eeb144d6507a167f4c311ce194c77de",
+          "ttft_ms": 57.241250000005685,
+          "wall_ms": 607.5100000000049,
+          "decode_ms": 549.7529159999999,
+          "sensors": {
+            "temp": 83.85,
+            "channels": 44,
+            "fan_rpm": 1563,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_3",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "08a286ab8d2e0e00f10fc1b2cbfebbdae3d0e9d652851ede39b395ecead54dbf",
+          "ttft_ms": 44.61949999999511,
+          "wall_ms": 534.3194169999919,
+          "decode_ms": 489.264458,
+          "sensors": {
+            "temp": 84.95,
+            "channels": 44,
+            "fan_rpm": 1586,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_3",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "c55a31358ef7af0dd38c74fa1b1550a503f30a7adc79e5793b5ce19841900cd1",
+          "ttft_ms": 53.08187499998816,
+          "wall_ms": 894.0078749999998,
+          "decode_ms": 840.366875,
+          "sensors": {
+            "temp": 84.85,
+            "channels": 44,
+            "fan_rpm": 1570,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_2",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "c8ca519df0d4f2f2a1c6f3524d9229bbde9379f57997c40bfdfaef6675a7f872",
+          "ttft_ms": 50.361958000005686,
+          "wall_ms": 626.9102499999946,
+          "decode_ms": 576.039292,
+          "sensors": {
+            "temp": 86.55,
+            "channels": 44,
+            "fan_rpm": 1599,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_2",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "85de3d16d3057eb5d8ba76bae8c577bd0654b067d8865e72fcf09bf39e6910c1",
+          "ttft_ms": 73.875251000006,
+          "wall_ms": 590.1674170000035,
+          "decode_ms": 515.7598330000001,
+          "sensors": {
+            "temp": 87.05,
+            "channels": 44,
+            "fan_rpm": 1593,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_1",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "26fcb49ccd118c842aa21541cbd34131b5f3a8f5e5b129e72aa0e6f4bd340a11",
+          "ttft_ms": 43.55191699999874,
+          "wall_ms": 490.38320799999724,
+          "decode_ms": 446.41375,
+          "sensors": {
+            "temp": 87.05,
+            "channels": 44,
+            "fan_rpm": 1602,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_1",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "ed5874f0e0e4fa836a3c21b700dd643c5398ba8a69cd3edd2cd7427d5bd2039a",
+          "ttft_ms": 53.87483300000237,
+          "wall_ms": 702.1656659999991,
+          "decode_ms": 647.763834,
+          "sensors": {
+            "temp": 87.6,
+            "channels": 44,
+            "fan_rpm": 1587,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_0",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "ecc70361be08f5047905042e2e2e511aa6a1d10e26cfaaf2d287c5e503fa1027",
+          "ttft_ms": 47.05599999999905,
+          "wall_ms": 590.8334160000095,
+          "decode_ms": 543.292584,
+          "sensors": {
+            "temp": 88.7,
+            "channels": 44,
+            "fan_rpm": 1602,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_0",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "e91dae55a38b0a2fc55ceef9c807b2340b0115a37e4392153771b9b137b9ad04",
+          "ttft_ms": 55.976874999998735,
+          "wall_ms": 617.9755,
+          "decode_ms": 561.529625,
+          "sensors": {
+            "temp": 88.7,
+            "channels": 44,
+            "fan_rpm": 1606,
+            "thermal": 0,
+            "low": false
+          }
+        }
+      ],
+      "start": {
+        "temp": 65.9,
+        "channels": 44,
+        "fan_rpm": 1569,
+        "thermal": 0,
+        "low": false
+      },
+      "supply": [
+        "ac",
+        "ac"
+      ],
+      "counters": {
+        "seconds": 8.411943000042811,
+        "joules": 274.45831776700004,
+        "top_pct": 97.20183842441708
+      },
+      "metal": {
+        "gpu": "Apple M4 Max",
+        "gpu_layers": 31,
+        "total_layers": 31,
+        "gpu_verified": true,
+        "dflash": true,
+        "feature_transport": "device",
+        "draft_vocab": 30687,
+        "tree_attention_groups": [
+          8
+        ],
+        "metal_log": true,
+        "kernels": [
+          "tree8"
+        ]
+      }
+    },
+    {
+      "mode": "greedy",
+      "rows": [
+        {
+          "case": "en_5",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "8549875208fd4ccebba0f46f5d798bef9ecd904ce14c2e67a79626d7373713c7",
+          "ttft_ms": 63.57091699999874,
+          "wall_ms": 927.2526660000153,
+          "decode_ms": 862.9243749999999,
+          "sensors": {
+            "temp": 73.5,
+            "channels": 44,
+            "fan_rpm": 1754,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_5",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "028bf7e1c2b0023e921378f563bdec6f12de21b7dadb1698c6704e09c248b402",
+          "ttft_ms": 54.59800000000932,
+          "wall_ms": 947.6352920000011,
+          "decode_ms": 892.352209,
+          "sensors": {
+            "temp": 76.65,
+            "channels": 44,
+            "fan_rpm": 1758,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_4",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "2b6c4bc8906f786ca99e2f27a4a5b8e9d287d3746c2e2180c7f8e45cb2632501",
+          "ttft_ms": 52.18379199999874,
+          "wall_ms": 900.245582999986,
+          "decode_ms": 847.3912919999999,
+          "sensors": {
+            "temp": 77.3,
+            "channels": 44,
+            "fan_rpm": 1780,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_4",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "108a1a9e9d9b67e76f7d54593ccd40315eeb144d6507a167f4c311ce194c77de",
+          "ttft_ms": 53.711542000006006,
+          "wall_ms": 897.379916999995,
+          "decode_ms": 842.9768339999999,
+          "sensors": {
+            "temp": 78.3,
+            "channels": 44,
+            "fan_rpm": 1766,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_3",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "08a286ab8d2e0e00f10fc1b2cbfebbdae3d0e9d652851ede39b395ecead54dbf",
+          "ttft_ms": 45.4124169999809,
+          "wall_ms": 886.4743339999848,
+          "decode_ms": 840.42275,
+          "sensors": {
+            "temp": 79.15,
+            "channels": 44,
+            "fan_rpm": 1777,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_3",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "c55a31358ef7af0dd38c74fa1b1550a503f30a7adc79e5793b5ce19841900cd1",
+          "ttft_ms": 52.089291999991474,
+          "wall_ms": 895.3651669999942,
+          "decode_ms": 842.567625,
+          "sensors": {
+            "temp": 79.85,
+            "channels": 44,
+            "fan_rpm": 1804,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_2",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "c8ca519df0d4f2f2a1c6f3524d9229bbde9379f57997c40bfdfaef6675a7f872",
+          "ttft_ms": 50.92241699999874,
+          "wall_ms": 915.9774580000146,
+          "decode_ms": 864.380625,
+          "sensors": {
+            "temp": 80.7,
+            "channels": 44,
+            "fan_rpm": 1794,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_2",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "85de3d16d3057eb5d8ba76bae8c577bd0654b067d8865e72fcf09bf39e6910c1",
+          "ttft_ms": 59.50870799999874,
+          "wall_ms": 905.171958000011,
+          "decode_ms": 844.963917,
+          "sensors": {
+            "temp": 81.55,
+            "channels": 42,
+            "fan_rpm": 1809,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_1",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "26fcb49ccd118c842aa21541cbd34131b5f3a8f5e5b129e72aa0e6f4bd340a11",
+          "ttft_ms": 48.744249999998736,
+          "wall_ms": 891.0275830000103,
+          "decode_ms": 841.653625,
+          "sensors": {
+            "temp": 81.85,
+            "channels": 44,
+            "fan_rpm": 1818,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_1",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "ed5874f0e0e4fa836a3c21b700dd643c5398ba8a69cd3edd2cd7427d5bd2039a",
+          "ttft_ms": 52.14991600000205,
+          "wall_ms": 893.6285000000055,
+          "decode_ms": 840.783125,
+          "sensors": {
+            "temp": 82.55,
+            "channels": 44,
+            "fan_rpm": 1825,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "en_0",
+          "lang": "en",
+          "tokens": 192,
+          "signature": "ecc70361be08f5047905042e2e2e511aa6a1d10e26cfaaf2d287c5e503fa1027",
+          "ttft_ms": 41.902208999998734,
+          "wall_ms": 897.4858339999798,
+          "decode_ms": 854.88275,
+          "sensors": {
+            "temp": 83.15,
+            "channels": 44,
+            "fan_rpm": 1844,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        {
+          "case": "ru_0",
+          "lang": "ru",
+          "tokens": 192,
+          "signature": "e91dae55a38b0a2fc55ceef9c807b2340b0115a37e4392153771b9b137b9ad04",
+          "ttft_ms": 55.54533400001263,
+          "wall_ms": 911.8091249999907,
+          "decode_ms": 855.555375,
+          "sensors": {
+            "temp": 83.8,
+            "channels": 44,
+            "fan_rpm": 1829,
+            "thermal": 0,
+            "low": false
+          }
+        }
+      ],
+      "start": {
+        "temp": 67.0,
+        "channels": 44,
+        "fan_rpm": 1741,
+        "thermal": 0,
+        "low": false
+      },
+      "supply": [
+        "ac",
+        "ac"
+      ],
+      "counters": {
+        "seconds": 11.500384833372664,
+        "joules": 273.98925971200003,
+        "top_pct": 98.15769550799179
+      },
+      "metal": {
+        "gpu": "Apple M4 Max",
+        "gpu_layers": 25,
+        "total_layers": 25,
+        "gpu_verified": true,
+        "dflash": false,
+        "feature_transport": null,
+        "draft_vocab": null,
+        "tree_attention_groups": [],
+        "metal_log": true,
+        "kernels": []
+      }
+    }
+  ]
+}

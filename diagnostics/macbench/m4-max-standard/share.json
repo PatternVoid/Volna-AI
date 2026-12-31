@@ -1,0 +1,70 @@
+{
+  "protocol": "volna-mac-v1",
+  "model": "LFM3-1.7B-QAD-Q4_0",
+  "suite": "standard",
+  "hardware": {
+    "chip": "Apple M4 Max",
+    "device": "MacBook Pro",
+    "gpu_cores": 32,
+    "ram_gb": 36,
+    "macos": 27
+  },
+  "power": "ac",
+  "low_power": false,
+  "runs": [
+    {
+      "mode": "greedy",
+      "responses": 24,
+      "matches": 24,
+      "tokens": 4608,
+      "tps": 223.1,
+      "ru_tps": 223.16,
+      "en_tps": 223.04,
+      "ttft_ms": 52.21,
+      "wall_ms": 909.01,
+      "temp_start_c": null,
+      "temp_end_c": 77.55,
+      "temp_peak_c": 83.8,
+      "thermal_max": 0,
+      "gpu_watts": 22.96,
+      "joules_1k": 115.06,
+      "gpu_top_pct": 98.21
+    },
+    {
+      "mode": "fast",
+      "responses": 24,
+      "matches": 24,
+      "tokens": 4608,
+      "tps": 323.46,
+      "ru_tps": 306.43,
+      "en_tps": 342.5,
+      "ttft_ms": 53.14,
+      "wall_ms": 644.14,
+      "temp_start_c": 61.9,
+      "temp_end_c": 85.58,
+      "temp_peak_c": 88.7,
+      "thermal_max": 0,
+      "gpu_watts": 32.23,
+      "joules_1k": 117.12,
+      "gpu_top_pct": 97.37
+    },
+    {
+      "mode": "flow",
+      "responses": 24,
+      "matches": 24,
+      "tokens": 4608,
+      "tps": 340.65,
+      "ru_tps": 321.49,
+      "en_tps": 362.24,
+      "ttft_ms": 53.14,
+      "wall_ms": 614.34,
+      "temp_start_c": 62.6,
+      "temp_end_c": 87.07,
+      "temp_peak_c": 88.05,
+      "thermal_max": 0,
+      "gpu_watts": 33.1,
+      "joules_1k": 115.06,
+      "gpu_top_pct": 97.51
+    }
+  ]
+}

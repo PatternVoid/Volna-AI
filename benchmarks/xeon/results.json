@@ -1,0 +1,271 @@
+{
+  "model": "LFM3-1.7B-QAD-Q4_0",
+  "draft": "LFM3-1.7B-DFlash2-Q4_0",
+  "build": "b13368",
+  "cpu": "Intel Xeon Gold 5412U",
+  "threads": 16,
+  "rounds": 4,
+  "measurements": {
+    "final": {
+      "text": {
+        "greedy": {
+          "mode": "greedy",
+          "pairs": 16,
+          "matches": 16,
+          "tokens": 2048,
+          "mean_ttft_ms": 108.379,
+          "decode_tps": 107.804,
+          "mean_total_ms": 1286.446,
+          "speedup_tps": 1.0,
+          "speedup_total": 1.0
+        },
+        "tree": {
+          "mode": "tree8",
+          "pairs": 16,
+          "matches": 16,
+          "tokens": 2048,
+          "mean_ttft_ms": 100.129,
+          "decode_tps": 90.627,
+          "mean_total_ms": 1501.478,
+          "speedup_tps": 0.8407,
+          "speedup_total": 0.8568
+        }
+      },
+      "code": {
+        "greedy": {
+          "mode": "greedy",
+          "pairs": 16,
+          "matches": 16,
+          "tokens": 2048,
+          "mean_ttft_ms": 116.911,
+          "decode_tps": 108.051,
+          "mean_total_ms": 1292.277,
+          "speedup_tps": 1.0,
+          "speedup_total": 1.0
+        },
+        "tree": {
+          "mode": "tree8",
+          "pairs": 16,
+          "matches": 16,
+          "tokens": 2048,
+          "mean_ttft_ms": 104.197,
+          "decode_tps": 132.262,
+          "mean_total_ms": 1064.411,
+          "speedup_tps": 1.2241,
+          "speedup_total": 1.2141
+        }
+      },
+      "calls": {
+        "greedy": {
+          "mode": "greedy",
+          "pairs": 16,
+          "matches": 16,
+          "tokens": 2420,
+          "mean_ttft_ms": 340.593,
+          "decode_tps": 104.75,
+          "mean_total_ms": 1774.966,
+          "speedup_tps": 1.0,
+          "speedup_total": 1.0
+        },
+        "tree": {
+          "mode": "Wide80",
+          "pairs": 16,
+          "matches": 16,
+          "tokens": 2420,
+          "mean_ttft_ms": 254.714,
+          "decode_tps": 357.65,
+          "mean_total_ms": 674.818,
+          "speedup_tps": 3.4143,
+          "speedup_total": 2.6303
+        }
+      },
+      "familiar": {
+        "greedy": {
+          "mode": "greedy",
+          "pairs": 8,
+          "matches": 8,
+          "tokens": 1224,
+          "mean_ttft_ms": 360.935,
+          "decode_tps": 104.687,
+          "mean_total_ms": 1812.878,
+          "speedup_tps": 1.0,
+          "speedup_total": 1.0
+        },
+        "tree": {
+          "mode": "Wide80",
+          "pairs": 8,
+          "matches": 8,
+          "tokens": 1224,
+          "mean_ttft_ms": 246.612,
+          "decode_tps": 350.282,
+          "mean_total_ms": 680.549,
+          "speedup_tps": 3.346,
+          "speedup_total": 2.6638
+        }
+      }
+    },
+    "chosen": {
+      "text": {
+        "greedy": {
+          "mode": "greedy",
+          "pairs": 16,
+          "matches": 16,
+          "tokens": 2048,
+          "mean_ttft_ms": 110.276,
+          "decode_tps": 106.814,
+          "mean_total_ms": 1299.256,
+          "speedup_tps": 1.0,
+          "speedup_total": 1.0
+        },
+        "tree": {
+          "mode": "tree8",
+          "pairs": 16,
+          "matches": 16,
+          "tokens": 2048,
+          "mean_ttft_ms": 99.887,
+          "decode_tps": 89.483,
+          "mean_total_ms": 1519.153,
+          "speedup_tps": 0.8377,
+          "speedup_total": 0.8553
+        },
+        "linear4": {
+          "mode": "linear4",
+          "pairs": 16,
+          "matches": 16,
+          "tokens": 2048,
+          "mean_ttft_ms": 111.155,
+          "decode_tps": 98.164,
+          "mean_total_ms": 1404.907,
+          "speedup_tps": 0.919,
+          "speedup_total": 0.9248
+        }
+      },
+      "code": {
+        "greedy": {
+          "mode": "greedy",
+          "pairs": 16,
+          "matches": 16,
+          "tokens": 2048,
+          "mean_ttft_ms": 117.751,
+          "decode_tps": 107.41,
+          "mean_total_ms": 1300.138,
+          "speedup_tps": 1.0,
+          "speedup_total": 1.0
+        },
+        "tree": {
+          "mode": "tree8",
+          "pairs": 16,
+          "matches": 16,
+          "tokens": 2048,
+          "mean_ttft_ms": 109.512,
+          "decode_tps": 129.089,
+          "mean_total_ms": 1093.332,
+          "speedup_tps": 1.2018,
+          "speedup_total": 1.1892
+        },
+        "linear4": {
+          "mode": "linear4",
+          "pairs": 16,
+          "matches": 16,
+          "tokens": 2048,
+          "mean_ttft_ms": 124.056,
+          "decode_tps": 118.438,
+          "mean_total_ms": 1196.351,
+          "speedup_tps": 1.1027,
+          "speedup_total": 1.0868
+        }
+      },
+      "calls": {
+        "greedy": {
+          "mode": "greedy",
+          "pairs": 16,
+          "matches": 16,
+          "tokens": 2420,
+          "mean_ttft_ms": 346.621,
+          "decode_tps": 103.652,
+          "mean_total_ms": 1796.182,
+          "speedup_tps": 1.0,
+          "speedup_total": 1.0
+        },
+        "tree": {
+          "mode": "Wide80",
+          "pairs": 16,
+          "matches": 16,
+          "tokens": 2420,
+          "mean_ttft_ms": 265.401,
+          "decode_tps": 353.661,
+          "mean_total_ms": 690.243,
+          "speedup_tps": 3.412,
+          "speedup_total": 2.6022
+        },
+        "linear4": {
+          "mode": "Wide80",
+          "pairs": 16,
+          "matches": 16,
+          "tokens": 2420,
+          "mean_ttft_ms": 335.074,
+          "decode_tps": 361.879,
+          "mean_total_ms": 750.267,
+          "speedup_tps": 3.4913,
+          "speedup_total": 2.3941
+        }
+      },
+      "familiar": {
+        "greedy": {
+          "mode": "greedy",
+          "pairs": 8,
+          "matches": 8,
+          "tokens": 1224,
+          "mean_ttft_ms": 357.282,
+          "decode_tps": 102.069,
+          "mean_total_ms": 1846.468,
+          "speedup_tps": 1.0,
+          "speedup_total": 1.0
+        },
+        "tree": {
+          "mode": "Wide80",
+          "pairs": 8,
+          "matches": 8,
+          "tokens": 1224,
+          "mean_ttft_ms": 249.092,
+          "decode_tps": 364.945,
+          "mean_total_ms": 665.593,
+          "speedup_tps": 3.5755,
+          "speedup_total": 2.7742
+        },
+        "linear4": {
+          "mode": "Wide80",
+          "pairs": 8,
+          "matches": 8,
+          "tokens": 1224,
+          "mean_ttft_ms": 351.575,
+          "decode_tps": 354.2,
+          "mean_total_ms": 780.71,
+          "speedup_tps": 3.4702,
+          "speedup_total": 2.3651
+        }
+      }
+    }
+  },
+  "autotune": {
+    "threads": 16,
+    "selected": {
+      "text": "linear4",
+      "code": "tree8"
+    }
+  },
+  "llama_bench": {
+    "4": {
+      "tg192": 42.61,
+      "pp256": 164.79
+    },
+    "16": {
+      "tg192": 112.89,
+      "pp256": 555.83
+    },
+    "18": {
+      "tg192": 111.65,
+      "pp256": 557.21
+    }
+  }
+}

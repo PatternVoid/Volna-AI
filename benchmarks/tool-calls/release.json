@@ -1,0 +1,1297 @@
+{
+  "model": "LFM3-1.7B",
+  "cap": 320,
+  "context": 4096,
+  "threads": 4,
+  "ubatch": 512,
+  "hashes": {
+    "original": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+    "engine": "1bbc898e34d327443867dec6e1fca1669496149463d71320334e732184806c6a"
+  },
+  "power": "ac",
+  "cases": [
+    {
+      "id": "ru_truck_eta",
+      "lang": "ru",
+      "prompt": "<|startoftext|><|im_start|>system\n<tools>\n{\"name\": \"truck_eta\", \"description\": \"Return a vehicle's ETA at the depot.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"truck\": {\"type\": \"string\"}, \"depot\": {\"type\": \"string\"}}, \"required\": [\"truck\", \"depot\"], \"additionalProperties\": false}}\n</tools><|im_end|>\n<|im_start|>user\nПроверь время прибытия каждой машины на указанный склад. Отправь все запросы по порядку.\nгрузовик V32 на склад NE19, грузовик T57 на склад UG62, грузовик A92 на склад BR43, грузовик Z14 на склад FX21, грузовик B76 на склад KY88.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+      "name": "truck_eta",
+      "inputs": [
+        {
+          "truck": "V32",
+          "depot": "NE19"
+        },
+        {
+          "truck": "T57",
+          "depot": "UG62"
+        },
+        {
+          "truck": "A92",
+          "depot": "BR43"
+        },
+        {
+          "truck": "Z14",
+          "depot": "FX21"
+        },
+        {
+          "truck": "B76",
+          "depot": "KY88"
+        }
+      ]
+    },
+    {
+      "id": "en_truck_eta",
+      "lang": "en",
+      "prompt": "<|startoftext|><|im_start|>system\n<tools>\n{\"name\": \"truck_eta\", \"description\": \"Return a vehicle's ETA at the depot.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"truck\": {\"type\": \"string\"}, \"depot\": {\"type\": \"string\"}}, \"required\": [\"truck\", \"depot\"], \"additionalProperties\": false}}\n</tools><|im_end|>\n<|im_start|>user\nCheck the arrival time of each truck at the specified depot. Submit all requests in order.\ntruck V32 at depot NE19, truck T57 at depot UG62, truck A92 at depot BR43, truck Z14 at depot FX21, truck B76 at depot KY88.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+      "name": "truck_eta",
+      "inputs": [
+        {
+          "truck": "V32",
+          "depot": "NE19"
+        },
+        {
+          "truck": "T57",
+          "depot": "UG62"
+        },
+        {
+          "truck": "A92",
+          "depot": "BR43"
+        },
+        {
+          "truck": "Z14",
+          "depot": "FX21"
+        },
+        {
+          "truck": "B76",
+          "depot": "KY88"
+        }
+      ]
+    },
+    {
+      "id": "ru_check_stock",
+      "lang": "ru",
+      "prompt": "<|startoftext|><|im_start|>system\n<tools>\n{\"name\": \"check_stock\", \"description\": \"Check stock by product, site and batch.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"product\": {\"type\": \"string\"}, \"site\": {\"type\": \"string\"}, \"batch\": {\"type\": \"string\"}}, \"required\": [\"product\", \"site\", \"batch\"], \"additionalProperties\": false}}\n</tools><|im_end|>\n<|im_start|>user\nПроверь наличие товара для каждой тройки. Отправь все запросы по порядку.\nтовар T62 склад ST40 партия GKJ83, товар P73 склад OX41 партия UTR25, товар C29 склад NR54 партия GHC72, товар X38 склад TK91 партия QVD67.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+      "name": "check_stock",
+      "inputs": [
+        {
+          "product": "T62",
+          "site": "ST40",
+          "batch": "GKJ83"
+        },
+        {
+          "product": "P73",
+          "site": "OX41",
+          "batch": "UTR25"
+        },
+        {
+          "product": "C29",
+          "site": "NR54",
+          "batch": "GHC72"
+        },
+        {
+          "product": "X38",
+          "site": "TK91",
+          "batch": "QVD67"
+        }
+      ]
+    },
+    {
+      "id": "en_check_stock",
+      "lang": "en",
+      "prompt": "<|startoftext|><|im_start|>system\n<tools>\n{\"name\": \"check_stock\", \"description\": \"Check stock by product, site and batch.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"product\": {\"type\": \"string\"}, \"site\": {\"type\": \"string\"}, \"batch\": {\"type\": \"string\"}}, \"required\": [\"product\", \"site\", \"batch\"], \"additionalProperties\": false}}\n</tools><|im_end|>\n<|im_start|>user\nCheck stock for each triple. Submit all requests in order.\nproduct T62 site ST40 batch GKJ83, product P73 site OX41 batch UTR25, product C29 site NR54 batch GHC72, product X38 site TK91 batch QVD67.<|im_end|>\n<|im_start|>assistant\n<think></think>",
+      "name": "check_stock",
+      "inputs": [
+        {
+          "product": "T62",
+          "site": "ST40",
+          "batch": "GKJ83"
+        },
+        {
+          "product": "P73",
+          "site": "OX41",
+          "batch": "UTR25"
+        },
+        {
+          "product": "C29",
+          "site": "NR54",
+          "batch": "GHC72"
+        },
+        {
+          "product": "X38",
+          "site": "TK91",
+          "batch": "QVD67"
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "rep": 0,
+      "id": "ru_truck_eta",
+      "lang": "ru",
+      "order": [
+        "original_greedy",
+        "original_wide80"
+      ],
+      "rows": {
+        "original_greedy": {
+          "tokens": 150,
+          "prompt_tokens": 176,
+          "stop": "eos",
+          "inputs": "4339703fc810d1b675e67795e12d66a8722d1de9914210174343c46e907358d1",
+          "signature": "bbf6dcad75efd1c59fcba8ad6889bed48910c61c1175fdb9033d3eec69825c6d",
+          "ttft_ms": 72.22816599999993,
+          "wall_ms": 761.1504580000004,
+          "plan_ms": 0.00037499999994139444,
+          "decode_ms": 688.3423339999999,
+          "passes": 149,
+          "proposals": 0,
+          "by_source": {
+            "greedy": {
+              "passes": 149,
+              "widths": {
+                "1": 149
+              },
+              "proposed": 0,
+              "acceptance": null,
+              "emitted": 149,
+              "tokens_per_pass": 1.0,
+              "mean_elapsed_ms": 4.619204187919463,
+              "median_elapsed_ms": 4.623542,
+              "median_pass_ms": 4.623625,
+              "draft_ms": 0.013578000000000019,
+              "accepted": 0,
+              "candidate_ms": 0.006830000000000009,
+              "verify_ms": 688.2614239999996,
+              "cache_ms": 0.0067480000000000075
+            }
+          },
+          "wide80": false,
+          "syntax": true,
+          "valid": true,
+          "calls": 5,
+          "before": {
+            "temp": 43.8,
+            "channels": 44,
+            "fan_rpm": 1399,
+            "thermal": 0,
+            "low": false
+          },
+          "after": {
+            "temp": 51.8,
+            "channels": 44,
+            "fan_rpm": 1405,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        "original_wide80": {
+          "tokens": 150,
+          "prompt_tokens": 176,
+          "stop": "eos",
+          "inputs": "4339703fc810d1b675e67795e12d66a8722d1de9914210174343c46e907358d1",
+          "signature": "bbf6dcad75efd1c59fcba8ad6889bed48910c61c1175fdb9033d3eec69825c6d",
+          "ttft_ms": 74.409875,
+          "wall_ms": 153.404042,
+          "plan_ms": 0.20087499999998926,
+          "decode_ms": 78.555208,
+          "passes": 2,
+          "proposals": 2,
+          "by_source": {
+            "schema": {
+              "passes": 2,
+              "widths": {
+                "80": 1,
+                "69": 1
+              },
+              "proposed": 147,
+              "acceptance": 1.0,
+              "emitted": 149,
+              "tokens_per_pass": 74.5,
+              "mean_elapsed_ms": 39.274208,
+              "median_elapsed_ms": 39.274208,
+              "median_pass_ms": 39.276062499999995,
+              "draft_ms": 0.003709,
+              "accepted": 147,
+              "candidate_ms": 0.003625,
+              "verify_ms": 78.548416,
+              "cache_ms": 8.4e-05
+            }
+          },
+          "wide80": true,
+          "syntax": true,
+          "valid": true,
+          "calls": 5,
+          "before": {
+            "temp": 51.8,
+            "channels": 44,
+            "fan_rpm": 1405,
+            "thermal": 0,
+            "low": false
+          },
+          "after": {
+            "temp": 51.8,
+            "channels": 44,
+            "fan_rpm": 1408,
+            "thermal": 0,
+            "low": false
+          }
+        }
+      },
+      "match": {
+        "original": true
+      },
+      "before": {
+        "temp": 43.8,
+        "channels": 44,
+        "fan_rpm": 1399,
+        "thermal": 0,
+        "low": false
+      },
+      "after": {
+        "temp": 51.8,
+        "channels": 44,
+        "fan_rpm": 1408,
+        "thermal": 0,
+        "low": false
+      }
+    },
+    {
+      "rep": 0,
+      "id": "en_truck_eta",
+      "lang": "en",
+      "order": [
+        "original_wide80",
+        "original_greedy"
+      ],
+      "rows": {
+        "original_wide80": {
+          "tokens": 150,
+          "prompt_tokens": 160,
+          "stop": "eos",
+          "inputs": "79d6837aeac25acf1b4b3eb2760a3bcbd6a60c79dd2753755adcac5995f04f69",
+          "signature": "1ddacb7a48fa5dbc753caa82d4fe9d829837c2dd35819aec15ccd98f12793a23",
+          "ttft_ms": 62.608666999999905,
+          "wall_ms": 140.81074999999998,
+          "plan_ms": 0.16116699999990658,
+          "decode_ms": 77.90470899999997,
+          "passes": 2,
+          "proposals": 1,
+          "by_source": {
+            "schema": {
+              "passes": 2,
+              "widths": {
+                "80": 1,
+                "69": 1
+              },
+              "proposed": 147,
+              "acceptance": 1.0,
+              "emitted": 149,
+              "tokens_per_pass": 74.5,
+              "mean_elapsed_ms": 38.949521000000004,
+              "median_elapsed_ms": 38.949521000000004,
+              "median_pass_ms": 38.950979000000004,
+              "draft_ms": 0.002916,
+              "accepted": 147,
+              "candidate_ms": 0.002833,
+              "verify_ms": 77.89904200000001,
+              "cache_ms": 8.3e-05
+            }
+          },
+          "wide80": true,
+          "syntax": true,
+          "valid": true,
+          "calls": 5,
+          "before": {
+            "temp": 51.8,
+            "channels": 44,
+            "fan_rpm": 1408,
+            "thermal": 0,
+            "low": false
+          },
+          "after": {
+            "temp": 53.85,
+            "channels": 44,
+            "fan_rpm": 1401,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        "original_greedy": {
+          "tokens": 150,
+          "prompt_tokens": 160,
+          "stop": "eos",
+          "inputs": "79d6837aeac25acf1b4b3eb2760a3bcbd6a60c79dd2753755adcac5995f04f69",
+          "signature": "1ddacb7a48fa5dbc753caa82d4fe9d829837c2dd35819aec15ccd98f12793a23",
+          "ttft_ms": 63.7395420000004,
+          "wall_ms": 754.7129590000008,
+          "plan_ms": 0.001250000000396767,
+          "decode_ms": 690.280291,
+          "passes": 149,
+          "proposals": 0,
+          "by_source": {
+            "greedy": {
+              "passes": 149,
+              "widths": {
+                "1": 149
+              },
+              "proposed": 0,
+              "acceptance": null,
+              "emitted": 149,
+              "tokens_per_pass": 1.0,
+              "mean_elapsed_ms": 4.63235543624161,
+              "median_elapsed_ms": 4.629667,
+              "median_pass_ms": 4.6297500000000005,
+              "draft_ms": 0.012458000000000016,
+              "accepted": 0,
+              "candidate_ms": 0.006209000000000011,
+              "verify_ms": 690.2209600000001,
+              "cache_ms": 0.006249000000000013
+            }
+          },
+          "wide80": false,
+          "syntax": true,
+          "valid": true,
+          "calls": 5,
+          "before": {
+            "temp": 53.85,
+            "channels": 44,
+            "fan_rpm": 1401,
+            "thermal": 0,
+            "low": false
+          },
+          "after": {
+            "temp": 54.95,
+            "channels": 44,
+            "fan_rpm": 1412,
+            "thermal": 0,
+            "low": false
+          }
+        }
+      },
+      "match": {
+        "original": true
+      },
+      "before": {
+        "temp": 51.8,
+        "channels": 44,
+        "fan_rpm": 1408,
+        "thermal": 0,
+        "low": false
+      },
+      "after": {
+        "temp": 54.95,
+        "channels": 44,
+        "fan_rpm": 1412,
+        "thermal": 0,
+        "low": false
+      }
+    },
+    {
+      "rep": 0,
+      "id": "ru_check_stock",
+      "lang": "ru",
+      "order": [
+        "original_greedy",
+        "original_wide80"
+      ],
+      "rows": {
+        "original_greedy": {
+          "tokens": 140,
+          "prompt_tokens": 176,
+          "stop": "eos",
+          "inputs": "b1c73c3adfbe16376dfb309106aae302f80170d5c10b181b02d15e68e99d84f0",
+          "signature": "fe8f741360ae5a045314631dff0d3392cc3fb0cfd7e20aced44e5a4c7f5fc306",
+          "ttft_ms": 72.0667499999995,
+          "wall_ms": 715.6258339999999,
+          "plan_ms": 0.0012499999995085886,
+          "decode_ms": 642.932959,
+          "passes": 139,
+          "proposals": 0,
+          "by_source": {
+            "greedy": {
+              "passes": 139,
+              "widths": {
+                "1": 139
+              },
+              "proposed": 0,
+              "acceptance": null,
+              "emitted": 139,
+              "tokens_per_pass": 1.0,
+              "mean_elapsed_ms": 4.62506173381295,
+              "median_elapsed_ms": 4.627625,
+              "median_pass_ms": 4.627667,
+              "draft_ms": 0.01117600000000001,
+              "accepted": 0,
+              "candidate_ms": 0.0056270000000000035,
+              "verify_ms": 642.8835810000002,
+              "cache_ms": 0.005549000000000005
+            }
+          },
+          "wide80": false,
+          "syntax": true,
+          "valid": true,
+          "calls": 4,
+          "before": {
+            "temp": 54.95,
+            "channels": 44,
+            "fan_rpm": 1411,
+            "thermal": 0,
+            "low": false
+          },
+          "after": {
+            "temp": 54.95,
+            "channels": 44,
+            "fan_rpm": 1398,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        "original_wide80": {
+          "tokens": 140,
+          "prompt_tokens": 176,
+          "stop": "eos",
+          "inputs": "b1c73c3adfbe16376dfb309106aae302f80170d5c10b181b02d15e68e99d84f0",
+          "signature": "fe8f741360ae5a045314631dff0d3392cc3fb0cfd7e20aced44e5a4c7f5fc306",
+          "ttft_ms": 77.00766700000045,
+          "wall_ms": 146.02741699999999,
+          "plan_ms": 0.2566250000004544,
+          "decode_ms": 68.194583,
+          "passes": 2,
+          "proposals": 6,
+          "by_source": {
+            "schema": {
+              "passes": 2,
+              "widths": {
+                "80": 1,
+                "59": 1
+              },
+              "proposed": 137,
+              "acceptance": 1.0,
+              "emitted": 139,
+              "tokens_per_pass": 69.5,
+              "mean_elapsed_ms": 34.0922915,
+              "median_elapsed_ms": 34.0922915,
+              "median_pass_ms": 34.094958500000004,
+              "draft_ms": 0.005334,
+              "accepted": 137,
+              "candidate_ms": 0.0052499999999999995,
+              "verify_ms": 68.184583,
+              "cache_ms": 8.4e-05
+            }
+          },
+          "wide80": true,
+          "syntax": true,
+          "valid": true,
+          "calls": 4,
+          "before": {
+            "temp": 54.95,
+            "channels": 44,
+            "fan_rpm": 1398,
+            "thermal": 0,
+            "low": false
+          },
+          "after": {
+            "temp": 55.35,
+            "channels": 44,
+            "fan_rpm": 1395,
+            "thermal": 0,
+            "low": false
+          }
+        }
+      },
+      "match": {
+        "original": true
+      },
+      "before": {
+        "temp": 54.95,
+        "channels": 44,
+        "fan_rpm": 1411,
+        "thermal": 0,
+        "low": false
+      },
+      "after": {
+        "temp": 55.35,
+        "channels": 44,
+        "fan_rpm": 1395,
+        "thermal": 0,
+        "low": false
+      }
+    },
+    {
+      "rep": 0,
+      "id": "en_check_stock",
+      "lang": "en",
+      "order": [
+        "original_wide80",
+        "original_greedy"
+      ],
+      "rows": {
+        "original_wide80": {
+          "tokens": 140,
+          "prompt_tokens": 155,
+          "stop": "eos",
+          "inputs": "99c7b39dba466ecb2286d35ea3f9cb9407cbe63b411274a5fbc86b8e8dc37923",
+          "signature": "878ed552dda79a154e475ab70ccd5466f86ae09937d4e7571488344abb651bb9",
+          "ttft_ms": 63.23925000000004,
+          "wall_ms": 131.4829169999996,
+          "plan_ms": 0.18537500000004314,
+          "decode_ms": 67.82625,
+          "passes": 2,
+          "proposals": 1,
+          "by_source": {
+            "schema": {
+              "passes": 2,
+              "widths": {
+                "80": 1,
+                "59": 1
+              },
+              "proposed": 137,
+              "acceptance": 1.0,
+              "emitted": 139,
+              "tokens_per_pass": 69.5,
+              "mean_elapsed_ms": 33.910458500000004,
+              "median_elapsed_ms": 33.910458500000004,
+              "median_pass_ms": 33.9121045,
+              "draft_ms": 0.003292,
+              "accepted": 137,
+              "candidate_ms": 0.003251,
+              "verify_ms": 67.82091700000001,
+              "cache_ms": 4.1e-05
+            }
+          },
+          "wide80": true,
+          "syntax": true,
+          "valid": true,
+          "calls": 4,
+          "before": {
+            "temp": 55.35,
+            "channels": 44,
+            "fan_rpm": 1395,
+            "thermal": 0,
+            "low": false
+          },
+          "after": {
+            "temp": 55.35,
+            "channels": 44,
+            "fan_rpm": 1392,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        "original_greedy": {
+          "tokens": 140,
+          "prompt_tokens": 155,
+          "stop": "eos",
+          "inputs": "99c7b39dba466ecb2286d35ea3f9cb9407cbe63b411274a5fbc86b8e8dc37923",
+          "signature": "878ed552dda79a154e475ab70ccd5466f86ae09937d4e7571488344abb651bb9",
+          "ttft_ms": 65.88304099999972,
+          "wall_ms": 706.0038749999995,
+          "plan_ms": 0.0007909999997224304,
+          "decode_ms": 639.514209,
+          "passes": 139,
+          "proposals": 0,
+          "by_source": {
+            "greedy": {
+              "passes": 139,
+              "widths": {
+                "1": 139
+              },
+              "proposed": 0,
+              "acceptance": null,
+              "emitted": 139,
+              "tokens_per_pass": 1.0,
+              "mean_elapsed_ms": 4.600486474820144,
+              "median_elapsed_ms": 4.625458,
+              "median_pass_ms": 4.625625,
+              "draft_ms": 0.010637000000000008,
+              "accepted": 0,
+              "candidate_ms": 0.005300000000000006,
+              "verify_ms": 639.4676199999999,
+              "cache_ms": 0.005337000000000006
+            }
+          },
+          "wide80": false,
+          "syntax": true,
+          "valid": true,
+          "calls": 4,
+          "before": {
+            "temp": 55.35,
+            "channels": 44,
+            "fan_rpm": 1392,
+            "thermal": 0,
+            "low": false
+          },
+          "after": {
+            "temp": 56.85,
+            "channels": 44,
+            "fan_rpm": 1403,
+            "thermal": 0,
+            "low": false
+          }
+        }
+      },
+      "match": {
+        "original": true
+      },
+      "before": {
+        "temp": 55.35,
+        "channels": 44,
+        "fan_rpm": 1395,
+        "thermal": 0,
+        "low": false
+      },
+      "after": {
+        "temp": 56.85,
+        "channels": 44,
+        "fan_rpm": 1403,
+        "thermal": 0,
+        "low": false
+      }
+    },
+    {
+      "rep": 1,
+      "id": "en_check_stock",
+      "lang": "en",
+      "order": [
+        "original_greedy",
+        "original_wide80"
+      ],
+      "rows": {
+        "original_greedy": {
+          "tokens": 140,
+          "prompt_tokens": 155,
+          "stop": "eos",
+          "inputs": "99c7b39dba466ecb2286d35ea3f9cb9407cbe63b411274a5fbc86b8e8dc37923",
+          "signature": "878ed552dda79a154e475ab70ccd5466f86ae09937d4e7571488344abb651bb9",
+          "ttft_ms": 62.110623999999646,
+          "wall_ms": 707.638416,
+          "plan_ms": 0.0008329999996448123,
+          "decode_ms": 644.9469169999999,
+          "passes": 139,
+          "proposals": 0,
+          "by_source": {
+            "greedy": {
+              "passes": 139,
+              "widths": {
+                "1": 139
+              },
+              "proposed": 0,
+              "acceptance": null,
+              "emitted": 139,
+              "tokens_per_pass": 1.0,
+              "mean_elapsed_ms": 4.639547043165468,
+              "median_elapsed_ms": 4.640542,
+              "median_pass_ms": 4.640583,
+              "draft_ms": 0.01112700000000001,
+              "accepted": 0,
+              "candidate_ms": 0.005673000000000008,
+              "verify_ms": 644.8970389999997,
+              "cache_ms": 0.005454000000000006
+            }
+          },
+          "wide80": false,
+          "syntax": true,
+          "valid": true,
+          "calls": 4,
+          "before": {
+            "temp": 56.85,
+            "channels": 44,
+            "fan_rpm": 1403,
+            "thermal": 0,
+            "low": false
+          },
+          "after": {
+            "temp": 56.9,
+            "channels": 44,
+            "fan_rpm": 1404,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        "original_wide80": {
+          "tokens": 140,
+          "prompt_tokens": 155,
+          "stop": "eos",
+          "inputs": "99c7b39dba466ecb2286d35ea3f9cb9407cbe63b411274a5fbc86b8e8dc37923",
+          "signature": "878ed552dda79a154e475ab70ccd5466f86ae09937d4e7571488344abb651bb9",
+          "ttft_ms": 67.38100000000053,
+          "wall_ms": 135.3852920000005,
+          "plan_ms": 0.2031250000005258,
+          "decode_ms": 67.65262500000001,
+          "passes": 2,
+          "proposals": 1,
+          "by_source": {
+            "schema": {
+              "passes": 2,
+              "widths": {
+                "80": 1,
+                "59": 1
+              },
+              "proposed": 137,
+              "acceptance": 1.0,
+              "emitted": 139,
+              "tokens_per_pass": 69.5,
+              "mean_elapsed_ms": 33.8223955,
+              "median_elapsed_ms": 33.8223955,
+              "median_pass_ms": 33.824520500000006,
+              "draft_ms": 0.00425,
+              "accepted": 137,
+              "candidate_ms": 0.004084,
+              "verify_ms": 67.644791,
+              "cache_ms": 0.000166
+            }
+          },
+          "wide80": true,
+          "syntax": true,
+          "valid": true,
+          "calls": 4,
+          "before": {
+            "temp": 56.9,
+            "channels": 44,
+            "fan_rpm": 1405,
+            "thermal": 0,
+            "low": false
+          },
+          "after": {
+            "temp": 56.9,
+            "channels": 44,
+            "fan_rpm": 1399,
+            "thermal": 0,
+            "low": false
+          }
+        }
+      },
+      "match": {
+        "original": true
+      },
+      "before": {
+        "temp": 56.85,
+        "channels": 44,
+        "fan_rpm": 1403,
+        "thermal": 0,
+        "low": false
+      },
+      "after": {
+        "temp": 56.9,
+        "channels": 44,
+        "fan_rpm": 1399,
+        "thermal": 0,
+        "low": false
+      }
+    },
+    {
+      "rep": 1,
+      "id": "ru_check_stock",
+      "lang": "ru",
+      "order": [
+        "original_wide80",
+        "original_greedy"
+      ],
+      "rows": {
+        "original_wide80": {
+          "tokens": 140,
+          "prompt_tokens": 176,
+          "stop": "eos",
+          "inputs": "b1c73c3adfbe16376dfb309106aae302f80170d5c10b181b02d15e68e99d84f0",
+          "signature": "fe8f741360ae5a045314631dff0d3392cc3fb0cfd7e20aced44e5a4c7f5fc306",
+          "ttft_ms": 70.69141700000021,
+          "wall_ms": 139.0554169999998,
+          "plan_ms": 0.2032500000002102,
+          "decode_ms": 67.68720800000001,
+          "passes": 2,
+          "proposals": 6,
+          "by_source": {
+            "schema": {
+              "passes": 2,
+              "widths": {
+                "80": 1,
+                "59": 1
+              },
+              "proposed": 137,
+              "acceptance": 1.0,
+              "emitted": 139,
+              "tokens_per_pass": 69.5,
+              "mean_elapsed_ms": 33.8406665,
+              "median_elapsed_ms": 33.8406665,
+              "median_pass_ms": 33.8423125,
+              "draft_ms": 0.003292,
+              "accepted": 137,
+              "candidate_ms": 0.0031669999999999997,
+              "verify_ms": 67.681333,
+              "cache_ms": 0.000125
+            }
+          },
+          "wide80": true,
+          "syntax": true,
+          "valid": true,
+          "calls": 4,
+          "before": {
+            "temp": 56.9,
+            "channels": 44,
+            "fan_rpm": 1399,
+            "thermal": 0,
+            "low": false
+          },
+          "after": {
+            "temp": 56.9,
+            "channels": 44,
+            "fan_rpm": 1413,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        "original_greedy": {
+          "tokens": 140,
+          "prompt_tokens": 176,
+          "stop": "eos",
+          "inputs": "b1c73c3adfbe16376dfb309106aae302f80170d5c10b181b02d15e68e99d84f0",
+          "signature": "fe8f741360ae5a045314631dff0d3392cc3fb0cfd7e20aced44e5a4c7f5fc306",
+          "ttft_ms": 69.32054099999988,
+          "wall_ms": 711.9890839999989,
+          "plan_ms": 0.0007499999998827889,
+          "decode_ms": 642.06275,
+          "passes": 139,
+          "proposals": 0,
+          "by_source": {
+            "greedy": {
+              "passes": 139,
+              "widths": {
+                "1": 139
+              },
+              "proposed": 0,
+              "acceptance": null,
+              "emitted": 139,
+              "tokens_per_pass": 1.0,
+              "mean_elapsed_ms": 4.618794366906475,
+              "median_elapsed_ms": 4.620167,
+              "median_pass_ms": 4.620208000000001,
+              "draft_ms": 0.011579000000000011,
+              "accepted": 0,
+              "candidate_ms": 0.005876000000000008,
+              "verify_ms": 642.0124169999996,
+              "cache_ms": 0.0057030000000000015
+            }
+          },
+          "wide80": false,
+          "syntax": true,
+          "valid": true,
+          "calls": 4,
+          "before": {
+            "temp": 56.9,
+            "channels": 44,
+            "fan_rpm": 1413,
+            "thermal": 0,
+            "low": false
+          },
+          "after": {
+            "temp": 58.55,
+            "channels": 44,
+            "fan_rpm": 1414,
+            "thermal": 0,
+            "low": false
+          }
+        }
+      },
+      "match": {
+        "original": true
+      },
+      "before": {
+        "temp": 56.9,
+        "channels": 44,
+        "fan_rpm": 1399,
+        "thermal": 0,
+        "low": false
+      },
+      "after": {
+        "temp": 58.55,
+        "channels": 44,
+        "fan_rpm": 1414,
+        "thermal": 0,
+        "low": false
+      }
+    },
+    {
+      "rep": 1,
+      "id": "en_truck_eta",
+      "lang": "en",
+      "order": [
+        "original_greedy",
+        "original_wide80"
+      ],
+      "rows": {
+        "original_greedy": {
+          "tokens": 150,
+          "prompt_tokens": 160,
+          "stop": "eos",
+          "inputs": "79d6837aeac25acf1b4b3eb2760a3bcbd6a60c79dd2753755adcac5995f04f69",
+          "signature": "1ddacb7a48fa5dbc753caa82d4fe9d829837c2dd35819aec15ccd98f12793a23",
+          "ttft_ms": 65.61979199999988,
+          "wall_ms": 754.770208,
+          "plan_ms": 0.0007499999998827889,
+          "decode_ms": 688.5523330000001,
+          "passes": 149,
+          "proposals": 0,
+          "by_source": {
+            "greedy": {
+              "passes": 149,
+              "widths": {
+                "1": 149
+              },
+              "proposed": 0,
+              "acceptance": null,
+              "emitted": 149,
+              "tokens_per_pass": 1.0,
+              "mean_elapsed_ms": 4.620760302013423,
+              "median_elapsed_ms": 4.62775,
+              "median_pass_ms": 4.627833,
+              "draft_ms": 0.012757000000000006,
+              "accepted": 0,
+              "candidate_ms": 0.006335000000000005,
+              "verify_ms": 688.493285,
+              "cache_ms": 0.0064220000000000015
+            }
+          },
+          "wide80": false,
+          "syntax": true,
+          "valid": true,
+          "calls": 5,
+          "before": {
+            "temp": 58.55,
+            "channels": 44,
+            "fan_rpm": 1414,
+            "thermal": 0,
+            "low": false
+          },
+          "after": {
+            "temp": 58.4,
+            "channels": 44,
+            "fan_rpm": 1405,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        "original_wide80": {
+          "tokens": 150,
+          "prompt_tokens": 160,
+          "stop": "eos",
+          "inputs": "79d6837aeac25acf1b4b3eb2760a3bcbd6a60c79dd2753755adcac5995f04f69",
+          "signature": "1ddacb7a48fa5dbc753caa82d4fe9d829837c2dd35819aec15ccd98f12793a23",
+          "ttft_ms": 63.4088319999983,
+          "wall_ms": 142.0969999999997,
+          "plan_ms": 0.19554099999830044,
+          "decode_ms": 78.34524999999998,
+          "passes": 2,
+          "proposals": 1,
+          "by_source": {
+            "schema": {
+              "passes": 2,
+              "widths": {
+                "80": 1,
+                "69": 1
+              },
+              "proposed": 147,
+              "acceptance": 1.0,
+              "emitted": 149,
+              "tokens_per_pass": 74.5,
+              "mean_elapsed_ms": 39.1663545,
+              "median_elapsed_ms": 39.1663545,
+              "median_pass_ms": 39.169,
+              "draft_ms": 0.0052910000000000006,
+              "accepted": 147,
+              "candidate_ms": 0.005208000000000001,
+              "verify_ms": 78.332709,
+              "cache_ms": 8.3e-05
+            }
+          },
+          "wide80": true,
+          "syntax": true,
+          "valid": true,
+          "calls": 5,
+          "before": {
+            "temp": 58.4,
+            "channels": 44,
+            "fan_rpm": 1399,
+            "thermal": 0,
+            "low": false
+          },
+          "after": {
+            "temp": 58.4,
+            "channels": 44,
+            "fan_rpm": 1408,
+            "thermal": 0,
+            "low": false
+          }
+        }
+      },
+      "match": {
+        "original": true
+      },
+      "before": {
+        "temp": 58.55,
+        "channels": 44,
+        "fan_rpm": 1414,
+        "thermal": 0,
+        "low": false
+      },
+      "after": {
+        "temp": 58.4,
+        "channels": 44,
+        "fan_rpm": 1408,
+        "thermal": 0,
+        "low": false
+      }
+    },
+    {
+      "rep": 1,
+      "id": "ru_truck_eta",
+      "lang": "ru",
+      "order": [
+        "original_wide80",
+        "original_greedy"
+      ],
+      "rows": {
+        "original_wide80": {
+          "tokens": 150,
+          "prompt_tokens": 176,
+          "stop": "eos",
+          "inputs": "4339703fc810d1b675e67795e12d66a8722d1de9914210174343c46e907358d1",
+          "signature": "bbf6dcad75efd1c59fcba8ad6889bed48910c61c1175fdb9033d3eec69825c6d",
+          "ttft_ms": 70.91491700000053,
+          "wall_ms": 149.9175000000008,
+          "plan_ms": 0.2031250000005258,
+          "decode_ms": 78.442625,
+          "passes": 2,
+          "proposals": 2,
+          "by_source": {
+            "schema": {
+              "passes": 2,
+              "widths": {
+                "80": 1,
+                "69": 1
+              },
+              "proposed": 147,
+              "acceptance": 1.0,
+              "emitted": 149,
+              "tokens_per_pass": 74.5,
+              "mean_elapsed_ms": 39.217146,
+              "median_elapsed_ms": 39.217146,
+              "median_pass_ms": 39.219125,
+              "draft_ms": 0.003958,
+              "accepted": 147,
+              "candidate_ms": 0.003916,
+              "verify_ms": 78.434292,
+              "cache_ms": 4.2e-05
+            }
+          },
+          "wide80": true,
+          "syntax": true,
+          "valid": true,
+          "calls": 5,
+          "before": {
+            "temp": 58.4,
+            "channels": 44,
+            "fan_rpm": 1408,
+            "thermal": 0,
+            "low": false
+          },
+          "after": {
+            "temp": 58.4,
+            "channels": 44,
+            "fan_rpm": 1393,
+            "thermal": 0,
+            "low": false
+          }
+        },
+        "original_greedy": {
+          "tokens": 150,
+          "prompt_tokens": 176,
+          "stop": "eos",
+          "inputs": "4339703fc810d1b675e67795e12d66a8722d1de9914210174343c46e907358d1",
+          "signature": "bbf6dcad75efd1c59fcba8ad6889bed48910c61c1175fdb9033d3eec69825c6d",
+          "ttft_ms": 70.84837499999996,
+          "wall_ms": 761.3311660000015,
+          "plan_ms": 0.000707999999960407,
+          "decode_ms": 689.801792,
+          "passes": 149,
+          "proposals": 0,
+          "by_source": {
+            "greedy": {
+              "passes": 149,
+              "widths": {
+                "1": 149
+              },
+              "proposed": 0,
+              "acceptance": null,
+              "emitted": 149,
+              "tokens_per_pass": 1.0,
+              "mean_elapsed_ms": 4.629237134228188,
+              "median_elapsed_ms": 4.630583,
+              "median_pass_ms": 4.630667,
+              "draft_ms": 0.011376000000000008,
+              "accepted": 0,
+              "candidate_ms": 0.005707000000000008,
+              "verify_ms": 689.7563329999998,
+              "cache_ms": 0.005669000000000004
+            }
+          },
+          "wide80": false,
+          "syntax": true,
+          "valid": true,
+          "calls": 5,
+          "before": {
+            "temp": 58.4,
+            "channels": 44,
+            "fan_rpm": 1393,
+            "thermal": 0,
+            "low": false
+          },
+          "after": {
+            "temp": 60.2,
+            "channels": 44,
+            "fan_rpm": 1399,
+            "thermal": 0,
+            "low": false
+          }
+        }
+      },
+      "match": {
+        "original": true
+      },
+      "before": {
+        "temp": 58.4,
+        "channels": 44,
+        "fan_rpm": 1408,
+        "thermal": 0,
+        "low": false
+      },
+      "after": {
+        "temp": 60.2,
+        "channels": 44,
+        "fan_rpm": 1399,
+        "thermal": 0,
+        "low": false
+      }
+    }
+  ],
+  "evidence": {
+    "original_greedy": {
+      "gpu": "Apple M4 Max",
+      "gpu_layers": 25,
+      "total_layers": 25,
+      "gpu_verified": true,
+      "dflash": false,
+      "feature_transport": null,
+      "draft_vocab": null,
+      "tree_attention_groups": [],
+      "metal_log": true,
+      "kernels": [],
+      "verified": true
+    },
+    "original_wide80": {
+      "gpu": "Apple M4 Max",
+      "gpu_layers": 25,
+      "total_layers": 25,
+      "gpu_verified": true,
+      "dflash": false,
+      "feature_transport": null,
+      "draft_vocab": null,
+      "tree_attention_groups": [],
+      "metal_log": true,
+      "kernels": [
+        "wide80"
+      ],
+      "verified": true
+    }
+  },
+  "hardware": {
+    "chip": "Apple M4 Max",
+    "device": "MacBook Pro",
+    "gpu_cores": 32,
+    "ram_gb": 36,
+    "macos": 27
+  },
+  "summary": {
+    "ru": {
+      "original": {
+        "matches": 4,
+        "greedy": {
+          "count": 4,
+          "tokens": 576,
+          "decode_ms": 2663.139835,
+          "tps": 216.28605168605426,
+          "ttft_ms": 71.11595799999982,
+          "wall_ms": 737.5241355000002,
+          "syntax": 4,
+          "valid": 4,
+          "wide80_used": 0
+        },
+        "wide80": {
+          "count": 4,
+          "tokens": 576,
+          "decode_ms": 292.87962400000004,
+          "tps": 1966.6782964730928,
+          "ttft_ms": 73.2559690000003,
+          "wall_ms": 147.10109400000016,
+          "syntax": 4,
+          "valid": 4,
+          "wide80_used": 4
+        }
+      }
+    },
+    "en": {
+      "original": {
+        "matches": 4,
+        "greedy": {
+          "count": 4,
+          "tokens": 576,
+          "decode_ms": 2663.29375,
+          "tps": 216.2735522508548,
+          "ttft_ms": 64.3382497499999,
+          "wall_ms": 730.7813645000001,
+          "syntax": 4,
+          "valid": 4,
+          "wide80_used": 0
+        },
+        "wide80": {
+          "count": 4,
+          "tokens": 576,
+          "decode_ms": 291.72883399999995,
+          "tps": 1974.4363013496297,
+          "ttft_ms": 64.1594372499997,
+          "wall_ms": 137.44398974999996,
+          "syntax": 4,
+          "valid": 4,
+          "wide80_used": 4
+        }
+      }
+    },
+    "all": {
+      "original": {
+        "matches": 8,
+        "greedy": {
+          "count": 8,
+          "tokens": 1152,
+          "decode_ms": 5326.433585000001,
+          "tps": 216.27980178785987,
+          "ttft_ms": 67.72710387499987,
+          "wall_ms": 734.1527500000002,
+          "syntax": 8,
+          "valid": 8,
+          "wide80_used": 0
+        },
+        "wide80": {
+          "count": 8,
+          "tokens": 1152,
+          "decode_ms": 584.6084579999999,
+          "tps": 1970.5496631730225,
+          "ttft_ms": 68.707703125,
+          "wall_ms": 142.27254187500006,
+          "syntax": 8,
+          "valid": 8,
+          "wide80_used": 8
+        }
+      }
+    }
+  },
+  "status": "complete"
+}

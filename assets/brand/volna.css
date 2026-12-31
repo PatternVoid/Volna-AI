@@ -1,0 +1,12 @@
+/* Volna AI. Scoped so a host application can keep its own theme. */
+.volna {
+  --volna-night: #071027;
+  --volna-ink: #f6fbff;
+  --volna-mist: #bed3ef;
+  --volna-mint: #80ffdf;
+  --volna-cyan: #28dfff;
+  --volna-iris: #8793ff;
+  --volna-blue: #165bdd;
+  --volna-wave: linear-gradient(128deg, var(--volna-mint), var(--volna-cyan) 50%, var(--volna-iris));
+  --volna-sans: "Helvetica Neue", Arial, sans-serif;
+}

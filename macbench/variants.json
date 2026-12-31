@@ -1,0 +1,35 @@
+{
+  "text": {
+    "file": "Volna-Heretic-text-v1.0.0.zip",
+    "sha256": "90e8a50bc020c9040fa33e0aa82f7c3920880d741544f367dbb0d3c44f9816d5",
+    "family": "text",
+    "name": "LFM3-1.7B-QAD-Q4_0.gguf",
+    "source": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+    "target": "a9d884b3cd9911746a184178388ab9528f0ac28b4cbbeb61d92591d70b62d6e4",
+    "bytes": 1049615680,
+    "chunk": 1048576,
+    "notice": "Modified by Pattern Void for Volna AI v1.0.0. Source model by Liquid AI. Changes apply to Q4_0 projection scale factors. LFM Open License v1.0 applies."
+  },
+  "vl": {
+    "file": "Volna-Heretic-vl-v1.0.0.zip",
+    "sha256": "e71954f9df7fcce49cb92d06b0ee64e449704d32922bfe28d253afa2e706585c",
+    "family": "vl",
+    "name": "LFM3-VL-2B-QAD-Q4_0.gguf",
+    "source": "621c455376cb96a20891697deb9975c6fb47dd5ea98ed3ad1f3b7e8f24f0b1e6",
+    "target": "6935fdc6a2624114914b874a44d9dfe1a8fc77523784356d5dd15ba3cd70212e",
+    "bytes": 1049615648,
+    "chunk": 1048576,
+    "notice": "Modified by Pattern Void for Volna AI v1.0.0. Source model by Liquid AI. Changes apply to Q4_0 projection scale factors. LFM Open License v1.0 applies."
+  },
+  "omni": {
+    "file": "Volna-Heretic-omni-v1.0.0.zip",
+    "sha256": "806271c36ee89e9d5d2b634832e566bf15a0cb99141f98c5e61ff6033479be03",
+    "family": "omni",
+    "name": "LFM3-Omni-2B-Q4_0.gguf",
+    "source": "6d2273a383b92dd7c5db0eb4c8dfeae13e805b485a6621c4b391ae179c2b5f28",
+    "target": "dfc89da1105247258ef935fa035c074ef39d7098985cda48301bcf73d5c24198",
+    "bytes": 1049617920,
+    "chunk": 1048576,
+    "notice": "Modified by Pattern Void for Volna AI v1.0.0. Source model by Liquid AI. Changes apply to Q4_0 projection scale factors. LFM Open License v1.0 applies."
+  }
+}

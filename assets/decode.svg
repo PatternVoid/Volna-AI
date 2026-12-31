@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="316" viewBox="0 0 1120 316">
+<title>Original versus Flow on M4 Max • LFM3-1.7B • decode throughput</title>
+<defs>
+  <linearGradient id="flow"><stop stop-color="#5264ff"/><stop offset=".52" stop-color="#20bbff"/><stop offset="1" stop-color="#48f1d8"/></linearGradient>
+  <linearGradient id="bg" x2="1" y2=".3"><stop stop-color="#060f21"/><stop offset="1" stop-color="#11163e"/></linearGradient>
+</defs>
+<rect width="1120" height="316" fill="url(#bg)" rx="22"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#f7fbff">
+<text x="36" y="47" font-size="18" fill="#90b1df" letter-spacing="2" font-weight="bold">M4 MAX   /   LFM3-1.7B</text>
+<text x="36" y="152" fill="#53efdb" font-size="84" font-weight="bold" letter-spacing="-4">1.52×</text>
+<text x="40" y="192" font-size="24" font-weight="bold">Decode speed</text>
+<text x="40" y="237" font-size="20" fill="#bed3ef">24 / 24 exact replies</text>
+<text x="40" y="270" font-size="20" fill="#bed3ef">635 ms per reply</text>
+<path d="M324 35V281" stroke="#324669"/>
+<rect x="370" y="33" width="15" height="15" rx="4" fill="#8095bb"/>
+<text x="397" y="48" font-size="20">Original</text>
+<rect x="507" y="33" width="15" height="15" rx="4" fill="#43eedb"/>
+<text x="534" y="48" font-size="20">Flow</text>
+<text x="1070" y="48" fill="#abc4ed" font-size="19" text-anchor="end">Tokens per second</text>
+<text x="370" y="108" font-size="21" font-weight="bold">English</text>
+<rect x="473" y="78" width="289.2" height="17" rx="6" fill="#8095bb"/>
+<text x="1070" y="94" font-weight="bold" text-anchor="end" fill="#bccce4" font-size="21">216.6</text>
+<rect x="473" y="104" width="468.9" height="17" rx="6" fill="url(#flow)"/>
+<text x="1070" y="120" font-weight="bold" text-anchor="end" fill="#52f4df" font-size="21">351.2</text>
+<text x="370" y="186" font-size="21" font-weight="bold">Russian</text>
+<rect x="473" y="156" width="289.6" height="17" rx="6" fill="#8095bb"/>
+<text x="1070" y="172" font-weight="bold" text-anchor="end" fill="#bccce4" font-size="21">216.9</text>
+<rect x="473" y="182" width="413.4" height="17" rx="6" fill="url(#flow)"/>
+<text x="1070" y="198" font-weight="bold" text-anchor="end" fill="#52f4df" font-size="21">309.6</text>
+<text x="370" y="264" font-size="21" font-weight="bold">Overall</text>
+<rect x="473" y="234" width="289.4" height="17" rx="6" fill="#8095bb"/>
+<text x="1070" y="250" font-weight="bold" text-anchor="end" fill="#bccce4" font-size="21">216.7</text>
+<rect x="473" y="260" width="439.4" height="17" rx="6" fill="url(#flow)"/>
+<text x="1070" y="276" font-weight="bold" text-anchor="end" fill="#52f4df" font-size="21">329.1</text>
+</g></svg>
