@@ -1,4 +1,4 @@
-"""Recalculate the archived Mac results in memory. No GPU or network required."""
+"""Check published Mac and Linux results in memory. No GPU or network required."""
 import json
 from math import isclose
 from pathlib import Path
@@ -13,6 +13,7 @@ sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE))
 
 import chart
+from xeon import tables as cpu_tables
 from macbench import consistency, measure, report, schema
 from public_cli import tools
 
@@ -223,6 +224,7 @@ def main():
         except (ValueError, KeyError, TypeError, ArithmeticError, OSError, AssertionError) as exc:
             raise ValueError(f"{name} · {exc}") from exc
     compare(MAC / "report.html", report.overview(items))
+    cpu_tables.verify(HERE.parent)
     check_prose_chart(pairs)
     for run in ("release", "nominal", "warm"):
         check_tools(rows, run)

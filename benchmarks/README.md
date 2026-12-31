@@ -79,21 +79,15 @@ python3 -I -B benchmarks/test_explorer.py
 
 ## Xeon CPU
 
-A separate four-round test ran LFM3-1.7B on an Intel Xeon Gold 5412U with 16 threads and no GPU. The Ubuntu 24.04 container had 18 logical CPUs and 10 GiB of memory on a shared host. The benchmark ran at reduced priority. Prose and code reached the 128-token cap. Calls allowed up to 320 tokens. The Linux suite uses different prompts and output lengths from the Mac suite. Compare modes within each workload.
+**Volna AI v1.0.1 · LFM3-1.7B · Ubuntu 24.04 · 16 threads · no GPU.** We built the published installer on a Xeon Gold 5412U and ran the built-in four-round suite twice, once per weight set. All 112 pairs matched. The rates below are decode tokens per second. Each ratio compares adjacent columns on the same weights.
 
-| Workload | Original tok/s | Accelerated mode | Accelerated tok/s | Ratio | Exact |
-|:---|---:|:---|---:|---:|---:|
-| Prose | 107.80 | Tree 8 | 90.63 | 0.84× | 16/16 |
-| Code | 108.05 | Tree 8 | 132.26 | 1.22× | 16/16 |
-| Tool calls | 104.75 | Wide80 | 357.65 | 3.41× | 16/16 |
-| Familiar tool calls | 104.69 | Wide80 | 350.28 | 3.35× | 8/8 |
+| Task | Stock | Stock + Volna | Ratio | Heretic | Heretic + Volna | Ratio | Pairs per weight set |
+|:---|---:|---:|---:|---:|---:|---:|---:|
+| Prose | 106.24 | 88.56 | 0.83× | 98.39 | 89.74 | 0.91× | 16 |
+| Code | 105.74 | 130.74 | 1.24× | 100.22 | 137.10 | 1.37× | 16 |
+| Tool calls | 104.17 | 357.23 | 3.43× | 98.73 | 349.91 | 3.54× | 16 |
+| Familiar calls | 100.82 | 350.64 | 3.48× | 95.74 | 365.37 | 3.82× | 8 |
 
-Original was faster for prose on this CPU. Wide80 takes advantage of the predictable structure of function names and arguments. The four-round table uses one accelerated worker configuration. The separate Linear 4 comparison pools tool runs across two configurations. Wide80 predicts calls directly from the schema and input without a draft model.
+Original finished prose sooner on average. Code ran faster with Tree 8 in all eight rounds across the two weight sets. On stock weights, Wide80 reduced the mean time to prepare a batch of tool calls from **1,790 to 680 ms**. The code and prose tasks use both languages. All tool prompts here are Russian. The separate six-workload test covers both languages on the same prompts as the Mac.
 
-Use the following configuration only on a compatible Linux x86-64 CPU with AVX-512 BW and VNNI. Run from the repository root after [installing build tools](../README.md#cpu).
-
-```bash
-VOLNA_THREADS=16 /bin/bash Ubuntu.command --cpu --compact --shortlist --head4 --vnni --lab --card
-```
-
-[CPU measurements](xeon/results.json) · [Four-round report](xeon/card.md) · [Separate run with Linear 4](xeon/linear4.md)
+[Interactive CPU results](https://volna.patternvo.id/#cpu) · [Test design, timing by round and reproduction](xeon/README.md) · [Stock card](xeon/card.md) · [Heretic card](xeon/heretic.md) · [Aggregate JSON](xeon/results.json)

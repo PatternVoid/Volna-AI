@@ -1,4 +1,4 @@
-"""Build the static M4 Max report page from its aggregate CSV."""
+"""Build the Mac and Linux report page from published measurements."""
 from argparse import ArgumentParser
 from pathlib import Path
 from html import escape
@@ -100,7 +100,8 @@ def page(data):
     backdrop = cover[cover.index("<defs>"):cover.index('<g transform="translate(80 47)')]+'</g>'
     content = {"logo":logo,"fields":"".join(fields),"nav":"".join(menu),"rules":"".join(rules),
                "panels":"".join(panels),"backdrop":backdrop,"thermal":temperatures(),
-               "standard":report_tables.standard(),"tools":report_tables.tools(),"media":report_tables.media()}
+               "standard":report_tables.standard(),"tools":report_tables.tools(),"media":report_tables.media(),
+               "cpu":report_tables.cpu()}
     template = (HERE/"site.html").read_text()
     for k,v in content.items():
         template = template.replace("{{"+k+"}}",v)

@@ -1,0 +1,118 @@
+{
+  "variant": "original",
+  "sha256": {
+    "model": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+    "draft": "21f902addbb3c402f022a63fc2b06f94393eccc091de3c9da7f61451ddd63707",
+    "engine": "fe4015252c204ea918fa5320e1894b71810dfd7fcf76ea263c735d7bf6fe76f1"
+  },
+  "pairs": [
+    {
+      "category": "prose",
+      "lang": "ru",
+      "index": 5,
+      "first_difference": 153,
+      "match": false,
+      "original": "78b1ac7a6c79bd5b425d5b2a2773df648650d424cfe997efe8c1b398f5ec7bda",
+      "volna": "6124fa18337b5df4a27b972e127a7b01655af016612121a6825e512c2fb4d3bd"
+    },
+    {
+      "category": "prose",
+      "lang": "en",
+      "index": 5,
+      "first_difference": null,
+      "match": true,
+      "original": "467a4449a2f2c692a2d9812f32e1f61cfc46e4b4ed9483e521adea6b31c3442f",
+      "volna": "467a4449a2f2c692a2d9812f32e1f61cfc46e4b4ed9483e521adea6b31c3442f"
+    },
+    {
+      "category": "prose",
+      "lang": "en",
+      "index": 4,
+      "first_difference": 145,
+      "match": false,
+      "original": "08a286ab8d2e0e00f10fc1b2cbfebbdae3d0e9d652851ede39b395ecead54dbf",
+      "volna": "a6dc1e9200386bd860ab8f5da9bee0332830f9642c99c4d30fa454b58df94073"
+    },
+    {
+      "category": "prose",
+      "lang": "ru",
+      "index": 4,
+      "first_difference": 150,
+      "match": false,
+      "original": "01dae1f032103b890f5f1443e96f67b136056060aa50beed8512bf004291d9b9",
+      "volna": "69dd465e433477071b10cea86d71c1b4c613d7d18c3ec75435077e29c79121b3"
+    },
+    {
+      "category": "prose",
+      "lang": "ru",
+      "index": 3,
+      "first_difference": null,
+      "match": true,
+      "original": "a7f1b7dd31d6310c33835f86ea8488a3759ebfeac551b3df8aa6530bba1715b8",
+      "volna": "a7f1b7dd31d6310c33835f86ea8488a3759ebfeac551b3df8aa6530bba1715b8"
+    },
+    {
+      "category": "prose",
+      "lang": "en",
+      "index": 3,
+      "first_difference": 105,
+      "match": false,
+      "original": "54eea49f3fcd1222c087c57beaae28cc3a828aa8735a12460e83dfc5ecbfd118",
+      "volna": "2a8c413ed1c01bc7722d894a3c56e193d9085700660a0b07d64b0958235808fa"
+    },
+    {
+      "category": "prose",
+      "lang": "en",
+      "index": 2,
+      "first_difference": null,
+      "match": true,
+      "original": "606264f4ef90c06b25a53b4267d0127ddef0c4a30a585c20330ad5f5dd279d96",
+      "volna": "606264f4ef90c06b25a53b4267d0127ddef0c4a30a585c20330ad5f5dd279d96"
+    },
+    {
+      "category": "prose",
+      "lang": "ru",
+      "index": 2,
+      "first_difference": 60,
+      "match": false,
+      "original": "538bc9a207da7e21b49b5cd654eecaba7729a94f9daa7401da49483c6f6935e4",
+      "volna": "e6322c00257e3f26253c37a67e8fa7d6b47df0a6ca701eda768cf1d7eecc0c34"
+    },
+    {
+      "category": "prose",
+      "lang": "ru",
+      "index": 1,
+      "first_difference": null,
+      "match": true,
+      "original": "8e3e162e166b3fb3fee41ee4bf9fb7a9d52efbe35a90c0d1e8f24dbb54558774",
+      "volna": "8e3e162e166b3fb3fee41ee4bf9fb7a9d52efbe35a90c0d1e8f24dbb54558774"
+    },
+    {
+      "category": "prose",
+      "lang": "en",
+      "index": 1,
+      "first_difference": 183,
+      "match": false,
+      "original": "e4e009a25d7490e263261f63b64cf8bde7d68103148fb3154d7ec82b21872561",
+      "volna": "1e32b53ba3f8a6aedbd8bacec836bcf0ca3ab356096ac8b54bed1831d7405b75"
+    },
+    {
+      "category": "prose",
+      "lang": "en",
+      "index": 0,
+      "first_difference": null,
+      "match": true,
+      "original": "ac63c9018a73b262c4361538ca0b1f5bd09f6130b14edec9eb7f54db94716161",
+      "volna": "ac63c9018a73b262c4361538ca0b1f5bd09f6130b14edec9eb7f54db94716161"
+    },
+    {
+      "category": "prose",
+      "lang": "ru",
+      "index": 0,
+      "first_difference": null,
+      "match": true,
+      "original": "0f9e1e8f4c6d00346a8912c0eb8fba728a524c7f8a7285ccd46d31aaffd6c2da",
+      "volna": "0f9e1e8f4c6d00346a8912c0eb8fba728a524c7f8a7285ccd46d31aaffd6c2da"
+    }
+  ]
+}

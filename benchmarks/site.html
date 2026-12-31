@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070f22">
-<meta name="description" content="Explore 312 paired M4 Max comparisons of LFM3. Select English or Russian, stock or Heretic, and compare token speed, latency, heat and correctness checks.">
+<meta name="description" content="Compare Volna AI on Apple M4 Max and Intel Xeon without a GPU. Select English or Russian, stock or Heretic, and compare token speed, latency, heat and correctness checks.">
 <title>Volna AI · Performance reports</title>
 <style>
 *{box-sizing:border-box}body{background:#070f22;color:#eaf1ff;margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
@@ -55,16 +55,28 @@ footer{max-width:100%;border-top:1px solid #2c4062;margin-top:28px;padding-botto
 #tools .scroll,#media .scroll,#standard .scroll{font-size:14px}
 @media(max-width:520px){.group section{padding:12px}.jump{font-size:13px;gap:9px 17px}.group thead th{min-width:76px}}
 @media(max-width:370px){header{gap:6px}header a{font-size:12px}#home{font-size:16px}.tabs label{padding:8px 5px}}
+.hero .cpu-link{background:#1b3254;color:#f3f9ff}.hero .cpu-link:hover{background:#294771}
+.cpu-grid,.cpu-lab{display:none}#cpu h3{margin:18px 0 10px}#cpu .scroll{font-size:14px}
+#cpu nav{margin:14px 0 6px}#cpu .tag{margin-bottom:9px}#cpu td:nth-child(4){font-weight:700}
+#cpu-stock:checked ~ #cpu-en:checked ~ .original.en,#cpu-stock:checked ~ #cpu-ru:checked ~ .original.ru,
+#cpu-heretic:checked ~ #cpu-en:checked ~ .heretic.en,#cpu-heretic:checked ~ #cpu-ru:checked ~ .heretic.ru,
+#cpu-stock:checked ~ .cpu-lab.original,#cpu-heretic:checked ~ .cpu-lab.heretic{display:block}
+#cpu-stock:checked ~ nav [for=cpu-stock],#cpu-heretic:checked ~ nav [for=cpu-heretic],
+#cpu-en:checked ~ nav [for=cpu-en],#cpu-ru:checked ~ nav [for=cpu-ru]{background:#253e6a;color:#fff}
+#cpu-stock:focus-visible ~ nav [for=cpu-stock],#cpu-heretic:focus-visible ~ nav [for=cpu-heretic],
+#cpu-en:focus-visible ~ nav [for=cpu-en],#cpu-ru:focus-visible ~ nav [for=cpu-ru]{outline:2px solid #6bffec}
+@media(max-width:520px){.hero .btn{padding:10px 11px;margin-right:5px}.hero a{font-size:12px}#cpu .scroll{font-size:13px}}
+@media(max-width:410px){.hero a:not(.btn){display:block;margin-top:15px}}
 {{rules}}
 </style>
 <main>
-<header>{{logo}}<a id="home" href="/">Volna AI</a><a href="#reports">Results</a><a href="#thermals">Thermals</a><a href="https://github.com/PatternVoid/Volna-AI">GitHub ↗</a></header>
+<header>{{logo}}<a id="home" href="/">Volna AI</a><a href="#reports">Mac</a><a href="#cpu">Linux x86</a><a href="https://github.com/PatternVoid/Volna-AI">GitHub ↗</a></header>
 <div class="hero">
 <svg viewBox="0 0 1440 466" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">{{backdrop}}</svg>
-<div class="tag">PATTERN VOID &nbsp; / &nbsp; APPLE SILICON</div>
+<div class="tag">PATTERN VOID &nbsp; / &nbsp; LOCAL INFERENCE</div>
 <h1>Volna AI reports</h1>
-<p>See how fast LFM3 runs on an M4 Max. Compare six workloads across three models, then run the same tests on your Mac.</p>
-<a class="btn" href="#reports">Explore results ↓</a> <a href="https://github.com/PatternVoid/Volna-AI/releases/latest">Download Volna AI ↗</a>
+<p>Compare LFM3 on an Apple M4 Max and an Intel Xeon CPU. Explore six workloads in English and Russian, then run the benchmarks yourself.</p>
+<a class="btn" href="#reports">Mac results ↓</a> <a class="btn cpu-link" href="#cpu">Linux results ↓</a> <a href="https://github.com/PatternVoid/Volna-AI/releases/latest">Download ↗</a>
 </div>
 <div class="tag">M4 MAX &nbsp; / &nbsp; 32 GPU CORES &nbsp; / &nbsp; 36 GiB</div>
 <div class="wrapper">
@@ -72,9 +84,9 @@ footer{max-width:100%;border-top:1px solid #2c4062;margin-top:28px;padding-botto
 <article class="metric"><div class="stat">351.2</div><p>Tokens/s on English prose with Flow. Original reached 216.6 on the same LFM3-1.7B weights.</p></article>
 <article class="metric"><div class="stat">312 / 312</div><p>Exact matches in the extended test. This counts matching tokens and stops, including truncated outputs.</p></article>
 </div>
-<div class="jump"><a href="#reports">Workloads</a><a href="#standard">Prose</a><a href="#tools">Tool calls</a><a href="#media">Images &amp; audio</a><a href="#thermals">Temperature</a><a href="#run">Benchmark your Mac →</a></div>
+<div class="jump"><a href="#reports">Workloads</a><a href="#standard">Prose</a><a href="#tools">Tool calls</a><a href="#media">Images &amp; audio</a><a href="#thermals">Temperature</a><a href="#cpu">Linux x86-64</a><a href="#run">Benchmark your Mac →</a></div>
 <div id="reports">
-<h2>Compare workloads</h2>
+<h2>Compare workloads · M4 Max</h2>
 <p class="note">Extended run · 624 timed generations. Original is the top line, with one token generated at a time. The second line uses acceleration on the same weights. Each selection covers 26 paired prompts including repeats. Scroll the table for checks and temperatures.</p>
 {{fields}}
 <nav aria-label="Choose measurement set">{{nav}}</nav>
@@ -112,6 +124,28 @@ footer{max-width:100%;border-top:1px solid #2c4062;margin-top:28px;padding-botto
 <h2>GPU temperature and power</h2><p>Standard prose run · 12 prompts per round in English and Russian, stock weights. Each trace starts after warm-up and continues after each generation. Missing sensor samples are left blank. Power covers the GPU only.</p>
 <div class="wrapper">{{thermal}}</div>
 <p>Original is the baseline. Flow and Spark are the defaults for text generation. Fast and Fusion are included as comparison modes. J / 1k reports GPU energy per 1,000 output tokens.</p>
+</div>
+<div class="group" id="cpu">
+<div class="tag">VOLNA AI v1.0.1 &nbsp; / &nbsp; CPU ONLY</div>
+<h2>Linux x86-64 · Xeon Gold 5412U</h2>
+<p><strong>LFM3-1.7B · Ubuntu 24.04 · 16 threads · AVX-512 VNNI</strong><br>
+We built the v1.0.1 release on Linux. Original generates one token at a time. Volna uses Tree 8 for writing and Wide80 for calls on the same weights.</p>
+<p><strong>For prose, start with Original.</strong> Tree 8 was slower on average in the four-round test. It changed 14 of the 24 prose outputs in the separate bilingual test. All 80 remaining pairs matched. The largest gains came from repeated tool calls.</p>
+<p>Choose the weights for both tables. The language selector filters the six workloads only. On small screens, scroll each table for timings and checks.</p>
+<input type="radio" name="cpu-weights" id="cpu-stock" checked>
+<input type="radio" name="cpu-weights" id="cpu-heretic">
+<input type="radio" name="cpu-language" id="cpu-en" checked>
+<input type="radio" name="cpu-language" id="cpu-ru">
+<nav aria-label="Choose Linux measurements">
+<div><small>Weights</small><div class="tabs"><label for="cpu-stock">Stock</label><label for="cpu-heretic">Heretic</label></div></div>
+<div><small>Workload language</small><div class="tabs"><label for="cpu-en">English</label><label for="cpu-ru">Russian</label></div></div>
+</nav>
+{{cpu}}
+<details open><summary>What the two tests measure</summary>
+<p><strong>Six workloads</strong> use the Mac test prompts through a separate Linux measurement script. Each selection contains 26 pairs. Outputs stop at 192 tokens or 320 for tool calls. Passed and EOS count accelerated results that passed the task check or ended naturally, respectively. Prose is ungraded. Python checks syntax. Tool checks compare the order and arguments in each batch. No functions or generated code were run.</p>
+<p><strong>Ubuntu.command</strong> is the built-in release test. It repeats 14 tasks in four rounds. Prose and code mix English and Russian. Both tool groups use Russian. They cover different prompts from the six-workload test. Limits are 128 tokens for prose and code and 320 for calls.</p>
+<p>Exact counts matches on input and generated tokens and the stop reason. A ratio below 1 means Original was faster. Times are means from Original to Volna. Time to stop includes prompt processing and local communication with a warm worker. Decode rates exclude the first token. This shared server exposed no CPU temperature sensor to the container.</p></details>
+<p><a href="https://github.com/PatternVoid/Volna-AI/tree/main/benchmarks/xeon">Reproduce the CPU tests and inspect each round ↗</a></p>
 </div>
 <div class="group" id="run">
 <h2>Help us measure more Macs</h2>

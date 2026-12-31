@@ -71,3 +71,41 @@ def media():
                 rows.append((model, weights, kind, *rates, f"{matches:d}/{count:d}"))
     return _table(("Model", "Weights", "Input", "Original tok/s", "Tree 8 tok/s",
                    "Tree 15 tok/s", "Adaptive tok/s", "Exact (3 tree modes)"), rows)
+
+
+def cpu():
+    from xeon import overview as x
+
+    def row(title, group, lab=False):
+        a, b = group["original"], group["volna"]
+        n, match = group["pairs"], group["matches"]
+        def compare(key):
+            return f'{a[key]:.1f} → {b[key]:.1f}'
+        ratio = f'{group["speedup"]:.2f}×' if match == n else "—"
+        result = [title, f'{a["decode_tps"]:.1f}', f'{b["decode_tps"]:.1f}', ratio,
+                  compare("ttft_ms"), compare("wall_ms"), f"{match}/{n}"]
+        if not lab:
+            result.extend(["—" if b["valid"] is None else f'{b["valid"]}/{n}', f'{b["eos"]}/{n}'])
+        return result
+
+    headers = ("Task", "Original tok/s", "Volna tok/s", "Ratio", "First token ms",
+               "To stop ms", "Exact")
+    tables = []
+    lab = x.lab_reports()
+    for variant, label in x.WEIGHTS.items():
+        by_lang = x.matrix_report(variant)
+        for lang, language in x.LANGS.items():
+            rows = [row(name, by_lang[lang][k]) for k, name in x.TASKS.items()]
+            groups = by_lang[lang]
+            exact = sum(g["matches"] for g in groups.values())
+            differences = [name for k, name in x.TASKS.items() if groups[k]["matches"] != groups[k]["pairs"]]
+            notice = (f'<p class="warn">{exact}/26 pairs matched. We omitted ratios where outputs differed '
+                      f'({", ".join(differences)}).</p>') if differences else '<p>26/26 pairs matched.</p>'
+            tables.append(f'<div class="cpu-grid {variant} {lang}"><h3>{label} · {language}</h3>'
+                          + notice + _table(headers + ("Passed", "EOS"), rows) + "</div>")
+        rows = [row(name, lab[variant][key], True) for key, name in x.LAB.items()]
+        tables.append(f'<div class="cpu-lab {variant}"><h3>Ubuntu.command · {label} · Four rounds</h3>'
+                      + '<p>Fixed mix of English and Russian prompts. All 56 pairs matched. '
+                        'All 24 proposed batches passed the argument checks, with 124 calls per mode.</p>'
+                      + _table(headers, rows) + "</div>")
+    return "".join(tables)

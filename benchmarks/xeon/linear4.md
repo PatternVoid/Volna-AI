@@ -1,3 +1,5 @@
+> **Historical run.** This experiment predates the [v1.0.1 CPU retest](README.md). It used a separate three-worker schedule.
+
 ## LFM3 · Linux x86-64 CPU
 
 Intel(R) Xeon(R) Gold 5412U · 16 threads

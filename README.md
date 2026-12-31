@@ -196,18 +196,43 @@ Explore the [tree implementation](wide/tree.h), [Metal kernels](metal), [mode se
 
 ## Linux x86-64 · CPU only
 
-**Use Original for prose on the tested Xeon.** In an earlier Ubuntu 24.04 run on an Intel Xeon Gold 5412U with 16 threads, LFM3-1.7B decoded prose at **107.8 tok/s** with Original and **90.6 tok/s** with Tree 8. Code gained **1.22×** and structured tool calls gained **3.41×**. All 56 pairs matched. The Linux test covered the text model only.
+**Choose Original for prose on this Xeon.** On six English writing prompts, Tree 8 ran slower overall and reproduced only **3/6** outputs exactly. The biggest savings came from predictable formats. Volna prepared a batch of four or five tool calls in **630 ms** on average, down from **1,710 ms**. All 18 calls had the expected arguments.
 
-From the project folder, install the build tools and run the local calibration once.
+We built [v1.0.1](https://github.com/PatternVoid/Volna-AI/releases/tag/v1.0.1) on an Intel Xeon Gold 5412U using 16 threads and no GPU. These are the **English prompts from the six-workload test**, run with a separate Linux measurement script on that release binary. Only LFM3-1.7B was tested on Linux. Stock weights are shown first.
+
+| Task | Original tok/s | Volna tok/s | Ratio | Time to stop (ms) | Exact | Passed |
+|:---|---:|---:|---:|---:|---:|---:|
+| Prose | 106.3 | 99.5 | — | 2010 → 2108 | 3/6 | — |
+| Python | 106.8 | 155.3 | 1.45× | 1795 → 1260 | 4/4 | 1/4 |
+| Math | 105.6 | 163.5 | 1.55× | 1944 → 1262 | 4/4 | 0/4 |
+| JSON | 105.6 | 210.4 | 1.99× | 1127 → 649 | 4/4 | 4/4 |
+| Tables | 106.9 | 235.9 | 2.21× | 965 → 486 | 4/4 | 3/4 |
+| Tool calls | 102.6 | 358.4 | 3.49× | 1710 → 630 | 4/4 | 4/4 |
+
+<details>
+<summary><strong>See the same six tasks with Heretic weights</strong></summary>
+
+| Task | Original tok/s | Volna tok/s | Ratio | Time to stop (ms) | Exact | Passed |
+|:---|---:|---:|---:|---:|---:|---:|
+| Prose | 104.0 | 90.5 | — | 2068 → 2320 | 2/6 | — |
+| Python | 106.3 | 163.6 | 1.54× | 1820 → 1211 | 4/4 | 1/4 |
+| Math | 105.3 | 178.4 | 1.69× | 1855 → 1121 | 4/4 | 0/4 |
+| JSON | 104.6 | 225.1 | 2.15× | 1162 → 601 | 4/4 | 3/4 |
+| Tables | 106.7 | 231.3 | 2.17× | 891 → 454 | 4/4 | 3/4 |
+| Tool calls | 103.4 | 345.5 | 3.34× | 1718 → 651 | 4/4 | 4/4 |
+
+</details>
+
+On [repeat](benchmarks/xeon/README.md#repeating-the-prose-differences), the same three stock and four Heretic prose pairs differed. A dash in Ratio means the outputs differed. Passed counts task checks for Volna. We checked syntax for Python, graded the requested format and values for JSON and tables, and checked the proposed tool calls without executing them. Prose was ungraded. The tiny math sample is sensitive to truncation and formatting. Generations stop at 192 tokens or 320 for calls.
+
+### Run on Ubuntu
 
 ```bash
-sudo apt install build-essential cmake python3 curl tar libdigest-sha-perl
-/bin/bash Ubuntu.command --cpu --tune
+sudo apt install build-essential cmake python3 curl tar libdigest-sha-perl ca-certificates
 /bin/bash Ubuntu.command --cpu --original --ask "Explain binary search."
-/bin/bash Ubuntu.command --cpu --lab --card
 ```
 
-The example runs a general CPU test. The Xeon measurements used additional flags for a compatible AVX-512 CPU and a different set of prompts from the Mac test. [See CPU settings and results for tool calls, code and prose](benchmarks/README.md#xeon-cpu) · [CPU summary](benchmarks/xeon/results.json)
+For local calibration, run `/bin/bash Ubuntu.command --cpu --tune`. The built-in `--lab` benchmark uses a separate four-round schedule with different prompts and token limits. [Inspect both CPU tests online](https://volna.patternvo.id/#cpu) · [See the CPU flags, checks and reproduction steps](benchmarks/xeon/README.md)
 
 <a id="quality"></a>
 

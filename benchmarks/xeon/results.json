@@ -1,271 +1,1218 @@
 {
-  "model": "LFM3-1.7B-QAD-Q4_0",
-  "draft": "LFM3-1.7B-DFlash2-Q4_0",
-  "build": "b13368",
-  "cpu": "Intel Xeon Gold 5412U",
-  "threads": 16,
-  "rounds": 4,
-  "measurements": {
-    "final": {
-      "text": {
-        "greedy": {
-          "mode": "greedy",
+  "runs": [
+    {
+      "run": 1,
+      "variant": "original",
+      "model_sha256": "43a7d09a0e9cba91b63eb7052488b9564569bddfd65754d2e426465e572a7452",
+      "cpu": "Intel(R) Xeon(R) Gold 5412U",
+      "threads": 16,
+      "groups": {
+        "text": {
+          "mode": "Tree 8",
           "pairs": 16,
           "matches": 16,
           "tokens": 2048,
-          "mean_ttft_ms": 108.379,
-          "decode_tps": 107.804,
-          "mean_total_ms": 1286.446,
-          "speedup_tps": 1.0,
-          "speedup_total": 1.0
+          "eos": 0,
+          "original": {
+            "decode_tps": 106.24352861883268,
+            "total_ms": 1307.091064532348,
+            "ttft_ms": 111.72414053234806,
+            "wall_ms": 1308.8503314065747
+          },
+          "volna": {
+            "decode_tps": 88.55615988195646,
+            "total_ms": 1530.9551320701662,
+            "ttft_ms": 96.83693894516615,
+            "wall_ms": 1532.3448623239528
+          },
+          "speedup": 0.8335205073964291,
+          "total_speedup": 0.853774899833212,
+          "wall_speedup": 0.854148673439981,
+          "rounds": [
+            {
+              "round": 1,
+              "first": "original",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 512,
+              "eos": 0,
+              "original": {
+                "decode_tps": 101.16089420437224,
+                "total_ms": 1373.6210357045413,
+                "ttft_ms": 118.19520145454129,
+                "wall_ms": 1374.9753364827484
+              },
+              "volna": {
+                "decode_tps": 84.84906867526797,
+                "total_ms": 1602.6063687756566,
+                "ttft_ms": 105.83095352565653,
+                "wall_ms": 1604.0126187726855
+              },
+              "speedup": 0.8387536443069593,
+              "total_speedup": 0.8571169205785365,
+              "wall_speedup": 0.8572098002164187
+            },
+            {
+              "round": 2,
+              "first": "volna",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 512,
+              "eos": 0,
+              "original": {
+                "decode_tps": 107.7263810637943,
+                "total_ms": 1287.6891982595444,
+                "ttft_ms": 108.77648675954455,
+                "wall_ms": 1289.4436489441432
+              },
+              "volna": {
+                "decode_tps": 91.89850007560995,
+                "total_ms": 1466.5316077459868,
+                "ttft_ms": 84.57216449598675,
+                "wall_ms": 1467.9037427413277
+              },
+              "speedup": 0.8530733063537029,
+              "total_speedup": 0.8780507637599999,
+              "wall_speedup": 0.8784252069117909
+            },
+            {
+              "round": 3,
+              "first": "original",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 512,
+              "eos": 0,
+              "original": {
+                "decode_tps": 111.19395357364121,
+                "total_ms": 1246.2512121679024,
+                "ttft_ms": 104.10277766790244,
+                "wall_ms": 1247.986169939395
+              },
+              "volna": {
+                "decode_tps": 89.66403296337907,
+                "total_ms": 1524.6778065563994,
+                "ttft_ms": 108.27932655639947,
+                "wall_ms": 1526.0336578357965
+              },
+              "speedup": 0.806375077795904,
+              "total_speedup": 0.8173866024735124,
+              "wall_speedup": 0.8177972769678454
+            },
+            {
+              "round": 4,
+              "first": "volna",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 512,
+              "eos": 0,
+              "original": {
+                "decode_tps": 105.39587757713873,
+                "total_ms": 1320.8028119974038,
+                "ttft_ms": 115.82209624740392,
+                "wall_ms": 1322.9961702600121
+              },
+              "volna": {
+                "decode_tps": 88.11248551463694,
+                "total_ms": 1530.004745202622,
+                "ttft_ms": 88.66531120262188,
+                "wall_ms": 1531.4294299460016
+              },
+              "speedup": 0.8360145343459742,
+              "total_speedup": 0.8632671343921139,
+              "wall_speedup": 0.8638962686688483
+            }
+          ],
+          "languages": {
+            "ru": {
+              "pairs": 12,
+              "matches": 12,
+              "tokens": 1536,
+              "eos": 0,
+              "original": {
+                "decode_tps": 105.94254491940426,
+                "total_ms": 1322.1432124597163,
+                "ttft_ms": 123.38024054304961,
+                "wall_ms": 1323.975222282267
+              },
+              "volna": {
+                "decode_tps": 83.72554120861456,
+                "total_ms": 1626.4232253247726,
+                "ttft_ms": 109.56232282477268,
+                "wall_ms": 1627.860016868605
+              },
+              "speedup": 0.7902919575163002,
+              "total_speedup": 0.8129146164865568,
+              "wall_speedup": 0.8133225268528316
+            },
+            "en": {
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 512,
+              "eos": 0,
+              "original": {
+                "decode_tps": 107.15682909308484,
+                "total_ms": 1261.9346207502435,
+                "ttft_ms": 76.7558405002434,
+                "wall_ms": 1263.4756587794982
+              },
+              "volna": {
+                "decode_tps": 107.0925575213416,
+                "total_ms": 1244.5508523063468,
+                "ttft_ms": 58.66078730634659,
+                "wall_ms": 1245.7993986899965
+              },
+              "speedup": 0.9994002102125716,
+              "total_speedup": 1.0139679052982704,
+              "wall_speedup": 1.014188688891718
+            }
+          }
         },
-        "tree": {
-          "mode": "tree8",
+        "code": {
+          "mode": "Tree 8",
           "pairs": 16,
           "matches": 16,
           "tokens": 2048,
-          "mean_ttft_ms": 100.129,
-          "decode_tps": 90.627,
-          "mean_total_ms": 1501.478,
-          "speedup_tps": 0.8407,
-          "speedup_total": 0.8568
-        }
-      },
-      "code": {
-        "greedy": {
-          "mode": "greedy",
-          "pairs": 16,
-          "matches": 16,
-          "tokens": 2048,
-          "mean_ttft_ms": 116.911,
-          "decode_tps": 108.051,
-          "mean_total_ms": 1292.277,
-          "speedup_tps": 1.0,
-          "speedup_total": 1.0
+          "eos": 0,
+          "original": {
+            "decode_tps": 105.7447867465223,
+            "total_ms": 1326.2093768713316,
+            "ttft_ms": 125.20454337133178,
+            "wall_ms": 1327.8091998654418
+          },
+          "volna": {
+            "decode_tps": 130.74078261329785,
+            "total_ms": 1078.6612524414093,
+            "ttft_ms": 107.2734615664092,
+            "wall_ms": 1079.8157225653995
+          },
+          "speedup": 1.2363804083003422,
+          "total_speedup": 1.2294957048560236,
+          "wall_speedup": 1.2296627768216466,
+          "rounds": [
+            {
+              "round": 1,
+              "first": "original",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 512,
+              "eos": 0,
+              "original": {
+                "decode_tps": 100.29497290518177,
+                "total_ms": 1395.1905935097561,
+                "ttft_ms": 128.92573175975602,
+                "wall_ms": 1396.6100820689462
+              },
+              "volna": {
+                "decode_tps": 124.95226485275214,
+                "total_ms": 1123.82765828684,
+                "ttft_ms": 107.43951878684001,
+                "wall_ms": 1125.1262625446543
+              },
+              "speedup": 1.245847735268658,
+              "total_speedup": 1.2414631222340453,
+              "wall_speedup": 1.2412918696878406
+            },
+            {
+              "round": 2,
+              "first": "volna",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 512,
+              "eos": 0,
+              "original": {
+                "decode_tps": 105.93170451554475,
+                "total_ms": 1325.8241317407997,
+                "ttft_ms": 126.93848574079942,
+                "wall_ms": 1327.603814424947
+              },
+              "volna": {
+                "decode_tps": 131.76065632995775,
+                "total_ms": 1073.9484137211978,
+                "ttft_ms": 110.07950522119775,
+                "wall_ms": 1075.0229384866543
+              },
+              "speedup": 1.2438264533978378,
+              "total_speedup": 1.234532417760049,
+              "wall_speedup": 1.2349539408841443
+            },
+            {
+              "round": 3,
+              "first": "original",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 512,
+              "eos": 0,
+              "original": {
+                "decode_tps": 112.146120163841,
+                "total_ms": 1244.7694775244136,
+                "ttft_ms": 112.31835202441377,
+                "wall_ms": 1246.299096790608
+              },
+              "volna": {
+                "decode_tps": 132.58172592832142,
+                "total_ms": 1053.7578263215066,
+                "ttft_ms": 95.85809232150659,
+                "wall_ms": 1054.9022640334442
+              },
+              "speedup": 1.1822230295138594,
+              "total_speedup": 1.1812671246008173,
+              "wall_speedup": 1.1814356071484322
+            },
+            {
+              "round": 4,
+              "first": "volna",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 512,
+              "eos": 0,
+              "original": {
+                "decode_tps": 105.27033872351778,
+                "total_ms": 1339.053304710358,
+                "ttft_ms": 132.6356039603579,
+                "wall_ms": 1340.723806177266
+              },
+              "volna": {
+                "decode_tps": 134.05188217278868,
+                "total_ms": 1063.1111114360924,
+                "ttft_ms": 115.71672993609243,
+                "wall_ms": 1064.211425196845
+              },
+              "speedup": 1.2734060115913828,
+              "total_speedup": 1.2595610094804783,
+              "wall_speedup": 1.259828427353404
+            }
+          ],
+          "languages": {
+            "en": {
+              "pairs": 8,
+              "matches": 8,
+              "tokens": 1024,
+              "eos": 0,
+              "original": {
+                "decode_tps": 104.05762898141242,
+                "total_ms": 1339.3566911321334,
+                "ttft_ms": 118.87914188213335,
+                "wall_ms": 1340.803833125392
+              },
+              "volna": {
+                "decode_tps": 121.88558743267221,
+                "total_ms": 1151.1497071250583,
+                "ttft_ms": 109.18894150005835,
+                "wall_ms": 1152.1410433924757
+              },
+              "speedup": 1.1713277404623967,
+              "total_speedup": 1.163494793806718,
+              "wall_speedup": 1.1637497343011054
+            },
+            "ru": {
+              "pairs": 8,
+              "matches": 8,
+              "tokens": 1024,
+              "eos": 0,
+              "original": {
+                "decode_tps": 107.48755627722335,
+                "total_ms": 1313.0620626105303,
+                "ttft_ms": 131.5299448605302,
+                "wall_ms": 1314.8145666054916
+              },
+              "volna": {
+                "decode_tps": 140.98347154891496,
+                "total_ms": 1006.17279775776,
+                "ttft_ms": 105.35798163276004,
+                "wall_ms": 1007.4904017383233
+              },
+              "speedup": 1.3116259819443807,
+              "total_speedup": 1.305006521282098,
+              "wall_speedup": 1.305039297979327
+            }
+          }
         },
-        "tree": {
-          "mode": "tree8",
-          "pairs": 16,
-          "matches": 16,
-          "tokens": 2048,
-          "mean_ttft_ms": 104.197,
-          "decode_tps": 132.262,
-          "mean_total_ms": 1064.411,
-          "speedup_tps": 1.2241,
-          "speedup_total": 1.2141
-        }
-      },
-      "calls": {
-        "greedy": {
-          "mode": "greedy",
-          "pairs": 16,
-          "matches": 16,
-          "tokens": 2420,
-          "mean_ttft_ms": 340.593,
-          "decode_tps": 104.75,
-          "mean_total_ms": 1774.966,
-          "speedup_tps": 1.0,
-          "speedup_total": 1.0
-        },
-        "tree": {
+        "calls": {
           "mode": "Wide80",
           "pairs": 16,
           "matches": 16,
           "tokens": 2420,
-          "mean_ttft_ms": 254.714,
-          "decode_tps": 357.65,
-          "mean_total_ms": 674.818,
-          "speedup_tps": 3.4143,
-          "speedup_total": 2.6303
-        }
-      },
-      "familiar": {
-        "greedy": {
-          "mode": "greedy",
-          "pairs": 8,
-          "matches": 8,
-          "tokens": 1224,
-          "mean_ttft_ms": 360.935,
-          "decode_tps": 104.687,
-          "mean_total_ms": 1812.878,
-          "speedup_tps": 1.0,
-          "speedup_total": 1.0
+          "eos": 16,
+          "original": {
+            "decode_tps": 104.1739457660573,
+            "total_ms": 1787.6020005152752,
+            "ttft_ms": 345.3027874527752,
+            "wall_ms": 1789.6290740027325
+          },
+          "volna": {
+            "decode_tps": 357.226737761611,
+            "total_ms": 678.6309750790729,
+            "ttft_ms": 258.02975989157284,
+            "wall_ms": 679.9170169106219
+          },
+          "speedup": 3.4291370566286563,
+          "total_speedup": 2.634129690745382,
+          "wall_speedup": 2.632128670840411,
+          "rounds": [
+            {
+              "round": 1,
+              "first": "original",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 605,
+              "eos": 4,
+              "original": {
+                "decode_tps": 101.63181410473136,
+                "total_ms": 1843.733354557441,
+                "ttft_ms": 365.3576970574411,
+                "wall_ms": 1845.5420257523656
+              },
+              "volna": {
+                "decode_tps": 365.70111712217124,
+                "total_ms": 670.3513319815966,
+                "ttft_ms": 259.4966942315965,
+                "wall_ms": 671.6623424435966
+              },
+              "speedup": 3.598293706981527,
+              "total_speedup": 2.7503985844367023,
+              "wall_speedup": 2.7477229392346745
+            },
+            {
+              "round": 2,
+              "first": "volna",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 605,
+              "eos": 4,
+              "original": {
+                "decode_tps": 103.26352806693055,
+                "total_ms": 1785.3368520660706,
+                "ttft_ms": 330.3216805660707,
+                "wall_ms": 1787.1708397869952
+              },
+              "volna": {
+                "decode_tps": 363.0176517478128,
+                "total_ms": 658.2164222196086,
+                "ttft_ms": 244.32470296960855,
+                "wall_ms": 659.3971247202717
+              },
+              "speedup": 3.5154488573402403,
+              "total_speedup": 2.712385762186905,
+              "wall_speedup": 2.7103103316459647
+            },
+            {
+              "round": 3,
+              "first": "original",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 605,
+              "eos": 4,
+              "original": {
+                "decode_tps": 110.1488532340301,
+                "total_ms": 1681.4291016998775,
+                "ttft_ms": 317.36587644987753,
+                "wall_ms": 1683.6094197351485
+              },
+              "volna": {
+                "decode_tps": 353.5264714642471,
+                "total_ms": 675.5555272135251,
+                "ttft_ms": 250.55199246352512,
+                "wall_ms": 676.8252335023135
+              },
+              "speedup": 3.2095338361182897,
+              "total_speedup": 2.488957656279263,
+              "wall_speedup": 2.487509827349535
+            },
+            {
+              "round": 4,
+              "first": "volna",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 605,
+              "eos": 4,
+              "original": {
+                "decode_tps": 102.08984899004071,
+                "total_ms": 1839.9086937377115,
+                "ttft_ms": 368.1658957377114,
+                "wall_ms": 1842.1940107364208
+              },
+              "volna": {
+                "decode_tps": 347.2744120962587,
+                "total_ms": 710.4006189015612,
+                "ttft_ms": 277.7456499015612,
+                "wall_ms": 711.7833669763058
+              },
+              "speedup": 3.4016546750905348,
+              "total_speedup": 2.5899593057542987,
+              "wall_speedup": 2.588138605376746
+            }
+          ],
+          "languages": {
+            "ru": {
+              "pairs": 16,
+              "matches": 16,
+              "tokens": 2420,
+              "eos": 16,
+              "original": {
+                "decode_tps": 104.1739457660573,
+                "total_ms": 1787.6020005152752,
+                "ttft_ms": 345.3027874527752,
+                "wall_ms": 1789.6290740027325
+              },
+              "volna": {
+                "decode_tps": 357.226737761611,
+                "total_ms": 678.6309750790729,
+                "ttft_ms": 258.02975989157284,
+                "wall_ms": 679.9170169106219
+              },
+              "speedup": 3.4291370566286563,
+              "total_speedup": 2.634129690745382,
+              "wall_speedup": 2.632128670840411
+            }
+          }
         },
-        "tree": {
+        "familiar": {
           "mode": "Wide80",
           "pairs": 8,
           "matches": 8,
           "tokens": 1224,
-          "mean_ttft_ms": 246.612,
-          "decode_tps": 350.282,
-          "mean_total_ms": 680.549,
-          "speedup_tps": 3.346,
-          "speedup_total": 2.6638
+          "eos": 8,
+          "original": {
+            "decode_tps": 100.82258623397982,
+            "total_ms": 1865.2129385136477,
+            "ttft_ms": 357.6142378886479,
+            "wall_ms": 1867.3167224333156
+          },
+          "volna": {
+            "decode_tps": 350.64374545374056,
+            "total_ms": 677.6818505993548,
+            "ttft_ms": 244.1934397243548,
+            "wall_ms": 678.9484632899985
+          },
+          "speedup": 3.4778293093969905,
+          "total_speedup": 2.7523430601897005,
+          "wall_speedup": 2.7503070165072763,
+          "rounds": [
+            {
+              "round": 1,
+              "first": "original",
+              "pairs": 2,
+              "matches": 2,
+              "tokens": 306,
+              "eos": 2,
+              "original": {
+                "decode_tps": 94.57046790932783,
+                "total_ms": 1972.787848960585,
+                "ttft_ms": 365.5207669605852,
+                "wall_ms": 1974.7316649882123
+              },
+              "volna": {
+                "decode_tps": 363.9714498591745,
+                "total_ms": 658.8229615133912,
+                "ttft_ms": 241.20778851339128,
+                "wall_ms": 660.1219434523955
+              },
+              "speedup": 3.848679803595163,
+              "total_speedup": 2.9944127090362294,
+              "wall_speedup": 2.9914649627620196
+            },
+            {
+              "round": 2,
+              "first": "volna",
+              "pairs": 2,
+              "matches": 2,
+              "tokens": 306,
+              "eos": 2,
+              "original": {
+                "decode_tps": 104.39361797720738,
+                "total_ms": 1795.9371494715942,
+                "ttft_ms": 339.90944447159427,
+                "wall_ms": 1797.7385364938527
+              },
+              "volna": {
+                "decode_tps": 359.2378650994247,
+                "total_ms": 654.2658774487235,
+                "ttft_ms": 231.14789694872348,
+                "wall_ms": 655.5014898767695
+              },
+              "speedup": 3.4411860807224666,
+              "total_speedup": 2.744965328888555,
+              "wall_speedup": 2.7425392073964887
+            },
+            {
+              "round": 3,
+              "first": "original",
+              "pairs": 2,
+              "matches": 2,
+              "tokens": 306,
+              "eos": 2,
+              "original": {
+                "decode_tps": 101.63134163156982,
+                "total_ms": 1842.2352220168048,
+                "ttft_ms": 346.63359401680475,
+                "wall_ms": 1844.7427310748026
+              },
+              "volna": {
+                "decode_tps": 341.48600849259975,
+                "total_ms": 678.7766749864868,
+                "ttft_ms": 233.6632699864868,
+                "wall_ms": 680.004125344567
+              },
+              "speedup": 3.360046251583908,
+              "total_speedup": 2.7140520437793185,
+              "wall_speedup": 2.712840499519098
+            },
+            {
+              "round": 4,
+              "first": "volna",
+              "pairs": 2,
+              "matches": 2,
+              "tokens": 306,
+              "eos": 2,
+              "original": {
+                "decode_tps": 103.29606970092587,
+                "total_ms": 1849.8915336056075,
+                "ttft_ms": 378.39314610560734,
+                "wall_ms": 1852.0539571763948
+              },
+              "volna": {
+                "decode_tps": 339.2046345350688,
+                "total_ms": 718.8618884488176,
+                "ttft_ms": 270.7548034488176,
+                "wall_ms": 720.1662944862619
+              },
+              "speedup": 3.2838096891505293,
+              "total_speedup": 2.573361536243576,
+              "wall_speedup": 2.571703190438226
+            }
+          ],
+          "languages": {
+            "ru": {
+              "pairs": 8,
+              "matches": 8,
+              "tokens": 1224,
+              "eos": 8,
+              "original": {
+                "decode_tps": 100.82258623397982,
+                "total_ms": 1865.2129385136477,
+                "ttft_ms": 357.6142378886479,
+                "wall_ms": 1867.3167224333156
+              },
+              "volna": {
+                "decode_tps": 350.64374545374056,
+                "total_ms": 677.6818505993548,
+                "ttft_ms": 244.1934397243548,
+                "wall_ms": 678.9484632899985
+              },
+              "speedup": 3.4778293093969905,
+              "total_speedup": 2.7523430601897005,
+              "wall_speedup": 2.7503070165072763
+            }
+          }
         }
       }
     },
-    "chosen": {
-      "text": {
-        "greedy": {
-          "mode": "greedy",
+    {
+      "run": 2,
+      "variant": "heretic",
+      "model_sha256": "a9d884b3cd9911746a184178388ab9528f0ac28b4cbbeb61d92591d70b62d6e4",
+      "cpu": "Intel(R) Xeon(R) Gold 5412U",
+      "threads": 16,
+      "groups": {
+        "text": {
+          "mode": "Tree 8",
           "pairs": 16,
           "matches": 16,
           "tokens": 2048,
-          "mean_ttft_ms": 110.276,
-          "decode_tps": 106.814,
-          "mean_total_ms": 1299.256,
-          "speedup_tps": 1.0,
-          "speedup_total": 1.0
+          "eos": 0,
+          "original": {
+            "decode_tps": 98.3906725051734,
+            "total_ms": 1404.1019900163992,
+            "ttft_ms": 113.32922907889889,
+            "wall_ms": 1405.5019024817739
+          },
+          "volna": {
+            "decode_tps": 89.74120617908203,
+            "total_ms": 1516.1427303395299,
+            "ttft_ms": 100.96228640202992,
+            "wall_ms": 1517.432110325899
+          },
+          "speedup": 0.9120905863750796,
+          "total_speedup": 0.9261014559638195,
+          "wall_speedup": 0.9262370902246916,
+          "rounds": [
+            {
+              "round": 1,
+              "first": "original",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 512,
+              "eos": 0,
+              "original": {
+                "decode_tps": 87.43462173405037,
+                "total_ms": 1579.8536060503448,
+                "ttft_ms": 127.33974505034494,
+                "wall_ms": 1581.215822021477
+              },
+              "volna": {
+                "decode_tps": 93.25408212263973,
+                "total_ms": 1463.5780655056792,
+                "ttft_ms": 101.70738800567928,
+                "wall_ms": 1464.735128567554
+              },
+              "speedup": 1.066557849432807,
+              "total_speedup": 1.0794460803185728,
+              "wall_speedup": 1.0795233835675369
+            },
+            {
+              "round": 2,
+              "first": "volna",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 512,
+              "eos": 0,
+              "original": {
+                "decode_tps": 107.97460292296202,
+                "total_ms": 1281.6804092639334,
+                "ttft_ms": 105.47788976393336,
+                "wall_ms": 1283.0499102710746
+              },
+              "volna": {
+                "decode_tps": 86.58213359811376,
+                "total_ms": 1558.8248557507034,
+                "ttft_ms": 92.00953575070342,
+                "wall_ms": 1560.2910975576378
+              },
+              "speedup": 0.8018749896203702,
+              "total_speedup": 0.8222093742832308,
+              "wall_speedup": 0.8223144465026201
+            },
+            {
+              "round": 3,
+              "first": "original",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 512,
+              "eos": 0,
+              "original": {
+                "decode_tps": 107.23231020183634,
+                "total_ms": 1287.3928515369353,
+                "ttft_ms": 103.04832178693512,
+                "wall_ms": 1288.7726422050036
+              },
+              "volna": {
+                "decode_tps": 87.94216238145387,
+                "total_ms": 1555.5466058206239,
+                "ttft_ms": 111.4156388206236,
+                "wall_ms": 1556.776454206556
+              },
+              "speedup": 0.8201088106367018,
+              "total_speedup": 0.8276144518715819,
+              "wall_speedup": 0.8278469517717968
+            },
+            {
+              "round": 4,
+              "first": "volna",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 512,
+              "eos": 0,
+              "original": {
+                "decode_tps": 94.07197428308366,
+                "total_ms": 1467.481093214382,
+                "ttft_ms": 117.45095971438212,
+                "wall_ms": 1468.9692354295403
+              },
+              "volna": {
+                "decode_tps": 91.50483446023863,
+                "total_ms": 1486.6213942811135,
+                "ttft_ms": 98.71658303111336,
+                "wall_ms": 1487.925760971848
+              },
+              "speedup": 0.9727108967106406,
+              "total_speedup": 0.9871249659527556,
+              "wall_speedup": 0.9872597638675695
+            }
+          ],
+          "languages": {
+            "ru": {
+              "pairs": 12,
+              "matches": 12,
+              "tokens": 1536,
+              "eos": 0,
+              "original": {
+                "decode_tps": 99.36977427903044,
+                "total_ms": 1403.548710700098,
+                "ttft_ms": 125.4940817000978,
+                "wall_ms": 1405.0163670714635
+              },
+              "volna": {
+                "decode_tps": 85.1210653951652,
+                "total_ms": 1605.8219116903965,
+                "ttft_ms": 113.82930785706323,
+                "wall_ms": 1607.2081492554087
+              },
+              "speedup": 0.8566092256197056,
+              "total_speedup": 0.8740375881548582,
+              "wall_speedup": 0.8741968908771294
+            },
+            "en": {
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 512,
+              "eos": 0,
+              "original": {
+                "decode_tps": 95.56580987522963,
+                "total_ms": 1405.761827965302,
+                "ttft_ms": 76.83467121530217,
+                "wall_ms": 1406.9585087127052
+              },
+              "volna": {
+                "decode_tps": 107.19615700291592,
+                "total_ms": 1247.10518628693,
+                "ttft_ms": 62.361222036929966,
+                "wall_ms": 1248.1039935373701
+              },
+              "speedup": 1.1216998751213518,
+              "total_speedup": 1.1272199357543757,
+              "wall_speedup": 1.1272766660453593
+            }
+          }
         },
-        "tree": {
-          "mode": "tree8",
+        "code": {
+          "mode": "Tree 8",
           "pairs": 16,
           "matches": 16,
           "tokens": 2048,
-          "mean_ttft_ms": 99.887,
-          "decode_tps": 89.483,
-          "mean_total_ms": 1519.153,
-          "speedup_tps": 0.8377,
-          "speedup_total": 0.8553
+          "eos": 0,
+          "original": {
+            "decode_tps": 100.22118790029228,
+            "total_ms": 1387.617436526238,
+            "ttft_ms": 120.420323213738,
+            "wall_ms": 1388.9755340642296
+          },
+          "volna": {
+            "decode_tps": 137.0982329603606,
+            "total_ms": 1028.7625924551044,
+            "ttft_ms": 102.41950795510448,
+            "wall_ms": 1029.7986929072067
+          },
+          "speedup": 1.3679565751780596,
+          "total_speedup": 1.3488218241049565,
+          "wall_speedup": 1.3487835473387881,
+          "rounds": [
+            {
+              "round": 1,
+              "first": "original",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 512,
+              "eos": 0,
+              "original": {
+                "decode_tps": 92.26639772973299,
+                "total_ms": 1508.2350592517028,
+                "ttft_ms": 131.7859605017028,
+                "wall_ms": 1509.4968330231495
+              },
+              "volna": {
+                "decode_tps": 142.92656284338028,
+                "total_ms": 981.2494302496141,
+                "ttft_ms": 92.68122099961411,
+                "wall_ms": 982.124847418163
+              },
+              "speedup": 1.5490640835685512,
+              "total_speedup": 1.5370557299259089,
+              "wall_speedup": 1.536970413681475
+            },
+            {
+              "round": 2,
+              "first": "volna",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 512,
+              "eos": 0,
+              "original": {
+                "decode_tps": 108.0161539493549,
+                "total_ms": 1287.3445781977782,
+                "ttft_ms": 111.5945134477782,
+                "wall_ms": 1288.6337201925926
+              },
+              "volna": {
+                "decode_tps": 134.43032134454504,
+                "total_ms": 1052.5517475181584,
+                "ttft_ms": 107.82440676815841,
+                "wall_ms": 1053.5010260064155
+              },
+              "speedup": 1.2445390474426152,
+              "total_speedup": 1.223070106750803,
+              "wall_speedup": 1.2231917087708135
+            },
+            {
+              "round": 3,
+              "first": "original",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 512,
+              "eos": 0,
+              "original": {
+                "decode_tps": 107.20129764689133,
+                "total_ms": 1305.7317639879493,
+                "ttft_ms": 121.04461198794931,
+                "wall_ms": 1307.002710411325
+              },
+              "volna": {
+                "decode_tps": 135.00321502981225,
+                "total_ms": 1040.6005117573236,
+                "ttft_ms": 99.88217425732371,
+                "wall_ms": 1041.7771695065312
+              },
+              "speedup": 1.2593431049174164,
+              "total_speedup": 1.2547867786292772,
+              "wall_speedup": 1.2545895117191193
+            },
+            {
+              "round": 4,
+              "first": "volna",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 512,
+              "eos": 0,
+              "original": {
+                "decode_tps": 95.35235089759882,
+                "total_ms": 1449.1583446675218,
+                "ttft_ms": 117.25620691752172,
+                "wall_ms": 1450.768872629851
+              },
+              "volna": {
+                "decode_tps": 136.359958866342,
+                "total_ms": 1040.6486802953218,
+                "ttft_ms": 109.29022979532171,
+                "wall_ms": 1041.7917286977172
+              },
+              "speedup": 1.4300639426581336,
+              "total_speedup": 1.392552906766067,
+              "wall_speedup": 1.3925709262861707
+            }
+          ],
+          "languages": {
+            "en": {
+              "pairs": 8,
+              "matches": 8,
+              "tokens": 1024,
+              "eos": 0,
+              "original": {
+                "decode_tps": 101.14086731085845,
+                "total_ms": 1371.3263107693904,
+                "ttft_ms": 115.65188976939035,
+                "wall_ms": 1372.5236517202575
+              },
+              "volna": {
+                "decode_tps": 137.031958649234,
+                "total_ms": 1029.0982256978336,
+                "ttft_ms": 102.3071234478338,
+                "wall_ms": 1030.0521585450042
+              },
+              "speedup": 1.3548624042155342,
+              "total_speedup": 1.3325514285475433,
+              "wall_speedup": 1.3324797587522266
+            },
+            "ru": {
+              "pairs": 8,
+              "matches": 8,
+              "tokens": 1024,
+              "eos": 0,
+              "original": {
+                "decode_tps": 99.31808316515924,
+                "total_ms": 1403.9085622830855,
+                "ttft_ms": 125.18875665808564,
+                "wall_ms": 1405.4274164082017
+              },
+              "volna": {
+                "decode_tps": 137.1645714084911,
+                "total_ms": 1028.426959212375,
+                "ttft_ms": 102.53189246237517,
+                "wall_ms": 1029.5452272694092
+              },
+              "speedup": 1.3810634180323005,
+              "total_speedup": 1.3651028395427076,
+              "wall_speedup": 1.3650953636448964
+            }
+          }
         },
-        "linear4": {
-          "mode": "linear4",
-          "pairs": 16,
-          "matches": 16,
-          "tokens": 2048,
-          "mean_ttft_ms": 111.155,
-          "decode_tps": 98.164,
-          "mean_total_ms": 1404.907,
-          "speedup_tps": 0.919,
-          "speedup_total": 0.9248
-        }
-      },
-      "code": {
-        "greedy": {
-          "mode": "greedy",
-          "pairs": 16,
-          "matches": 16,
-          "tokens": 2048,
-          "mean_ttft_ms": 117.751,
-          "decode_tps": 107.41,
-          "mean_total_ms": 1300.138,
-          "speedup_tps": 1.0,
-          "speedup_total": 1.0
-        },
-        "tree": {
-          "mode": "tree8",
-          "pairs": 16,
-          "matches": 16,
-          "tokens": 2048,
-          "mean_ttft_ms": 109.512,
-          "decode_tps": 129.089,
-          "mean_total_ms": 1093.332,
-          "speedup_tps": 1.2018,
-          "speedup_total": 1.1892
-        },
-        "linear4": {
-          "mode": "linear4",
-          "pairs": 16,
-          "matches": 16,
-          "tokens": 2048,
-          "mean_ttft_ms": 124.056,
-          "decode_tps": 118.438,
-          "mean_total_ms": 1196.351,
-          "speedup_tps": 1.1027,
-          "speedup_total": 1.0868
-        }
-      },
-      "calls": {
-        "greedy": {
-          "mode": "greedy",
-          "pairs": 16,
-          "matches": 16,
-          "tokens": 2420,
-          "mean_ttft_ms": 346.621,
-          "decode_tps": 103.652,
-          "mean_total_ms": 1796.182,
-          "speedup_tps": 1.0,
-          "speedup_total": 1.0
-        },
-        "tree": {
+        "calls": {
           "mode": "Wide80",
           "pairs": 16,
           "matches": 16,
           "tokens": 2420,
-          "mean_ttft_ms": 265.401,
-          "decode_tps": 353.661,
-          "mean_total_ms": 690.243,
-          "speedup_tps": 3.412,
-          "speedup_total": 2.6022
+          "eos": 16,
+          "original": {
+            "decode_tps": 98.72649148747641,
+            "total_ms": 1862.7794458191877,
+            "ttft_ms": 340.89815806918784,
+            "wall_ms": 1864.5131263619987
+          },
+          "volna": {
+            "decode_tps": 349.91236232376434,
+            "total_ms": 690.0135771171116,
+            "ttft_ms": 260.62034561711164,
+            "wall_ms": 691.2447921786224
+          },
+          "speedup": 3.544260077024526,
+          "total_speedup": 2.6996272357450004,
+          "wall_speedup": 2.6973268333574594,
+          "rounds": [
+            {
+              "round": 1,
+              "first": "original",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 605,
+              "eos": 4,
+              "original": {
+                "decode_tps": 92.15947179865704,
+                "total_ms": 1974.0837930753717,
+                "ttft_ms": 343.75760882537185,
+                "wall_ms": 1975.7764893001877
+              },
+              "volna": {
+                "decode_tps": 356.4852727321245,
+                "total_ms": 669.2890722357644,
+                "ttft_ms": 247.81303523576435,
+                "wall_ms": 670.4245237633586
+              },
+              "speedup": 3.8681349380012318,
+              "total_speedup": 2.9495234196502453,
+              "wall_speedup": 2.9470528288693427
+            },
+            {
+              "round": 2,
+              "first": "volna",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 605,
+              "eos": 4,
+              "original": {
+                "decode_tps": 105.89190959429342,
+                "total_ms": 1756.5940060029243,
+                "ttft_ms": 337.69429425292424,
+                "wall_ms": 1758.2599387969822
+              },
+              "volna": {
+                "decode_tps": 350.7228059437917,
+                "total_ms": 692.2030157402721,
+                "ttft_ms": 263.8020179902721,
+                "wall_ms": 693.4379892190918
+              },
+              "speedup": 3.3120831165244407,
+              "total_speedup": 2.5376861499575325,
+              "wall_speedup": 2.535569100817549
+            },
+            {
+              "round": 3,
+              "first": "original",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 605,
+              "eos": 4,
+              "original": {
+                "decode_tps": 106.14529763707948,
+                "total_ms": 1756.20324248456,
+                "ttft_ms": 340.69070123455987,
+                "wall_ms": 1757.8885120456107
+              },
+              "volna": {
+                "decode_tps": 343.0585412327601,
+                "total_ms": 704.0195297164504,
+                "ttft_ms": 266.04763296645035,
+                "wall_ms": 705.2398734958842
+              },
+              "speedup": 3.2319711647114953,
+              "total_speedup": 2.494537677373645,
+              "wall_speedup": 2.4926107812533798
+            },
+            {
+              "round": 4,
+              "first": "volna",
+              "pairs": 4,
+              "matches": 4,
+              "tokens": 605,
+              "eos": 4,
+              "original": {
+                "decode_tps": 92.587644899308,
+                "total_ms": 1964.2367417138953,
+                "ttft_ms": 341.4500279638953,
+                "wall_ms": 1966.1275653052144
+              },
+              "volna": {
+                "decode_tps": 349.64303116194736,
+                "total_ms": 694.5426907759597,
+                "ttft_ms": 264.8186962759598,
+                "wall_ms": 695.8767822361551
+              },
+              "speedup": 3.7763465259559763,
+              "total_speedup": 2.8281008033061337,
+              "wall_speedup": 2.82539612686486
+            }
+          ],
+          "languages": {
+            "ru": {
+              "pairs": 16,
+              "matches": 16,
+              "tokens": 2420,
+              "eos": 16,
+              "original": {
+                "decode_tps": 98.72649148747641,
+                "total_ms": 1862.7794458191877,
+                "ttft_ms": 340.89815806918784,
+                "wall_ms": 1864.5131263619987
+              },
+              "volna": {
+                "decode_tps": 349.91236232376434,
+                "total_ms": 690.0135771171116,
+                "ttft_ms": 260.62034561711164,
+                "wall_ms": 691.2447921786224
+              },
+              "speedup": 3.544260077024526,
+              "total_speedup": 2.6996272357450004,
+              "wall_speedup": 2.6973268333574594
+            }
+          }
         },
-        "linear4": {
+        "familiar": {
           "mode": "Wide80",
-          "pairs": 16,
-          "matches": 16,
-          "tokens": 2420,
-          "mean_ttft_ms": 335.074,
-          "decode_tps": 361.879,
-          "mean_total_ms": 750.267,
-          "speedup_tps": 3.4913,
-          "speedup_total": 2.3941
-        }
-      },
-      "familiar": {
-        "greedy": {
-          "mode": "greedy",
           "pairs": 8,
           "matches": 8,
           "tokens": 1224,
-          "mean_ttft_ms": 357.282,
-          "decode_tps": 102.069,
-          "mean_total_ms": 1846.468,
-          "speedup_tps": 1.0,
-          "speedup_total": 1.0
-        },
-        "tree": {
-          "mode": "Wide80",
-          "pairs": 8,
-          "matches": 8,
-          "tokens": 1224,
-          "mean_ttft_ms": 249.092,
-          "decode_tps": 364.945,
-          "mean_total_ms": 665.593,
-          "speedup_tps": 3.5755,
-          "speedup_total": 2.7742
-        },
-        "linear4": {
-          "mode": "Wide80",
-          "pairs": 8,
-          "matches": 8,
-          "tokens": 1224,
-          "mean_ttft_ms": 351.575,
-          "decode_tps": 354.2,
-          "mean_total_ms": 780.71,
-          "speedup_tps": 3.4702,
-          "speedup_total": 2.3651
+          "eos": 8,
+          "original": {
+            "decode_tps": 95.73765673035425,
+            "total_ms": 1932.5356234533012,
+            "ttft_ms": 344.8635914533013,
+            "wall_ms": 1934.2911828716751
+          },
+          "volna": {
+            "decode_tps": 365.3705904456678,
+            "total_ms": 644.1811807455567,
+            "ttft_ms": 228.1652123705568,
+            "wall_ms": 645.3109825961292
+          },
+          "speedup": 3.8163728142494286,
+          "total_speedup": 2.9999877072109435,
+          "wall_speedup": 2.9974558546793864,
+          "rounds": [
+            {
+              "round": 1,
+              "first": "original",
+              "pairs": 2,
+              "matches": 2,
+              "tokens": 306,
+              "eos": 2,
+              "original": {
+                "decode_tps": 83.9675784087942,
+                "total_ms": 2150.4986848827916,
+                "ttft_ms": 340.27618138279166,
+                "wall_ms": 2152.1682089660317
+              },
+              "volna": {
+                "decode_tps": 393.67795218374386,
+                "total_ms": 597.8890389546848,
+                "ttft_ms": 211.7866444546848,
+                "wall_ms": 599.0117924520746
+              },
+              "speedup": 4.688451895886909,
+              "total_speedup": 3.59681904963938,
+              "wall_speedup": 3.5928645079858277
+            },
+            {
+              "round": 2,
+              "first": "volna",
+              "pairs": 2,
+              "matches": 2,
+              "tokens": 306,
+              "eos": 2,
+              "original": {
+                "decode_tps": 106.72739106950192,
+                "total_ms": 1793.8170234808163,
+                "ttft_ms": 369.6278019808161,
+                "wall_ms": 1795.519883511588
+              },
+              "volna": {
+                "decode_tps": 346.38128504013446,
+                "total_ms": 691.2786509973685,
+                "ttft_ms": 252.4558664973685,
+                "wall_ms": 692.525926977396
+              },
+              "speedup": 3.245476925549202,
+              "total_speedup": 2.5949261139378725,
+              "wall_speedup": 2.59271142576326
+            },
+            {
+              "round": 3,
+              "first": "original",
+              "pairs": 2,
+              "matches": 2,
+              "tokens": 306,
+              "eos": 2,
+              "original": {
+                "decode_tps": 106.88439505482188,
+                "total_ms": 1749.9057974061213,
+                "ttft_ms": 327.80858740612126,
+                "wall_ms": 1751.5989070525393
+              },
+              "volna": {
+                "decode_tps": 345.1494137620177,
+                "total_ms": 659.608641549445,
+                "ttft_ms": 219.21965654944498,
+                "wall_ms": 660.6619245139882
+              },
+              "speedup": 3.2291843312111905,
+              "total_speedup": 2.6529455303913667,
+              "wall_speedup": 2.6512787282861687
+            },
+            {
+              "round": 4,
+              "first": "volna",
+              "pairs": 2,
+              "matches": 2,
+              "tokens": 306,
+              "eos": 2,
+              "original": {
+                "decode_tps": 89.71896280395413,
+                "total_ms": 2035.920988043476,
+                "ttft_ms": 341.74179504347615,
+                "wall_ms": 2037.8777319565415
+              },
+              "volna": {
+                "decode_tps": 381.191500278698,
+                "total_ms": 627.9483914807289,
+                "ttft_ms": 229.1986819807289,
+                "wall_ms": 629.0442864410579
+              },
+              "speedup": 4.24872834421463,
+              "total_speedup": 3.242178840911891,
+              "wall_speedup": 3.239641112529988
+            }
+          ],
+          "languages": {
+            "ru": {
+              "pairs": 8,
+              "matches": 8,
+              "tokens": 1224,
+              "eos": 8,
+              "original": {
+                "decode_tps": 95.73765673035425,
+                "total_ms": 1932.5356234533012,
+                "ttft_ms": 344.8635914533013,
+                "wall_ms": 1934.2911828716751
+              },
+              "volna": {
+                "decode_tps": 365.3705904456678,
+                "total_ms": 644.1811807455567,
+                "ttft_ms": 228.1652123705568,
+                "wall_ms": 645.3109825961292
+              },
+              "speedup": 3.8163728142494286,
+              "total_speedup": 2.9999877072109435,
+              "wall_speedup": 2.9974558546793864
+            }
+          }
         }
       }
     }
-  },
-  "autotune": {
-    "threads": 16,
-    "selected": {
-      "text": "linear4",
-      "code": "tree8"
-    }
-  },
-  "llama_bench": {
-    "4": {
-      "tg192": 42.61,
-      "pp256": 164.79
-    },
-    "16": {
-      "tg192": 112.89,
-      "pp256": 555.83
-    },
-    "18": {
-      "tg192": 111.65,
-      "pp256": 557.21
-    }
-  }
+  ]
 }

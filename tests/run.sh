@@ -9,6 +9,7 @@ python3 -I -B public_cli/test_chat.py
 python3 -I -B public_cli/test_tools.py
 python3 -B benchmarks/test_matrix.py
 python3 -I -B benchmarks/test_explorer.py
+python3 -I -B benchmarks/xeon/test_results.py
 for test in arbor branch_policy tree_shape tree_verify; do
     "${CXX:-c++}" -std=c++17 -O2 "tests/$test.cpp" -o "$tmp/$test"
     "$tmp/$test"
