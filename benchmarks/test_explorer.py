@@ -126,6 +126,10 @@ class WorkloadExplorer(unittest.TestCase):
                     self.assertNotIn("Benchmark.command", html)
                     self.assertNotIn("Download ↗", html)
                     self.assertIn("EXTERNAL RESULTS", html)
+                    self.assertIn("Volna on iPhone 15 Pro", html)
+                    self.assertIn("964 tokens", html)
+                    self.assertIn("<td>37.5</td><td>62.8</td><td>1.68×</td><td>5329 → 3270</td><td>1.63×</td>", html)
+                    self.assertNotIn("We have no iPhone build", html)
                 if route == "community":
                     self.assertNotIn("9.13×", html)
                     self.assertIn("--local", html)

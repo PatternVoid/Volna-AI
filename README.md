@@ -20,7 +20,7 @@ Run Liquid AI’s LFM3 models locally on **Apple silicon**. Write text, prepare 
 
 **Have an Apple silicon Mac?** [Benchmark your chip](#benchmark-your-mac) and help us find where Volna speeds up or slows down. We need results from every chip and cooling design, especially MacBook Air and Mac mini.
 
-[Models and modes](#modes) · [Heretic](#turn-on-heretic) · [Six workloads](#six-workloads-on-the-same-m4-max) · [Images and audio](#images-and-audio) · [Model quality](#quality) · [Linux CPU](#cpu) · [iPhone references](#iphone)
+[Models and modes](#modes) · [Heretic](#turn-on-heretic) · [Six workloads](#six-workloads-on-the-same-m4-max) · [Images and audio](#images-and-audio) · [Model quality](#quality) · [Linux CPU](#cpu) · [iPhone 15 Pro](#iphone)
 
 ## Run on a Mac
 
@@ -232,11 +232,21 @@ In our [v1.0.1 test](benchmarks/xeon/README.md#english-results) on one Xeon Gold
 
 <a id="iphone"></a>
 
-## iPhone · external benchmarks
+## Volna Lab on iPhone 15 Pro
 
-[Liquid AI](https://github.com/Liquid4All/lfm3-metal/blob/2ac2333bb1f6509d193813f2d3620618c7a16dfc/README.md#L31-L45) measured LFM3-1.7B with and without DFlash2. With the same sampling settings, its published rates imply **3.56×** faster decoding on iPhone 17 Pro and **3.77×** on iPhone 18 Pro. The two phones used different SpecForge prompt sets. Volna AI v1.0.2 has no iOS build.
+**One A17 Pro, one complete paired run.** The same stock LFM3-1.7B weights as on Mac generated all six responses locally. All 964 output tokens matched Original across the English and Russian prompts. The English results below include the time to prepare the entire batch.
 
-[See all three phones, vision results and methodology](benchmarks/iphone/README.md) · [Web report](https://volna.patternvo.id/iphone)
+| Prompt | Tokens | Original tok/s | Volna tok/s | Decode | Request ms | Full request |
+|:---|---:|---:|---:|---:|---:|---:|
+| Prose | 192 | 37.5 | 62.8 | 1.68× | 5329 → 3270 | 1.63× |
+| 5 truck arrival queries | 150 | 37.2 | 264.8 | 7.12× | 4420 → 970 | 4.56× |
+| 4 inventory checks | 140 | 36.8 | 258.0 | 7.01× | 4236 → 983 | 4.31× |
+
+Flow verifies eight-position DFlash2 trees for prose. Wide80 verifies batches built from a known tool schema and identifiers in the prompt. Full request time includes prompt processing and candidate preparation. No external services ran. One immediate repeat stopped under high thermal load, so sustained throughput remains open.
+
+[All six measurements and thermal notes](benchmarks/iphone/README.md) · [Build the iPhone benchmark on a Mac](ios/README.md) · [Russian results](docs/README.ru.md#iphone)
+
+The iPhone benchmark is available as source for development signing. It uses about **1.28 GB** of model files. There is no App Store, TestFlight or signed IPA release.
 
 ## Contribute
 

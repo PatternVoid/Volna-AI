@@ -1,6 +1,6 @@
 # Volna benchmark results
 
-[Live reports](https://volna.patternvo.id/mac#reports) · [Six workloads](workloads/README.md) · [Media](media/README.md) · [Source measurements](m4-max/) · [Verification script](verify.py) · [Xeon CPU](#xeon-cpu) · [iPhone references](iphone/README.md)
+[Live reports](https://volna.patternvo.id/mac#reports) · [Six workloads](workloads/README.md) · [Media](media/README.md) · [Source measurements](m4-max/) · [Verification script](verify.py) · [Xeon CPU](#xeon-cpu) · [iPhone results](iphone/README.md)
 
 **216 timed replies** on one MacBook Pro with an Apple M4 Max, 32 GPU cores and 36 GiB of unified memory. All 144 accelerated replies matched the corresponding Original result. These measurements cover English and Russian prose on stock weights, including **text input only** for VL and Omni.
 
@@ -92,9 +92,15 @@ Original finished prose sooner on average. Code ran faster with Tree 8 in all ei
 
 [Interactive CPU results](https://volna.patternvo.id/linux) · [Test design, timing by round and reproduction](xeon/README.md) · [Stock card](xeon/card.md) · [Heretic card](xeon/heretic.md) · [Aggregate JSON](xeon/results.json)
 
-## iPhone results from Liquid AI and Private Mind
+## Volna Lab on iPhone 15 Pro
 
-**These are external measurements.** Volna AI v1.0.2 ships for Mac and Linux. We have not tested Volna on iPhone.
+One complete paired test on the A17 Pro used the Mac stock LFM3-1.7B Q4_0 and DFlash2 files. Flow reached **60.6 tok/s in Russian** and **62.8 tok/s in English**. Wide80 prepared batches of four or five calls in 970–1,065 ms after warm-up. All six replies matched. A second run stopped at high thermal load. These are short-run measurements.
+
+[All six pairs](iphone/README.md) · [Device JSON](iphone/iphone-15-pro.json) · [Developer build instructions](../ios/README.md)
+
+### External measurements from Liquid AI and Private Mind
+
+The following tests used other devices, apps, prompts and sampling settings. Compare rates only within the same row.
 
 Liquid AI reports mean decode rates in tokens per second. **Speedup** compares the two runs with the same sampling settings. Greedy decoding always takes the most likely next token and is shown separately.
 

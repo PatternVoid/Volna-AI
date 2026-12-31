@@ -105,9 +105,9 @@ PAGES = {
     "linux": dict(title="Linux CPU results", tag="LINUX x86-64",
                   description="See how LFM3-1.7B performs on one Intel Xeon Gold 5412U using 16 threads and no GPU. Compare stock and Heretic weights in English and Russian.",
                   action="Compare results", target="#cpu", guide="#ubuntu", guide_label="Run on Ubuntu"),
-    "iphone": dict(title="LFM3 on iPhone", tag="EXTERNAL RESULTS",
-                   description="Explore text and vision tests from Liquid AI and Private Mind. Volna AI v1.0.2 runs on Mac and Linux. We have no iOS release.",
-                   action="Compare speeds", target="#iphone", guide="#independent", guide_label="iPhone 16 Pro"),
+    "iphone": dict(title="Volna on iPhone 15 Pro", tag="A17 PRO · METAL",
+                   description="One on-device test. The English passage took 3.27 seconds instead of 5.33. All 964 tokens matched across six English and Russian responses.",
+                   action="Compare speeds", target="#iphone", guide="#install-ios", guide_label="Run on iPhone"),
     "community": dict(title="Benchmark your Mac", tag="COMMUNITY",
                       description="Help us find which Macs benefit most from Volna AI. Test text generation with three LFM3 models and compare speed, token agreement and heat.",
                       action="Run the benchmark", target="#run", guide="#results", guide_label="View results")
@@ -151,7 +151,7 @@ def page(data, route="offline"):
         content["cpu"] = report_tables.cpu()
     if "iphone" in sections:
         content.update(report_tables.iphone_comparison())
-    content["more"] = ('<a href="#settings">Method ↓</a>' if active == "iphone" else
+    content["more"] = ('<a href="#phone-method">Method ↓</a>' if active == "iphone" else
                        '<a href="https://github.com/PatternVoid/Volna-AI/releases/latest">Download ↗</a>')
     template = (HERE/"site.html").read_text(encoding="utf-8").replace("{{body}}", body)
     for k, v in content.items():

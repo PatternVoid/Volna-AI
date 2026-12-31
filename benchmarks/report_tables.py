@@ -132,6 +132,8 @@ def iphone_comparison():
     independent = [(pm["device"], r["model"], f'≈{r["approx_tps"]} tok/s',
                     r["first_token_seconds"].replace("~", "≈") + " s") for r in pm["rows"]]
     return dict(phone_cards="".join(cards),
+                device_table=_table(("Task", "Tokens", "Original tok/s", "Volna tok/s", "Decode gain",
+                                     "Request ms", "Full gain"), list(iphone.device_rows())),
                 phone_table=_table(("Phone", "Model", "Benchmark", "No draft tok/s", "DFlash2 tok/s",
                                     "Speedup", "DFlash2 greedy tok/s"), rows),
                 private_mind=_table(("Phone", "Model", "Decode", "First token"), independent),

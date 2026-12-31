@@ -1,10 +1,39 @@
-# LFM3 on iPhone
+# Volna Lab on iPhone 15 Pro
 
-[Volna AI](../../README.md) · [Web report](https://volna.patternvo.id/iphone) · [Source data](results.json) · [Mac measurements](../README.md) · [Linux measurements](../xeon/README.md)
+[Build and install with Xcode](../../ios/README.md) · [Device JSON](iphone-15-pro.json) · [Mac measurements](../README.md) · [External data](results.json)
 
-## Decode speed
+**An English passage of 192 tokens took 3.27 seconds instead of 5.33.** The phone also prepared five truck arrival queries in 970 ms instead of 4,420 ms. All generation ran locally on the A17 Pro GPU. This is one complete paired run on iOS 27.2.1, with a warm-up for each mode.
 
-**These are external measurements.** Volna AI v1.0.2 ships for Mac and Linux. We have not tested Volna on iPhone.
+| Prompt | Tokens | Original tok/s | Volna tok/s | Decode | Request ms | Full request |
+|:---|---:|---:|---:|---:|---:|---:|
+| Prose · RU | 192 | 37.0 | 60.6 | 1.64× | 5450 → 3449 | 1.58× |
+| Prose · EN | 192 | 37.5 | 62.8 | 1.68× | 5329 → 3270 | 1.63× |
+| 5 truck arrival queries · RU | 150 | 37.3 | 261.8 | 7.01× | 4467 → 1065 | 4.19× |
+| 5 truck arrival queries · EN | 150 | 37.2 | 264.8 | 7.12× | 4420 → 970 | 4.56× |
+| 4 inventory checks · RU | 140 | 37.4 | 272.2 | 7.29× | 4233 → 1032 | 4.10× |
+| 4 inventory checks · EN | 140 | 36.8 | 258.0 | 7.01× | 4236 → 983 | 4.31× |
+
+## What the phone did
+
+- **Original** generates one token at a time in the same app, with the same weights and draft resident in memory. It provides a baseline within Volna Lab. We did not run a separate Liquid AI app on this phone.
+- **Flow** verifies an eight-position DFlash2 tree. Generating the 191 tokens after the first took 73 steps in Russian and 80 in English, down from 191 in each language.
+- **Wide80** reads a function schema and the identifiers in a prompt. It proposes a batch and the model checks up to 80 positions at a time. Five `truck_eta` calls ask for arrival times at depots. Four `check_stock` calls identify products, sites and batches. Both tasks completed verification in two steps per language. Network calls and execution of the tools are outside this test.
+
+The runner alternated the order within pairs. Decode speed excludes the first token. Full request time includes prompt processing, candidate preparation and generation, measured before external validation. Ratios use unrounded times. Model loading and warm-up are excluded. The app checked prompt IDs, all **964 output tokens**, stop reasons and the arguments and order of all **18 calls**. Agreement on six prompts cannot establish general answer quality.
+
+## Heat and repeatability
+
+iOS reported fair thermal conditions at the start and end of every measured request. An immediate repeat in reverse order reached serious thermal pressure and stopped after five pairs. English prose had fallen to 45.5 tok/s with Flow and 34.8 with Original. This incomplete repeat is excluded from the table. The short warm-up check, a suspended run and CPU simulator runs are also excluded. These numbers do not predict sustained generation speed.
+
+## Can I install it?
+
+The [iPhone developer benchmark](../../ios/README.md) uses the same **1.28 GB** of files as the Mac text profile. No extra model conversion, mobile checkpoint or fine-tuning is needed. Build and sign the app on a Mac, then copy the files once. There is no signed IPA, App Store or TestFlight build. This benchmark runs six fixed prompts. It does not provide general chat, image input or audio.
+
+To recompute the table from the saved report, run `python3 -B ios/report.py benchmarks/iphone/iphone-15-pro.json` from the project root.
+
+## External measurements
+
+Liquid AI and Private Mind ran different apps and prompts on other iPhone models. Compare speeds within a matched pair only.
 
 Liquid AI reports mean decode rates in tokens per second. **Speedup** compares the two runs with the same sampling settings. Greedy decoding always takes the most likely next token and is shown separately.
 
@@ -46,4 +75,4 @@ For storage planning, these are the combined file sizes in our **Mac** cache, ro
 | LFM3-VL-2B | DFlash2 | Vision | 1.66 GB |
 | LFM3-Omni-2B | DSpark | Vision and audio | 2.15 GB |
 
-The cited iPhone tests cover text and vision only. They do not establish Omni, Heretic or Wide80 performance on a phone.
+The external tests cover text and vision. We have no Volna Lab phone measurements for VL, Omni or Heretic.
