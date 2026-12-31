@@ -102,13 +102,13 @@ class WorkloadExplorer(unittest.TestCase):
             explorer.page(self.data[:-1] + [dict(self.data[0])])
 
     def test_site_navigation_and_isolation(self):
-        for route in ("index", "mac", "linux", "community"):
+        for route in ("index", "mac", "linux", "iphone", "community"):
             with self.subTest(route=route):
                 html = explorer.page(self.data, route)
                 self.assertNotIn("{{", html)
                 self.assertNotIn("<script", html)
                 self.assertEqual(html.count('aria-current="page"'), 1)
-                for name in ("mac", "linux", "community"):
+                for name in ("mac", "linux", "iphone", "community"):
                     self.assertIn(f'href="https://volna.patternvo.id/{name}"', html)
                 for href in re.findall(r'href="#([^"]+)"', html):
                     self.assertIn(f'id="{href}"', html)
@@ -121,6 +121,11 @@ class WorkloadExplorer(unittest.TestCase):
                 self.assertEqual('id="cpu"' in html, linux)
                 self.assertEqual("<!--community:start-->" in html, route == "community")
                 self.assertEqual("<!--community:end-->" in html, route == "community")
+                self.assertEqual('id="iphone"' in html, route == "iphone")
+                if route == "iphone":
+                    self.assertNotIn("Benchmark.command", html)
+                    self.assertNotIn("Download ↗", html)
+                    self.assertIn("EXTERNAL RESULTS", html)
                 if route == "community":
                     self.assertNotIn("9.13×", html)
                     self.assertIn("--local", html)
@@ -130,6 +135,21 @@ class WorkloadExplorer(unittest.TestCase):
                     self.assertIn('.legacy #cpu:not(:target)', html)
         with self.assertRaises(ValueError):
             explorer.page(self.data, "unknown")
+
+    def test_external_iphone_rates(self):
+        html = explorer.page(self.data, "iphone")
+        expected = (("69.1", "246.0", "3.56×", "277.2"),
+                    ("104.9", "395.6", "3.77×", "461.1"),
+                    ("106.7", "352.3", "3.30×", "382.9"))
+        for plain, sampled, gain, greedy in expected:
+            self.assertEqual(f"{float(sampled)/float(plain):.2f}×", gain)
+            self.assertIn(f"<td>{plain}</td><td>{sampled}</td><td>{gain}</td><td>{greedy}</td>", html)
+            self.assertIn(f"<span>{gain}</span>", html)
+        self.assertIn("≈40 tok/s", html)
+        self.assertIn("≈20 tok/s", html)
+        self.assertIn("&lt;0.5 s", html)
+        self.assertNotIn("4.40×", html)
+        self.assertNotIn("4.01×", html)
 
     def test_invalid_group_size_or_metric(self):
         for key, value in (("n", "7"), ("matches", "3.5"), ("tps", "100000"),

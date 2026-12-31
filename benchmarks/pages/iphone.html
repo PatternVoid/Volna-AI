@@ -1,0 +1,25 @@
+<div class="group" id="iphone">
+<div class="tag">LIQUID AI &nbsp; / &nbsp; METAL 4 &nbsp; / &nbsp; EXTERNAL BENCHMARK</div>
+<h2>What does DFlash2 add?</h2>
+<p>Liquid AI measured mean decode speed in tokens per second. Each pair compares the same sampling settings with and without a draft model. Compare the two bars within each card. The iPhone 17 Pro ran a shorter test.</p>
+<div class="wrapper phone-grid">{{phone_cards}}</div>
+</div>
+<div class="group" id="settings">
+<h2>How we calculate speedup</h2>
+<p>On iPhone 18 Pro, the text model went from 104.9 to 395.6 tok/s at the same sampling settings. Dividing those means gives <strong>3.77×</strong>. The 461.1 tok/s run always chose the most likely token. Liquid AI published no baseline for that greedy mode.</p>
+{{phone_table}}
+<p>Liquid AI used Q4_0 weights, a 15-node draft tree, thinking enabled and one sequence at a time. These rates exclude prompt processing. They do not establish answer accuracy, battery life or time to first token.</p>
+<p><a href="{{liquid_source}}">Published measurements ↗</a> &nbsp; · &nbsp; <a href="{{liquid_method}}">How the three modes work ↗</a></p>
+</div>
+<div class="group" id="independent">
+<div class="tag">PRIVATE MIND &nbsp; / &nbsp; DEVELOPER REPORT</div>
+<h2>iPhone 16 Pro</h2>
+<p>The developer of Private Mind reported these approximate rates from another app. The text model ran with 4-bit MLX weights on the GPU. No paired run with DFlash2 was reported.</p>
+{{private_mind}}
+<p><a href="{{private_source}}">Read the developer’s report ↗</a></p>
+</div>
+<div class="group" id="scope">
+<h2>How this relates to Volna</h2>
+<p>Volna AI v1.0.2 ships for Mac and Linux. We have no iPhone build or phone measurements. Our <a href="https://volna.patternvo.id/mac#reports">Mac tests</a> use different prompts and compare exact token sequences and stop reasons. We keep all external results separate from <a href="https://volna.patternvo.id/community">community submissions</a>.</p>
+<p><a href="https://github.com/PatternVoid/Volna-AI/tree/main/benchmarks/iphone">Source data and model file sizes ↗</a></p>
+</div>

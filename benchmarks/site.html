@@ -83,6 +83,18 @@ header #home{white-space:nowrap}
 .metric .stat.warn{color:#ffc080}
 @media(max-width:600px){header a:not(#home){padding:8px 3px}header .repo{display:none}.community-group{padding:12px}.metric{grid-template-columns:86px auto}}
 @media(max-width:370px){header a:not(#home){padding:7px 1px}.metric{grid-template-columns:76px auto}.stat{font-size:23px}}
+#iphone{padding-top:6px}
+.phone-grid h3{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0}
+.phone-grid h3 span{font-size:23px;color:#69f1da;font-variant-numeric:tabular-nums}
+.phone-grid small{margin:2px 0 16px}
+.phone-rate{display:grid;grid-template-columns:65px 1fr 46px;align-items:center;gap:7px;font-size:14px;margin-top:6px}
+.phone-rate b{text-align:right;font-variant-numeric:tabular-nums}
+.phone-rate .track,.phone-rate i{display:block;background:#263b60;border-radius:6px;height:9px}
+.phone-rate i{background:#91a8d2}.phone-rate:last-child i{background:linear-gradient(90deg,#6279ff,#24d8e2)}
+#settings .scroll,#independent .scroll{font-size:14px}#settings td:nth-child(6){color:#69f1da;font-weight:700}
+@media(max-width:460px){header{flex-wrap:wrap;column-gap:13px;row-gap:4px;justify-content:space-between}
+header #home{flex-basis:calc(100% - 46px)}header a:not(#home){padding:4px 2px;font-size:13px}
+header .repo{display:none}.iphone .hero .tag{letter-spacing:.5px}}
 {{rules}}
 </style>
 <main class="{{route}}">
@@ -92,7 +104,7 @@ header #home{white-space:nowrap}
 <div class="tag">PATTERN VOID &nbsp; / &nbsp; {{tag}}</div>
 <h1>{{title}}</h1>
 <p>{{description}}</p>
-<a class="btn" href="{{target}}">{{action}} ↓</a> <a class="btn secondary" href="{{guide}}">{{guide_label}}</a> <a href="https://github.com/PatternVoid/Volna-AI/releases/latest">Download ↗</a>
+<a class="btn" href="{{target}}">{{action}} ↓</a> <a class="btn secondary" href="{{guide}}">{{guide_label}}</a> {{more}}
 </div>
 {{body}}
 <footer class="foot"><a href="https://patternvo.id/">Pattern Void ↗</a><a href="https://github.com/PatternVoid/Volna-AI">Source code</a><a href="https://github.com/PatternVoid/Volna-AI/tree/main/benchmarks">Methodology</a><a href="#privacy">Data policy</a></footer>

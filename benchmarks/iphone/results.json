@@ -1,0 +1,49 @@
+{
+  "unit": "decode tokens per second",
+  "liquid_ai": {
+    "source": "https://github.com/Liquid4All/lfm3-metal/blob/2ac2333bb1f6509d193813f2d3620618c7a16dfc/README.md#L31-L45",
+    "method": "https://github.com/Liquid4All/lfm3-metal/blob/2ac2333bb1f6509d193813f2d3620618c7a16dfc/ios/README.md#L89-L96",
+    "rows": [
+      {
+        "device": "iPhone 17 Pro",
+        "model": "LFM3-1.7B",
+        "benchmark": "SpecForge (50 quick)",
+        "plain_card": 69.1,
+        "dflash2_card": 246.0,
+        "dflash2_greedy": 277.2
+      },
+      {
+        "device": "iPhone 18 Pro",
+        "model": "LFM3-1.7B",
+        "benchmark": "SpecForge (2,320 text)",
+        "plain_card": 104.9,
+        "dflash2_card": 395.6,
+        "dflash2_greedy": 461.1
+      },
+      {
+        "device": "iPhone 18 Pro",
+        "model": "LFM3-VL-2B",
+        "benchmark": "MMSpec (600 vision)",
+        "plain_card": 106.7,
+        "dflash2_card": 352.3,
+        "dflash2_greedy": 382.9
+      }
+    ]
+  },
+  "private_mind": {
+    "source": "https://www.reddit.com/r/LocalLLaMA/comments/1xjcipv/lfm317b_and_lfm3vl2b_running_fully_offline_on/",
+    "device": "iPhone 16 Pro",
+    "rows": [
+      {
+        "model": "LFM3-1.7B",
+        "approx_tps": 40,
+        "first_token_seconds": "<0.5"
+      },
+      {
+        "model": "LFM3-VL-2B",
+        "approx_tps": 20,
+        "first_token_seconds": "~9"
+      }
+    ]
+  }
+}

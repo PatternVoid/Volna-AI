@@ -109,3 +109,31 @@ def cpu():
                         'All 24 proposed batches passed the argument checks, with 124 calls per mode.</p>'
                       + _table(headers, rows) + "</div>")
     return "".join(tables)
+
+
+def iphone_comparison():
+    """Use the same source rows for the report, chart labels and speedup table."""
+    import iphone
+
+    cards = []
+    rows = list(iphone.rows())
+    ceiling = max(float(row[4]) for row in rows)
+    for device, model, bench, plain, draft, gain, _ in rows:
+        bars = []
+        for label, value in (("No draft", plain), ("DFlash2", draft)):
+            width = 100 * float(value) / ceiling
+            bars.append(f'<div class="phone-rate"><span>{label}</span>'
+                        f'<span class="track"><i style="width:{width:.3f}%"></i></span>'
+                        f'<b>{value}</b></div>')
+        cards.append(f'<article><h3>{escape(device)} <span>{gain}</span></h3>'
+                     f'<small>{escape(model)} · {escape(bench)}</small>{"".join(bars)}</article>')
+
+    pm = iphone.PRIVATE_MIND
+    independent = [(pm["device"], r["model"], f'≈{r["approx_tps"]} tok/s',
+                    r["first_token_seconds"].replace("~", "≈") + " s") for r in pm["rows"]]
+    return dict(phone_cards="".join(cards),
+                phone_table=_table(("Phone", "Model", "Benchmark", "No draft tok/s", "DFlash2 tok/s",
+                                    "Speedup", "DFlash2 greedy tok/s"), rows),
+                private_mind=_table(("Phone", "Model", "Decode", "First token"), independent),
+                liquid_source=escape(iphone.LIQUID["source"]), liquid_method=escape(iphone.LIQUID["method"]),
+                private_source=escape(pm["source"]))

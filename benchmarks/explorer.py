@@ -105,6 +105,9 @@ PAGES = {
     "linux": dict(title="Linux CPU results", tag="LINUX x86-64",
                   description="See how LFM3-1.7B performs on one Intel Xeon Gold 5412U using 16 threads and no GPU. Compare stock and Heretic weights in English and Russian.",
                   action="Compare results", target="#cpu", guide="#ubuntu", guide_label="Run on Ubuntu"),
+    "iphone": dict(title="LFM3 on iPhone", tag="EXTERNAL RESULTS",
+                   description="Explore text and vision tests from Liquid AI and Private Mind. Volna AI v1.0.2 runs on Mac and Linux. We have no iOS release.",
+                   action="Compare speeds", target="#iphone", guide="#independent", guide_label="iPhone 16 Pro"),
     "community": dict(title="Benchmark your Mac", tag="COMMUNITY",
                       description="Help us find which Macs benefit most from Volna AI. Test text generation with three LFM3 models and compare speed, token agreement and heat.",
                       action="Run the benchmark", target="#run", guide="#results", guide_label="View results")
@@ -112,7 +115,7 @@ PAGES = {
 
 
 def page(data, route="offline"):
-    """Build a standalone comparison or one of the four public routes."""
+    """Build a standalone comparison or one of the public routes."""
     if route not in (*PAGES, "index", "offline"):
         raise ValueError("Unknown report page")
     active = route if route in PAGES else "mac"
@@ -120,16 +123,18 @@ def page(data, route="offline"):
     # Preserve /#cpu in existing releases. The root only shows it when targeted.
     if route in ("index", "offline"):
         sections.append("linux")
-    if active != "linux":
+    if route == "offline":
+        sections.append("iphone")
+    if active in ("mac", "community"):
         sections.append("run")
     sections.append("privacy")
     body = "".join((HERE/"pages"/(name+".html")).read_text(encoding="utf-8") for name in sections)
 
     targets = {name: "https://volna.patternvo.id/"+name for name in PAGES}
     if route == "offline":
-        targets.update(mac="#reports", linux="#cpu")
+        targets.update(mac="#reports", linux="#cpu", iphone="#iphone")
     links = []
-    for name, label in (("mac", "Mac"), ("linux", "Linux"), ("community", "Community")):
+    for name, label in (("mac", "Mac"), ("linux", "Linux"), ("iphone", "iPhone"), ("community", "Community")):
         current = ' aria-current="page"' if active == name and route != "offline" else ""
         links.append(f'<a href="{targets[name]}"{current}>{label}</a>')
 
@@ -144,6 +149,10 @@ def page(data, route="offline"):
                        tools=report_tables.tools(), media=report_tables.media())
     if "linux" in sections:
         content["cpu"] = report_tables.cpu()
+    if "iphone" in sections:
+        content.update(report_tables.iphone_comparison())
+    content["more"] = ('<a href="#settings">Method ↓</a>' if active == "iphone" else
+                       '<a href="https://github.com/PatternVoid/Volna-AI/releases/latest">Download ↗</a>')
     template = (HERE/"site.html").read_text(encoding="utf-8").replace("{{body}}", body)
     for k, v in content.items():
         template = template.replace("{{"+k+"}}", v)
@@ -185,7 +194,7 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("summary",type=Path)
     parser.add_argument("report",type=Path)
-    parser.add_argument("--site", action="store_true", help="Write the four web pages to a new directory")
+    parser.add_argument("--site", action="store_true", help="Write the web pages to a new directory")
     args = parser.parse_args()
     with args.summary.open(encoding="utf-8",newline="") as f:
         rows = list(csv.DictReader(f))

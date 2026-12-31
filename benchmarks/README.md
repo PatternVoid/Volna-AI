@@ -1,6 +1,6 @@
 # Volna benchmark results
 
-[Live reports](https://volna.patternvo.id/mac#reports) · [Six workloads](workloads/README.md) · [Media](media/README.md) · [Source measurements](m4-max/) · [Verification script](verify.py) · [Xeon CPU](#xeon-cpu)
+[Live reports](https://volna.patternvo.id/mac#reports) · [Six workloads](workloads/README.md) · [Media](media/README.md) · [Source measurements](m4-max/) · [Verification script](verify.py) · [Xeon CPU](#xeon-cpu) · [iPhone references](iphone/README.md)
 
 **216 timed replies** on one MacBook Pro with an Apple M4 Max, 32 GPU cores and 36 GiB of unified memory. All 144 accelerated replies matched the corresponding Original result. These measurements cover English and Russian prose on stock weights, including **text input only** for VL and Omni.
 
@@ -70,7 +70,7 @@ To run the same suite on an Apple silicon Mac, plug it in, turn off Low Power Mo
 
 ### Rebuild the report pages
 
-Use a new directory for the [Mac](https://volna.patternvo.id/mac), [Linux](https://volna.patternvo.id/linux) and [community](https://volna.patternvo.id/community) pages. The generator reads published test results. The live service fills the community page with moderated aggregates. For a single self-contained report, omit `--site` and supply a new filename ending in `.html`.
+Use a new directory for the [Mac](https://volna.patternvo.id/mac), [Linux](https://volna.patternvo.id/linux), [iPhone](https://volna.patternvo.id/iphone) and [community](https://volna.patternvo.id/community) pages. The generator reads published test results and the [external iPhone data](iphone/results.json). The live service fills the community page with moderated aggregates. For a single self-contained report, omit `--site` and supply a new filename ending in `.html`.
 
 ```bash
 python3 -I -B benchmarks/explorer.py benchmarks/workloads/summary.csv --site reports
@@ -91,3 +91,23 @@ python3 -I -B benchmarks/test_explorer.py
 Original finished prose sooner on average. Code ran faster with Tree 8 in all eight rounds across the two weight sets. On stock weights, Wide80 reduced the mean time to prepare a batch of tool calls from **1,790 to 680 ms**. The code and prose tasks use both languages. All tool prompts here are Russian. The separate six-workload test covers both languages on the same prompts as the Mac.
 
 [Interactive CPU results](https://volna.patternvo.id/linux) · [Test design, timing by round and reproduction](xeon/README.md) · [Stock card](xeon/card.md) · [Heretic card](xeon/heretic.md) · [Aggregate JSON](xeon/results.json)
+
+## iPhone results from Liquid AI and Private Mind
+
+**These are external measurements.** Volna AI v1.0.2 ships for Mac and Linux. We have not tested Volna on iPhone.
+
+Liquid AI reports mean decode rates in tokens per second. **Speedup** compares the two runs with the same sampling settings. Greedy decoding always takes the most likely next token and is shown separately.
+
+| Device | Model | Benchmark | No draft | DFlash2 | Speedup | DFlash2 greedy |
+|:---|:---|:---|---:|---:|---:|---:|
+| iPhone 17 Pro | LFM3-1.7B | SpecForge (50 quick) | 69.1 | 246.0 | 3.56× | 277.2 |
+| iPhone 18 Pro | LFM3-1.7B | SpecForge (2,320 text) | 104.9 | 395.6 | 3.77× | 461.1 |
+| iPhone 18 Pro | LFM3-VL-2B | MMSpec (600 vision) | 106.7 | 352.3 | 3.30× | 382.9 |
+
+The iPhone 17 Pro used a 50-prompt subset. The iPhone 18 Pro used the full text suite. Compare modes within each row. The Mac tests use different prompts and decoding settings.
+
+The developer of Private Mind reported **≈40 tok/s** for text and **≈20 tok/s** with a photo on an **iPhone 16 Pro**. No paired DFlash2 measurement was provided.
+
+[Liquid AI measurements](https://github.com/Liquid4All/lfm3-metal/blob/2ac2333bb1f6509d193813f2d3620618c7a16dfc/README.md#L31-L45) · [Decoding settings](https://github.com/Liquid4All/lfm3-metal/blob/2ac2333bb1f6509d193813f2d3620618c7a16dfc/ios/README.md#L89-L96) · [Private Mind report](https://www.reddit.com/r/LocalLLaMA/comments/1xjcipv/lfm317b_and_lfm3vl2b_running_fully_offline_on/)
+
+[Method and source data](iphone/README.md) · [Web report](https://volna.patternvo.id/iphone)

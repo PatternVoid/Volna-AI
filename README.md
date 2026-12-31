@@ -20,7 +20,7 @@ Run Liquid AI’s LFM3 models locally on **Apple silicon**. Write text, prepare 
 
 **Have an Apple silicon Mac?** [Benchmark your chip](#benchmark-your-mac) and help us find where Volna speeds up or slows down. We need results from every chip and cooling design, especially MacBook Air and Mac mini.
 
-[Models and modes](#modes) · [Heretic](#turn-on-heretic) · [Six workloads](#six-workloads-on-the-same-m4-max) · [Images and audio](#images-and-audio) · [Model quality](#quality) · [Linux CPU](#cpu)
+[Models and modes](#modes) · [Heretic](#turn-on-heretic) · [Six workloads](#six-workloads-on-the-same-m4-max) · [Images and audio](#images-and-audio) · [Model quality](#quality) · [Linux CPU](#cpu) · [iPhone references](#iphone)
 
 ## Run on a Mac
 
@@ -229,6 +229,14 @@ The standalone `Matrix.command` and `Tools.command` tests stay local. [Compare w
 In our [v1.0.1 test](benchmarks/xeon/README.md#english-results) on one Xeon Gold 5412U with 16 threads, stock LFM3-1.7B decoded **English tool calls 3.49× faster** and **tables 2.21× faster** in the six-workload test. **Use Original for prose on this CPU.** Tree 8 was slower and matched only 3/6 English replies.
 
 [Run on Ubuntu](benchmarks/xeon/README.md#run-on-ubuntu) · [CPU measurements and checks](benchmarks/xeon/README.md#english-results) · [Interactive Linux reports](https://volna.patternvo.id/linux)
+
+<a id="iphone"></a>
+
+## iPhone · external benchmarks
+
+[Liquid AI](https://github.com/Liquid4All/lfm3-metal/blob/2ac2333bb1f6509d193813f2d3620618c7a16dfc/README.md#L31-L45) measured LFM3-1.7B with and without DFlash2. With the same sampling settings, its published rates imply **3.56×** faster decoding on iPhone 17 Pro and **3.77×** on iPhone 18 Pro. The two phones used different SpecForge prompt sets. Volna AI v1.0.2 has no iOS build.
+
+[See all three phones, vision results and methodology](benchmarks/iphone/README.md) · [Web report](https://volna.patternvo.id/iphone)
 
 ## Contribute
 
