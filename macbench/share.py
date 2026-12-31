@@ -82,7 +82,18 @@ def _post(conn, route, body, ticket=None):
 
 
 def upload(payload):
-    raw = encode(payload)
+    return _submit(encode(payload))
+
+
+def upload_linux(payload):
+    from .portable_reports import validate_linux
+    validate_linux(payload)
+    return _submit(schema.canonical(payload))
+
+
+def _submit(raw):
+    if len(raw) > 8192:
+        raise ValueError("Summary is too large")
     key = hashlib.sha256(raw).hexdigest()
     conn = http.client.HTTPSConnection(HOST, timeout=15, context=ssl.create_default_context())
     try:

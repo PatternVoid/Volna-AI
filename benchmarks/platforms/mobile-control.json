@@ -1,0 +1,119 @@
+{
+  "iphone": [
+    {
+      "task": "ru_truck_eta",
+      "tokens": 150,
+      "exact": true,
+      "baseline": {
+        "decode_us": 4079652,
+        "request_us": 4501695
+      },
+      "optimized": {
+        "decode_us": 501345,
+        "request_us": 924820
+      },
+      "valid": true,
+      "thermal": "nominal"
+    },
+    {
+      "task": "en_truck_eta",
+      "tokens": 150,
+      "exact": true,
+      "baseline": {
+        "decode_us": 4106772,
+        "request_us": 4467669
+      },
+      "optimized": {
+        "decode_us": 503214,
+        "request_us": 858628
+      },
+      "valid": true,
+      "thermal": "nominal"
+    },
+    {
+      "task": "ru_check_stock",
+      "tokens": 140,
+      "exact": true,
+      "baseline": {
+        "decode_us": 3849064,
+        "request_us": 4273482
+      },
+      "optimized": {
+        "decode_us": 433917,
+        "request_us": 865527
+      },
+      "valid": true,
+      "thermal": "nominal"
+    },
+    {
+      "task": "en_check_stock",
+      "tokens": 140,
+      "exact": true,
+      "baseline": {
+        "decode_us": 3805317,
+        "request_us": 4184292
+      },
+      "optimized": {
+        "decode_us": 441242,
+        "request_us": 815293
+      },
+      "valid": true,
+      "thermal": "nominal"
+    }
+  ],
+  "samsung": [
+    {
+      "task": "ru_truck_eta",
+      "tokens": 30,
+      "optimized": {
+        "decode_us": 625344,
+        "request_us": 1657970
+      },
+      "valid": true,
+      "thermal": "nominal"
+    },
+    {
+      "task": "en_check_stock",
+      "tokens": 35,
+      "optimized": {
+        "decode_us": 703211,
+        "request_us": 1747181
+      },
+      "valid": true,
+      "thermal": "nominal"
+    },
+    {
+      "task": "ru_check_stock",
+      "tokens": 35,
+      "optimized": {
+        "decode_us": 723152,
+        "request_us": 1842518
+      },
+      "valid": true,
+      "thermal": "nominal"
+    },
+    {
+      "task": "en_truck_eta",
+      "tokens": 30,
+      "optimized": {
+        "decode_us": 597579,
+        "request_us": 1597653
+      },
+      "valid": true,
+      "thermal": "nominal"
+    }
+  ],
+  "samples": 61,
+  "skinC": {
+    "first": 34.4,
+    "minimum": 34.4,
+    "maximum": 35.6,
+    "last": 34.9
+  },
+  "batteryC": {
+    "first": 34.4,
+    "minimum": 34.3,
+    "maximum": 34.7,
+    "last": 34.6
+  }
+}

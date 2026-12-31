@@ -32,11 +32,24 @@ case ${1:-} in
         done
         ;;
     run)
-        suite=${2:-paired}; case "$suite" in paired|text|tools|smoke|agent) ;; *) exit 2 ;; esac
-        reverse=${3:-false}; case "$reverse" in true|false) ;; *) exit 2 ;; esac
-        cool=${4:-true}; case "$cool" in true|false) ;; *) exit 2 ;; esac
-        phone_adb shell am start -S -W -n "$id/.MainActivity" --ez auto true --es suite "$suite" --ez reverse "$reverse" --ei tree 8 --ez waitCool "$cool"
+        shift
+        args=()
+        local_only=false
+        for arg in "$@"; do
+            if [[ $arg == --local ]]; then local_only=true; else args+=("$arg"); fi
+        done
+        (( ${#args[@]} <= 3 )) || exit 2
+        suite=${args[0]:-paired}; case "$suite" in paired|text|tools|smoke|agent) ;; *) exit 2 ;; esac
+        reverse=${args[1]:-false}; case "$reverse" in true|false) ;; *) exit 2 ;; esac
+        cool=${args[2]:-true}; case "$cool" in true|false) ;; *) exit 2 ;; esac
+        if [[ $local_only == true || $suite == smoke ]]; then
+            echo 'Local report only.'
+        else
+            echo 'Completed phone benchmarks automatically send device class, Android version, configuration, timings, checks and thermal status to https://volna.patternvo.id unless local mode is enabled. Use --local to opt out. No prompts, outputs or serial numbers.'
+        fi
+        phone_adb shell am start -S -W -n "$id/.DeviceRun" --ez auto true --es suite "$suite" --ez reverse "$reverse" --ei tree 8 --ez waitCool "$cool" --ez local "$local_only"
         ;;
+    relay) exec python3 -I -B "$root/android/relay.py" ;;
     stage) phone_adb shell "run-as $id cat files/last-stage.txt"; echo ;;
     fetch)
         path="$out/android-$(date -u +%Y%m%d-%H%M%S).json"
@@ -56,5 +69,5 @@ for row in r["rows"]:
     print(row["id"], row["exact"],row["optimized"].get("valid"),row["optimized"]["tokens"], "" if r["simulated"] else row.get("speedup"))
 PY
         ;;
-    *) echo 'Use install [--update], weights, run [smoke|paired|text|tools|agent] [reverse] [waitCool], stage or fetch.'; exit 2 ;;
+    *) echo 'Use install [--update], weights, run [smoke|paired|text|tools|agent] [reverse] [waitCool] [--local], stage, relay or fetch.'; exit 2 ;;
 esac

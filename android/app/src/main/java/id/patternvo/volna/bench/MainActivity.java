@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.content.res.ColorStateList;
 import android.graphics.Canvas;
 import android.graphics.LinearGradient;
@@ -23,6 +24,7 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.ScrollView;
+import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -33,17 +35,23 @@ import java.util.Locale;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public final class MainActivity extends Activity implements Benchmark.Listener {
+public class MainActivity extends Activity implements Benchmark.Listener {
     private static final int NIGHT = 0xff070f22, PANEL = 0xff101e39, MINT = 0xff80ffdb,
         MIST = 0xffbed3ef, ALERT = 0xffffc487, WHITE = 0xffffffff, LINE = 0x22ffffff;
     private static final int FILL = ViewGroup.LayoutParams.MATCH_PARENT, AUTO = ViewGroup.LayoutParams.WRAP_CONTENT;
     private static final ExecutorService WORKER = Executors.newSingleThreadExecutor();
+    private static boolean relayChecked;
     private static final Locale RU = new Locale("ru", "RU");
     private LinearLayout body, results;
     private TextView phase, detail, thermal;
     private String output = Benchmark.REPORT;
     private ProgressBar progress;
     private Button start, agent, copy;
+    private Button retry;
+    private Switch local;
+    private TextView delivery, disclosure;
+    private SharedPreferences prefs;
+    private boolean localRun, sending;
     private Benchmark current;
     private boolean auto;
     private int exact, count;
@@ -132,7 +140,11 @@ public final class MainActivity extends Activity implements Benchmark.Listener {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        auto = state == null && getIntent().getBooleanExtra("auto",false);
+        auto = this instanceof DeviceRun && state == null && getIntent().getBooleanExtra("auto",false);
+        prefs = getSharedPreferences("delivery", MODE_PRIVATE);
+        // Read receipts once on the main thread before any run or network worker starts.
+        boolean viaUsb = !relayChecked && Outbox.acceptRelay(prefs,getFilesDir());
+        relayChecked = true;
         LinearLayout root = box(false);
         root.setBackgroundColor(NIGHT);
         if (Build.VERSION.SDK_INT >= 30) getWindow().setDecorFitsSystemWindows(false);
@@ -187,6 +199,28 @@ public final class MainActivity extends Activity implements Benchmark.Listener {
         thermal = label("Нагрев · " + Benchmark.thermal(this),14,MIST,true);
         add(card,thermal,12);
         add(body,card,18);
+
+        local = new Switch(this);
+        local.setText("Только локально");
+        local.setTextColor(WHITE);
+        local.setTextSize(16);
+        local.setMinHeight(dp(48));
+        local.setChecked(Benchmark.SIMULATED || prefs.getBoolean("local",false));
+        local.setEnabled(!Benchmark.SIMULATED);
+        add(body,local,8);
+        disclosure = label("",14,MIST,false);
+        add(body,disclosure,0);
+        delivery = label(viaUsb ? "Сводка принята через USB." : "",14,MINT,true);
+        delivery.setAccessibilityLiveRegion(View.ACCESSIBILITY_LIVE_REGION_POLITE);
+        add(body,delivery,6);
+        retry = action("Повторить отправку",PANEL,MINT);
+        retry.setOnClickListener(v -> submit(null));
+        add(body,retry,8);
+        local.setOnCheckedChangeListener((v,on) -> {
+            prefs.edit().putBoolean("local",on).apply();
+            refreshSharing();
+        });
+        refreshSharing();
 
         results = box(false);
         add(body,results,18);
@@ -270,12 +304,49 @@ public final class MainActivity extends Activity implements Benchmark.Listener {
         return (output.equals("agent.json") ? "Команды верны · " : "Совпало с Original · ") + exact + " из " + count;
     }
 
+    private void refreshSharing() {
+        boolean only = local.isChecked() || (current != null && localRun);
+        disclosure.setText(only ? "Отчёт останется на телефоне." :
+            "После теста на " + VolnaShare.HOST + " автоматически уйдут тип телефона, версия Android, параметры теста, скорость, результаты проверок и уровень нагрева. Без текстов и серийного номера.");
+        int n = Outbox.count(prefs);
+        retry.setText("Повторить отправку · осталось " + n);
+        retry.setVisibility(!only && !sending && current == null && n > 0 ? View.VISIBLE : View.GONE);
+    }
+
+    private void submit(JSONObject report) {
+        if (local.isChecked() || Benchmark.SIMULATED || sending || current != null) return;
+        sending = true;
+        local.setEnabled(false);
+        start.setEnabled(false);
+        agent.setEnabled(false);
+        delivery.setTextColor(MIST);
+        delivery.setText("Отправляем сводку…");
+        refreshSharing();
+        WORKER.execute(() -> {
+            String outcome = Outbox.send(prefs,report);
+            runOnUiThread(() -> {
+                if (isDestroyed()) return;
+                sending = false;
+                local.setEnabled(true);
+                start.setEnabled(true);
+                agent.setEnabled(true);
+                delivery.setTextColor(outcome == null ? MINT : ALERT);
+                delivery.setText(outcome == null ? "Сводка принята сервером." : outcome);
+                refreshSharing();
+            });
+        });
+    }
+
     private void begin(String suite, boolean fromIntent) {
-        if (current != null) return;
+        if (current != null || sending) return;
         boolean reverse = fromIntent && getIntent().getBooleanExtra("reverse",false);
         boolean waitCool = !fromIntent || getIntent().getBooleanExtra("waitCool",true);
         int width = fromIntent ? getIntent().getIntExtra("tree",8) : 8;
         current = new Benchmark(this,this,suite,reverse,width,waitCool);
+        localRun = local.isChecked() || "smoke".equals(suite) || width != 8
+            || (fromIntent && getIntent().getBooleanExtra("local",false));
+        delivery.setText("");
+        refreshSharing();
         output = current.reportName();
         count = exact = 0;
         guide();
@@ -301,9 +372,10 @@ public final class MainActivity extends Activity implements Benchmark.Listener {
         });
     }
 
-    @Override public void complete(String status, String error) {
+    @Override public void complete(String status, String error, JSONObject completed) {
         runOnUiThread(() -> {
             if (isDestroyed()) return;
+            boolean cancelled = !start.isEnabled();
             current = null;
             getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
             start.setEnabled(true);
@@ -311,10 +383,17 @@ public final class MainActivity extends Activity implements Benchmark.Listener {
             agent.setVisibility(View.VISIBLE);
             thermal.setText("Нагрев · " + Benchmark.thermal(this));
             progress.setVisibility(View.GONE);
+            refreshSharing();
             if ("done".equals(status)) {
                 phase.setText("Тест завершён");
                 detail.setText(summary());
                 copy.setVisibility(View.VISIBLE);
+                if (!localRun && !local.isChecked() && !cancelled && completed != null) {
+                    submit(completed);
+                } else {
+                    delivery.setTextColor(MIST);
+                    delivery.setText("Этот отчёт сохранён только на телефоне.");
+                }
             } else {
                 phase.setText("Тест прерван");
                 detail.setTextColor(ALERT);

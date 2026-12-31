@@ -27,7 +27,7 @@ import java.util.concurrent.CancellationException;
 final class Benchmark implements Runnable {
     interface Listener {
         void update(String title, int progress, JSONObject row);
-        void complete(String status, String error);
+        void complete(String status, String error, JSONObject completed);
     }
 
     static final int THREADS = 4;
@@ -380,6 +380,6 @@ final class Benchmark implements Runnable {
             status = "failed";
             error = "Не удалось сохранить результат.";
         }
-        listener.complete(status,error);
+        listener.complete(status,error,"done".equals(status) && !stopped ? report : null);
     }
 }

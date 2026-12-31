@@ -1,5 +1,5 @@
 #!/bin/bash
-# Local build and paired measurements. No server, SSH or system installation.
+# Local build and CPU comparisons. Submit only the validated summary unless --local.
 set -euo pipefail
 umask 077
 ROOT=$(cd "$(dirname "$0")" && pwd -P)
@@ -15,6 +15,11 @@ mode=text
 variant=original
 pin=0
 card=0
+local_only=0
+if [[ ${1:-} == --send ]]; then
+    [[ $# == 2 ]] || die "Use --send FILE.share.json alone."
+    exec python3 -I -B "$ROOT/wide/linux_share.py" --send "$2"
+fi
 extra=()
 shortlist=0
 head4=0
@@ -27,6 +32,7 @@ while (( $# )); do
         --heretic) variant=heretic ;;
         --cuda) backend=cuda ;;
         --lab) action=lab ;;
+        --local) local_only=1 ;;
         --tree8) policy=8 ;;
         --tree15) policy=15 ;;
         --adaptive) policy=0 ;;
@@ -52,6 +58,8 @@ while (( $# )); do
             echo "  [--tree8|--tree15|--adaptive] [--linear] [--linear4] [--shortlist] [--head4|--check-head4] [--vnni|--check-vnni]"
             echo "  [--compact] [--diagnostic] [--card] · CPU chat · --tune or --ask 'question' [--code] [--original]"
             echo "The default run tests 8 tasks once and checks Wide80. Use --lab for four rounds."
+            echo "CPU checks and --lab submit verified metrics to https://volna.patternvo.id for review."
+            echo "Use --local to skip both upload requests or --send FILE.share.json to retry."
             exit 0 ;;
         *) die "Unknown argument $arg" ;;
     esac
@@ -79,6 +87,16 @@ done
 if [[ $backend == auto ]]; then
     backend=cpu
     if command -v nvcc >/dev/null && nvidia-smi -L 2>/dev/null | grep -q '^GPU '; then backend=cuda; fi
+fi
+submit_cpu=0
+if [[ $backend == cpu && ( $action == check || $action == lab ) && ${#cpu_action[@]} == 0 &&
+      $head4 != check && $vnni != check && " ${extra[*]} " != *" --diagnostic "* ]]; then
+    submit_cpu=1
+    if (( local_only == 0 )); then
+        echo "Verified CPU benchmarks automatically send processor model, threads, settings, weight variant,"
+        echo "token counts and timings to https://volna.patternvo.id for review and private Telegram notification."
+        echo "No prompts, responses or raw reports. Use --local to disable submission."
+    fi
 fi
 cuda=OFF
 if [[ $backend == cuda ]]; then
@@ -143,4 +161,10 @@ if (( card )); then
     mv "$RUN/card.md" "${report%.json}.md"
     cat "${report%.json}.md"
     echo "Benchmark card · ${report%.json}.md"
+fi
+
+if (( submit_cpu )); then
+    flags=()
+    if (( local_only )); then flags+=(--local); fi
+    python3 -I -B "$ROOT/wide/linux_share.py" --report "$report" "${flags[@]}"
 fi

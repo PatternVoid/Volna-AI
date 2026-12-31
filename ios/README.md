@@ -4,7 +4,7 @@
 
 **This is a developer benchmark distributed as source.** There is no App Store listing, public TestFlight link or downloadable signed IPA. You can read the results without installing anything. To run the benchmark on an iPhone, build and sign it on a Mac using your own Apple development identity. The current interface is in Russian. The test inputs cover English and Russian.
 
-The iPhone uses **the same stock GGUF weights as Volna on Mac**. No mobile checkpoint or conversion is needed. The app runs locally on the phone after a one-time copy. It includes six test prompts and checks their outputs. It has no chat interface and sends no reports automatically.
+The iPhone uses **the same stock GGUF weights as Volna on Mac**. No mobile checkpoint or conversion is needed. The app runs locally on the phone after a one-time copy. It includes six test prompts and checks their outputs. It has no chat interface. The phone keeps the full JSON report locally and automatically submits a compact summary after eligible tests.
 
 | File transferred to the phone | Purpose | Size |
 |---|---|---:|
@@ -46,6 +46,12 @@ python3 -B ios/device.py weights --device "$PHONE"
 
 The signing helper uses the local Keychain through `codesign`. Rebuilding creates a fresh unsigned device app, so repeat the signing and installation steps after code changes. Prefer USB for the file transfer. If a transfer times out, wait for it to stop, check sizes with `python3 -B ios/device.py files --device "$PHONE"` and retry `weights`. The app checks all three SHA-256 digests before loading the model.
 
+## Benchmark sharing
+
+After a completed `paired`, `text` or `tools` run on a physical device with the standard eight-position tree, the app submits a summary to `https://volna.patternvo.id`. It includes the device model code, iOS major version, suite and order, task IDs, token counts, timings, thermal levels, token agreement and tool validation. The summary excludes prompts, answers, token IDs, start times, device names and serial numbers. The app skips simulator, smoke, experimental-width, cancelled and failed runs. Inference works offline.
+
+Enable **Только локально** before starting to disable uploads and clear the pending queue. This setting persists. For one launch from a Mac, append `--local` to `python3 -B ios/device.py run`. The app verifies the server receipt and keeps up to eight unconfirmed summaries for manual retries. Use **Повторить отправку** to retry one pending summary when back online. Opening a saved report never triggers a submission. The share icon exports the full local JSON through the system share sheet.
+
 ## Measure on the phone
 
 Start Volna Lab and tap **Запустить тест** to run the full suite. Leave the app in the foreground. Switching apps interrupts the run. The share button exports a local JSON report. To start from your Mac and copy back the results, keep the phone unlocked and run these commands one at a time.
@@ -81,3 +87,16 @@ Use `--suite text` or `--suite tools` to isolate a workload. The experimental `-
 ## Simulator limits
 
 `bash ios/build.sh iphonesimulator` builds for an arm64 simulator. This version uses the CPU graph because the simulator lacks the required Metal operations. The three files still belong in the app’s Documents directory. A simulator check diverged at token 18 of the Russian passage. All 192 tokens matched on the tested phone. Use the simulator for UI and integration checks only.
+
+
+## Check the submission code offline
+
+The test uses the archived iPhone measurements and a mock transport. It does not contact the server or need a connected phone.
+
+```bash
+mkdir -p dist/Volna-iOS
+xcrun --sdk macosx swiftc -swift-version 5 -parse-as-library \
+  ios/App/Report.swift ios/App/BenchmarkShare.swift ios/Tests/Share.swift \
+  -o dist/Volna-iOS/share-test
+dist/Volna-iOS/share-test benchmarks/iphone/iphone-15-pro.json
+```

@@ -83,6 +83,10 @@ def read_report(args):
 
 def run(args):
     flags = ["--auto"]
+    if args.local:
+        flags.append("--local")
+    elif args.suite != "smoke" and args.tree == 8:
+        print("After a completed test, the phone sends device class, iOS major version, timings, thermal levels and checks to volna.patternvo.id unless local-only mode is on. Pass --local to disable.",flush=True)
     if args.suite != "paired":
         flags.append("--" + args.suite)
     if args.reverse:
@@ -127,6 +131,7 @@ def main():
     parser.add_argument("--suite", choices=["smoke","paired","text","tools"], default="paired")
     parser.add_argument("--tree", choices=[8,15,0], type=int, default=8, help="0 for dynamic width")
     parser.add_argument("--reverse", action="store_true")
+    parser.add_argument("--local", action="store_true", help="Disable benchmark uploads for this launch")
     parser.add_argument("--wait-cool", action="store_true", help="Wait for nominal or 45 s of stable fair temperature before loading")
     args = parser.parse_args()
     plist = BUILD / "iphoneos/VolnaBench.app/Info.plist"

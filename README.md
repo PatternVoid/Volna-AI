@@ -22,6 +22,23 @@ Run Liquid AI’s LFM3 models locally on **Apple silicon**. Write text, prepare 
 
 [Models and modes](#modes) · [Heretic](#turn-on-heretic) · [Six workloads](#six-workloads-on-the-same-m4-max) · [Images and audio](#images-and-audio) · [Model quality](#quality) · [Linux CPU](#cpu) · [iPhone 15 Pro](#iphone) · [Samsung](#android)
 
+<a id="platforms"></a>
+
+## Mac, Linux, iPhone and Android
+
+**Wide80 cut the time to prepare a batch of tool calls by 49–81%** across four devices. For prose, Flow helped on the two Apple GPUs. Original was faster on the Xeon and Samsung CPUs.
+
+[Inside the Android test](docs/ANDROID.md) · [How we compare devices](benchmarks/platforms/README.md) · [Russian prompts](docs/README.ru.md#platforms)
+
+| Device | Prose tok/s | Prose × | Tool calls tok/s | Calls × | Batch ms |
+|:---|---:|---:|---:|---:|---:|
+| [MacBook Pro · M4 Max](#apple-m4-max-results) | 216.6 → 351.2 | 1.62× | 216.3 → 1974.4 | **9.13×** | 731 → 137 (−81%) |
+| [Xeon Gold 5412U](#cpu) | 106.3 → 99.5 | — (3/6) | 102.6 → 358.4 | **3.49×** | 1710 → 630 (−63%) |
+| [iPhone 15 Pro · A17 Pro](#iphone) | 37.5 → 62.8 | 1.68× | 37.0 → 261.4 | **7.07×** | 4328 → 976 (−77%) |
+| [Samsung · Exynos 990](#android) | 15.6 → 8.5 | 0.54× | 16.0 → 40.2 | **2.51×** | 10519 → 5363 (−49%) |
+
+English prompts · stock LFM3-1.7B · **Original → Volna** on the same device. Rates exclude the first token. Batch time includes prompt processing and generation of four or five calls, ending before execution. All tool arguments passed. The Xeon prose ratio is withheld because only three of six replies matched. The phones ran one passage each, so compare modes within rows.
+
 ## Run on a Mac
 
 Use an Apple silicon Mac with **8 GiB or more**, macOS 13.3+, native Python 3.9+ and Apple Command Line Tools. If you need the tools, run `xcode-select --install` once and finish the installer.
@@ -193,6 +210,8 @@ In Liquid AI’s evaluation, LFM3-1.7B led the five models below on IFEval, BFCL
 
 **Math on the 1.05 GB model.** In [Liquid AI’s quantization study](https://arxiv.org/pdf/2612.00514v1#page=45), LFM3-1.7B scored **95.0** on MATH-500 with QAD-Q4_0, versus 94.2 with Q4_K_M and 96.6 with BF16. The study used thinking mode on AMD MI325X GPUs. File size excludes the draft model and runtime memory.
 
+**Benchmark sharing across devices.** Current Mac, Linux CPU, Android and iOS benchmark builds automatically submit eligible summaries for review. [What goes to the server, how to turn it off and how to retry](docs/BENCHMARK-SHARING.md).
+
 ## Benchmark your Mac
 
 **We need measurements from more chips.** Our reference is one M4 Max with 32 GPU cores. How much speed does a fanless MacBook Air sustain? Does the same optimization help a Mac mini? Every Apple silicon chip helps, from base models to Pro, Max and Ultra. A slowdown helps us decide where to change the default.
@@ -262,11 +281,11 @@ The iPhone benchmark is available as source for development signing. It uses abo
 
 All four bilingual tool batches passed before a thermal stop on prose. The prose result comes from a separate run with 45-second rests before each response. An intermittent test used one command at a time with the models in memory. The phone stayed at light thermal pressure over four commands with 30-second pauses. No external tools ran.
 
-[Samsung results and thermal traces](android/measurements/README.md) · [Build the Android benchmark](android/README.md) · [Russian results](docs/README.ru.md#android)
+[Why the Samsung CPU favored tool calls](docs/ANDROID.md) · [Samsung results and thermal traces](android/measurements/README.md) · [Build the Android benchmark](android/README.md) · [Russian results](docs/README.ru.md#android)
 
 ## Contribute
 
-Run the [Mac benchmark](#benchmark-your-mac) or [open an issue](https://github.com/PatternVoid/Volna-AI/issues) with your chip, OS, mode and a minimal reproduction. Please remove private paths and content from logs. To check a change without downloading weights, run `/bin/bash tests/run.sh`. To verify the published measurements, run `python3 benchmarks/verify.py`.
+Run the [Mac benchmark](#benchmark-your-mac) or [open an issue](https://github.com/PatternVoid/Volna-AI/issues) with your chip, OS, mode and a minimal reproduction. Please remove private paths and content from logs. To check a change without downloading weights, run `/bin/bash tests/run.sh`. To verify the published measurements, run `python3 benchmarks/verify.py`. Check both device tables with `python3 -B benchmarks/platforms/verify.py`.
 
 [Volna AI brand kit](assets/brand/README.md) · [Releases](https://github.com/PatternVoid/Volna-AI/releases) · [Mac reports](https://volna.patternvo.id/mac#reports) · [Community](https://volna.patternvo.id/community)
 

@@ -20,7 +20,7 @@ TREES = {0: "Adaptive tree (8/15)", 8: "Tree 8", 15: "Tree 15"}
 MODEL = re.compile(
     r"(?:Intel(?:\(R\))? Xeon(?:\(R\))? (?:Gold |Silver |Bronze |Platinum |CPU E[357]-|w-)?"
     r"[0-9]{4,5}[A-Z]{0,2}(?: v[1-6])?"
-    r"|(?:[1-9][0-9]th Gen )?Intel(?:\(R\))? Core(?:\(TM\))? (?:i[3579]-|Ultra [579] )[0-9]{3,5}[A-Z]{0,2}"
+    r"|(?:[1-9][0-9]th Gen )?Intel(?:\(R\))? Core(?:\(TM\))? (?:i[3579]-|Ultra [579] )[0-9]{3,5}(?:G[1-9]|[A-Z]{0,2})"
     r"|AMD (?:EPYC |Ryzen (?:[3579] |Threadripper )(?:PRO )?)[0-9]{2}[0-9A-Z][0-9][A-Z0-9]{0,3})"
     r"(?: [1-9][0-9]{0,2}-Core Processor|(?: CPU)? @ [0-9]\.[0-9]{2}GHz)?"
 )

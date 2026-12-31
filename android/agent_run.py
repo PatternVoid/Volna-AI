@@ -34,7 +34,7 @@ def sample():
                 skinC=float(skin) if skin else None,batteryC=int(battery)/10 if battery else None,
                 usb=field(r"USB powered: (\w+)"))
 
-def run(suite):
+def run(suite, local=False):
     os.umask(0o077)
     folder=OUT/time.strftime(suite+"-%Y%m%d-%H%M%S",time.gmtime())
     report="agent.json" if suite=="agent" else "volna.json"
@@ -51,7 +51,12 @@ def run(suite):
         writer.writeheader()
         writer.writerow(dict(seconds=0,**dict(first,stage="Before launch")))
         file.flush()
-        subprocess.run(["bash",ROOT/"android/device.sh","run",suite,"false","true"],check=True)
+        command=["bash",ROOT/"android/device.sh","run",suite,"false","true"]
+        if local:
+            command.append("--local")
+        else:
+            print("If the phone cannot confirm delivery, the USB host will try the same summary. Use --local to disable both.")
+        subprocess.run(command,check=True)
         previous=None
         for _ in range(300 if suite=="text" else 165):
             time.sleep(2)
@@ -68,6 +73,12 @@ def run(suite):
                 print(data["status"], data.get("error",""))
                 if data["status"]!="done" or data["suite"]!=suite or data["simulated"] is not False:
                     raise SystemExit(1)
+                if not local:
+                    # Let normal direct delivery finish first. Only the new run
+                    # can be relayed. Earlier summaries need an explicit retry.
+                    time.sleep(5)
+                    subprocess.run([sys.executable,"-I","-B",ROOT/"android/relay.py",
+                                    "--current",folder/report],check=False)
                 if suite=="text":
                     subprocess.run([sys.executable,"-B",ROOT/"android/report.py",folder/report],check=True)
                     return
@@ -82,4 +93,6 @@ def run(suite):
 if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--text",action="store_true",help="Run both prose pairs with cooling intervals")
-    run("text" if parser.parse_args().text else "agent")
+    parser.add_argument("--local",action="store_true",help="Do not send the measurement summary")
+    args=parser.parse_args()
+    run("text" if args.text else "agent",args.local)

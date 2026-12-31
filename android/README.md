@@ -1,8 +1,20 @@
 # Volna Lab for Android
 
-A local benchmark for arm64 Android phones. The app uses the same stock LFM3-1.7B QAD Q4_0 model, DFlash2 Q4_0 draft, 24,576-entry shortlist and six prompts as [Volna Lab on iPhone](../ios/README.md). It runs the CPU verifier on four threads. No GPU, NPU, camera, microphone or internet permission is needed. The interface is in Russian.
+A local benchmark for arm64 Android phones. The app uses the same stock LFM3-1.7B QAD Q4_0 model, DFlash2 Q4_0 draft, 24,576-entry shortlist and six prompts as [Volna Lab on iPhone](../ios/README.md). It runs the CPU verifier on four threads. Inference works offline. The app requests internet access for benchmark summaries. The interface is in Russian.
 
 [Samsung results and thermal traces](measurements/README.md)
+
+## Automatic benchmark summaries
+
+Completed tests on physical phones send a small summary to [Volna](https://volna.patternvo.id) by default. Enable **Только локально** on the phone before starting to keep measurements local. The setting persists. For a single local run use `bash android/device.sh run paired --local` or `python3 -B android/agent_run.py --local`. A command-line run respects the phone setting as well.
+
+The summary includes a coarse model class (selected Samsung and Pixel model codes, otherwise Android), Android major version, CPU build configuration, test suite and order, predefined task IDs, token counts, timings, thermal status at request boundaries and check results. The receiver can see the network address during delivery. Prompts, replies, hashes of generated tokens, timestamps, serial numbers, sensor traces and files stay on the device or testing computer. Emulator, smoke, interrupted and failed runs stay local. Token mismatches are reported as failed checks.
+
+The phone saves the full result before sending. The server issues a one-use ticket and confirms the summary digest. If confirmation fails, use **Повторить отправку** on the phone to retry one queued summary. The private queue holds up to 16 summaries. If it fills, new results remain local until room becomes available. Opening the app or changing the switch never sends past results automatically.
+
+**USB fallback.** If the phone has no network, the connected Mac can relay the same queued summary to Volna over HTTPS. The Mac runner `android/agent_run.py` checks for its own pending result after the run. For a manual retry, use `bash android/device.sh relay` with the phone selected. Reopen the app to clear a matching confirmed entry. The runner respects the local-only switch and `--local`. The relay requires an authorized USB debug connection and reads only the benchmark app's delivery preferences. It never forwards the preferences file. It rechecks the schema and transmits only the original numeric summary. The server deduplicates repeats.
+
+Run `bash android/test-share.sh` on the build Mac to test filtering and receipts against a simulated HTTPS connection without sending anything.
 
 ## Run on a physical device
 

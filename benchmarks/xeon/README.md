@@ -8,6 +8,8 @@
 
 We downloaded the v1.0.1 archive from the PatternVoid release, verified its SHA-256 and built it from scratch on the server. This release adds checks for the weight variant on Linux. Its CPU inference kernels are unchanged from v1.0.0.
 
+**Current development build.** Completed CPU comparisons automatically submit an aggregate for review. Use `--local` to skip submission or `bash Ubuntu.command --send FILE.share.json` to retry. Historical v1.0.1 runs predate this option. [Submission details](../../docs/BENCHMARK-SHARING.md).
+
 ## Run on Ubuntu
 
 Use an Ubuntu x86-64 machine. From a terminal, run

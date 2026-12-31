@@ -37,6 +37,7 @@ struct Dashboard: View {
             VStack(alignment: .leading, spacing: 20) {
                 brand
                 status
+                sharing
                 if let error = model.error, !error.isEmpty {
                     Label {
                         Text(verbatim: error)
@@ -153,6 +154,35 @@ struct Dashboard: View {
         .overlay(RoundedRectangle(cornerRadius: 22).strokeBorder(Palette.line))
     }
 
+    private var sharing: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            if model.forcedLocal {
+                Label("Этот тест сохраняется только на устройстве.", systemImage:"lock")
+            } else {
+                Toggle("Только локально", isOn:$model.localOnly)
+                    .disabled(model.running || model.sending)
+                    .font(.subheadline.bold())
+                    .foregroundStyle(.white)
+                if model.localOnly {
+                    Text("Сводки остаются на устройстве.")
+                } else {
+                    Text("После теста на volna.patternvo.id автоматически уйдут модель устройства, версия iOS, скорость, нагрев и результаты проверок. Тексты, имя устройства и серийный номер не отправляются.")
+                    if !model.delivery.isEmpty {
+                        Text(verbatim:model.delivery).foregroundStyle(model.pending.isEmpty ? Palette.mint : Palette.alert)
+                    }
+                    if !model.sending && !model.pending.isEmpty {
+                        Button("Повторить отправку · в очереди \(model.pending.count)") { model.retry() }
+                            .font(.subheadline.bold()).disabled(model.running)
+                        Text("Режим «Только локально» очистит очередь.")
+                    }
+                }
+            }
+        }
+        .font(.footnote)
+        .foregroundStyle(Palette.mist)
+        .padding(.horizontal, 3)
+    }
+
     private var instructions: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Что измеряем").font(.title3.bold())
@@ -214,8 +244,8 @@ struct Dashboard: View {
                                     in: RoundedRectangle(cornerRadius: 16))
                 }
                 .accessibilityIdentifier("volna.run")
-                .disabled(model.stopping || (!model.running && !model.ready))
-                .opacity(model.stopping || (!model.running && !model.ready) ? 0.55 : 1)
+                .disabled(model.sending || model.stopping || (!model.running && !model.ready))
+                .opacity(model.sending || model.stopping || (!model.running && !model.ready) ? 0.55 : 1)
                 if let url = model.reportURL, !model.running {
                     ShareLink(item: url) {
                         Image(systemName: "square.and.arrow.up")
