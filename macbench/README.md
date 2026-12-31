@@ -1,13 +1,17 @@
 # Volna Mac Benchmark
 
-Compare LFM3-1.7B, LFM3-VL-2B and LFM3-Omni-2B on the same Russian and English writing tasks. Each model runs with original weights and, when selected, modified Heretic weights. This suite measures text generation. Image and audio processing are outside the timing window. See speed, time to first token, exact token agreement, temperatures and GPU energy in an offline HTML report.
+Compare LFM3-1.7B, LFM3-VL-2B and LFM3-Omni-2B on the same Russian and English writing tasks. Each model runs with original weights and, when selected, modified Heretic weights. This suite measures text generation. Image and audio processing are outside the timing window. See speed, time to first token, exact token agreement, temperatures and GPU energy in the report on your Mac. [Explore the M4 Max results online](https://volna.patternvo.id/#standard).
+
+## Help test more Apple chips
+
+We have detailed measurements from one M4 Max. We need results across M1 through M5, from fanless MacBook Air to Mac mini and Macs with Pro, Max and Ultra chips. Slower runs help identify when a different default would work better. Use the standard command below for a direct comparison. No account or manual upload is required.
 
 ## Run from the project folder
 
 **The benchmark automatically sends a validated summary for each completed model and weight combination to [Volna](https://volna.patternvo.id/).** The operator receives each new summary and its receipt ID in a private Telegram chat for review. To keep all results on this Mac, use `bash Benchmark.command --local`. Full reports, prompts, generated text and per-answer traces stay local in every mode.
 
 ```bash
-bash Benchmark.command
+/bin/bash Benchmark.command --standard --variant original --open
 ```
 
 Double-clicking `Benchmark.command` also starts the standard test and opens the local HTML report. There is no confirmation prompt. The standard test runs twelve prompts twice per mode and weight set, reversing both the order of modes and prompts. Use standard for comparisons between machines. For a shorter run use `bash Benchmark.command --quick` to run four prompts per mode once. Quick and standard results are kept separate.
@@ -57,6 +61,10 @@ Each run creates a folder under `~/Library/Application Support/Volna/macbench/re
 The upload includes the chip, Mac family, GPU core count if available, RAM, macOS major version, power mode, test version, model, weight variant and aggregate performance, thermal and agreement statistics. No generated text, prompts, usernames, file paths, serial numbers, raw traces, per-case hashes or persistent device IDs are uploaded. The network endpoint sees a source address when delivering and rate-limiting requests. The database retains the submitted summary, its content hash and aggregate write counts. It stores no IP addresses.
 
 New summaries enter a review queue. Only approved results can affect aggregate comparisons. Identical summaries are counted once. Rejected summaries are removed from the queue and their hashes can block repeats for up to seven days. Individual reports have no public read endpoint. The collector validates structure and consistency. Community measurements remain self-reported.
+
+## Why the extra modes?
+
+Volna chooses Flow for text with LFM3-1.7B and VL, and Spark for text with Omni. The benchmark adds one intermediate step on each model. Compare Fast with Flow to measure the additional Metal verifier and parallel matrix work. Compare Fusion with Spark to see how reusing predictions and scheduling GPU operations affect Omni. You can leave mode selection to Volna.
 
 ## What the numbers mean
 

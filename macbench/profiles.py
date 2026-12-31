@@ -6,8 +6,15 @@ from wide import draft_profile, heretic_chat
 from . import schema
 
 
-def weight_directory():
-    return heretic_chat.ROOT if heretic_chat.ROOT.is_dir() else heretic_chat.CACHE / "heretic"
+def weight_directory(family="text", weights=None):
+    """Use a supplied directory exclusively, otherwise resolve each family separately."""
+    if family not in schema.MODELS:
+        raise ValueError("Unknown LFM3 model family.")
+    if weights is not None:
+        return Path(weights).expanduser().resolve()
+    if (heretic_chat.ROOT / (family + ".gguf")).is_file():
+        return heretic_chat.ROOT
+    return heretic_chat.CACHE / "heretic"
 
 
 def identity(family, variant):
@@ -22,7 +29,7 @@ def verify_links(cache, family, variant, weights=None):
     """The installer verifies SHA-256. Reject stale links before running a different target."""
     identity(family, variant)
     stock = heretic_chat.CACHE
-    root = Path(weights).expanduser() if weights is not None else weight_directory()
+    root = weight_directory(family, weights)
     target = stock / heretic_chat.ORIGINAL[family] if variant == "original" else root / (family + ".gguf")
     draft = stock / heretic_chat.MODELS[family][0]
     for name, expected in (("target.gguf", target), ("draft.gguf", draft)):

@@ -1,14 +1,14 @@
 # Volna benchmark results
 
-[Mac reports](m4-max/report.html) · [Source measurements](m4-max/) · [Verification script](verify.py) · [Xeon CPU](#xeon-cpu)
+[Live reports](https://volna.patternvo.id/#reports) · [Six workloads](workloads/README.md) · [Media](media/README.md) · [Source measurements](m4-max/) · [Verification script](verify.py) · [Xeon CPU](#xeon-cpu)
 
 **216 timed replies** on one MacBook Pro with an Apple M4 Max, 32 GPU cores and 36 GiB of unified memory. All 144 accelerated replies matched the corresponding Original result. These measurements cover English and Russian prose on stock weights, including **text input only** for VL and Omni.
 
 ## Generation speed
 
-Flow reduced average reply time on LFM3-1.7B by **300 ms**. The gain depended on the language. Spark on Omni reached 261.41 tok/s in English and 216.72 in Russian, just 1.24 tok/s above the Russian baseline.
+Flow reduced average time to generate 192 tokens on LFM3-1.7B by **300 ms**. The gain depended on the language. Spark on Omni reached 261.41 tok/s in English and 216.72 in Russian, just 1.24 tok/s above the Russian baseline.
 
-| Stock model | Mode | Decode tok/s | EN tok/s | RU tok/s | First token ms | Reply ms | vs Original | Tokens | Exact |
+| Stock model | Mode | Decode tok/s | EN tok/s | RU tok/s | First token ms | To stop ms | vs Original | Tokens | Exact |
 |:---|:---|---:|---:|---:|---:|---:|---:|---:|---:|
 | LFM3-1.7B | Original | 216.73 | 216.58 | 216.88 | 52.50 | 934.45 | 1.00× | 4608 | 24/24 |
 | LFM3-1.7B | Fast | 313.33 | 331.42 | 297.11 | 52.93 | 663.00 | 1.45× | 4608 | 24/24 |
@@ -20,7 +20,7 @@ Flow reduced average reply time on LFM3-1.7B by **300 ms**. The gain depended on
 | LFM3-Omni-2B | Fusion | 228.49 | 249.64 | 210.52 | 53.74 | 878.99 | 1.06× | 4546 | 24/24 |
 | LFM3-Omni-2B | Spark | 237.06 | 261.41 | 216.72 | 53.38 | 848.79 | 1.10× | 4546 | 24/24 |
 
-**Decode** divides the total number of tokens after the first in each reply by their combined decode time. The overall rate uses both languages together. **First token** and **Reply** are arithmetic means. Reply time includes prompt processing and generation. The ratio compares decode speed with Original on the same model. Tokens include the first token of each reply.
+**Decode** divides the total number of tokens after the first in each reply by their combined decode time. The overall rate uses both languages together. **First token** and **To stop** are arithmetic means. Time to stop includes prompt processing and generation up to 192 tokens or an earlier end marker. The ratio compares decode speed with Original on the same model. Tokens include the first token of each reply.
 
 ## Temperature and energy
 
@@ -54,13 +54,13 @@ From the repository root, run the following with Python 3.9 or later. The script
 python3 benchmarks/verify.py
 ```
 
-The script recalculates three summaries from the saved blocks, checks the prompt schedule and stored digests, validates the metrics and compares both tables, the [chart](../assets/decode.svg) and four HTML reports with the released files. It works in memory and returns a nonzero exit code on a mismatch. This checks consistency of the archive. Only a new run can measure your machine.
+The script also checks the English prose and tool-call rows in the main README and their two charts. It recalculates three summaries from the saved blocks, checks the prompt schedule and stored digests, validates the metrics and compares both tables, the [chart](../assets/decode.svg) and four HTML reports with the released files. It works in memory and returns a nonzero exit code on a mismatch. This checks consistency of the archive. Only a new run can measure your machine.
 
-| Stock weights | Per-reply data | Summary | Offline report |
+| Stock weights | Per-reply data | Summary | Online report |
 |:---|:---|:---|:---|
-| LFM3-1.7B-QAD-Q4_0 | [Details](m4-max/text-original/details.json) | [JSON](m4-max/text-original/share.json) | [HTML](m4-max/text-original/report.html) |
-| LFM3-VL-2B-QAD-Q4_0 | [Details](m4-max/vl-original/details.json) | [JSON](m4-max/vl-original/share.json) | [HTML](m4-max/vl-original/report.html) |
-| LFM3-Omni-2B-Q4_0 | [Details](m4-max/omni-original/details.json) | [JSON](m4-max/omni-original/share.json) | [HTML](m4-max/omni-original/report.html) |
+| LFM3-1.7B-QAD-Q4_0 | [Details](m4-max/text-original/details.json) | [JSON](m4-max/text-original/share.json) | [View](https://volna.patternvo.id/#standard) |
+| LFM3-VL-2B-QAD-Q4_0 | [Details](m4-max/vl-original/details.json) | [JSON](m4-max/vl-original/share.json) | [View](https://volna.patternvo.id/#standard) |
+| LFM3-Omni-2B-Q4_0 | [Details](m4-max/omni-original/details.json) | [JSON](m4-max/omni-original/share.json) | [View](https://volna.patternvo.id/#standard) |
 
 To run the same suite on an Apple silicon Mac, plug it in, turn off Low Power Mode and close GPU-heavy apps. The first run downloads and verifies the required files. This command keeps the results local. Omitting `--local` enables [automatic summary submission](../macbench/README.md#automatic-submission-and-local-reports).
 
@@ -68,9 +68,18 @@ To run the same suite on an Apple silicon Mac, plug it in, turn off Low Power Mo
 /bin/bash Benchmark.command --standard --variant original --local --open
 ```
 
+### Rebuild the live report page
+
+Use a new output path. The generator combines the extended CSV with the published prose, tool-call and media summaries. It reads no community submissions.
+
+```bash
+python3 -I -B benchmarks/explorer.py benchmarks/workloads/summary.csv reports.html
+python3 -I -B benchmarks/test_explorer.py
+```
+
 ## Xeon CPU
 
-A separate four-round test ran LFM3-1.7B on an Intel Xeon Gold 5412U with 16 threads and no GPU. The Linux suite uses different prompts and output lengths from the Mac suite. Compare modes within each workload.
+A separate four-round test ran LFM3-1.7B on an Intel Xeon Gold 5412U with 16 threads and no GPU. The Ubuntu 24.04 container had 18 logical CPUs and 10 GiB of memory on a shared host. The benchmark ran at reduced priority. Prose and code reached the 128-token cap. Calls allowed up to 320 tokens. The Linux suite uses different prompts and output lengths from the Mac suite. Compare modes within each workload.
 
 | Workload | Original tok/s | Accelerated mode | Accelerated tok/s | Ratio | Exact |
 |:---|---:|:---|---:|---:|---:|
@@ -79,7 +88,7 @@ A separate four-round test ran LFM3-1.7B on an Intel Xeon Gold 5412U with 16 thr
 | Tool calls | 104.75 | Wide80 | 357.65 | 3.41× | 16/16 |
 | Familiar tool calls | 104.69 | Wide80 | 350.28 | 3.35× | 8/8 |
 
-Original was faster for prose on this CPU. Wide80 takes advantage of the predictable structure of function names and arguments. Its rates pool the tool runs across worker configurations. The structured path uses no draft proposals.
+Original was faster for prose on this CPU. Wide80 takes advantage of the predictable structure of function names and arguments. The four-round table uses one accelerated worker configuration. The separate Linear 4 comparison pools tool runs across two configurations. Wide80 predicts calls directly from the schema and input without a draft model.
 
 Use the following configuration only on a compatible Linux x86-64 CPU with AVX-512 BW and VNNI. Run from the repository root after [installing build tools](../README.md#cpu).
 

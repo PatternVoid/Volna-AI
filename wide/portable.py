@@ -11,9 +11,9 @@ import sys
 import tempfile
 
 if __package__:
-    from . import app, gpu, m4
+    from . import app, gpu, m4, weight_labels
 else:
-    import app, gpu, m4
+    import app, gpu, m4, weight_labels
 
 
 LINEAR_WIDTHS = {"linear": 8, "linear4": 4}
@@ -245,6 +245,7 @@ def main(argv=None):
     for key in ("engine", "model", "draft", "lab", "output"):
         parser.add_argument(key, type=Path)
     parser.add_argument("--backend", choices=("cpu", "cuda"), required=True)
+    parser.add_argument("--variant", choices=("original", "heretic"), help="verify the expected target weights")
     parser.add_argument("--action", choices=("map", "check", "lab"), default="check")
     parser.add_argument("--threads", type=int, default=4)
     parser.add_argument("--draft-width", type=int, choices=(0, 8, 15), default=8,
@@ -276,13 +277,17 @@ def main(argv=None):
         orders = [["map"]]
     elif args.action == "check":
         orders = [[key for key in orders[0] if m4.request_mode(cases[key]) != "tools"] + ["ru_09"]]
+    digest = weight_labels.fingerprint(args.model)
+    variant = weight_labels.identify("text", digest, args.variant)
+    print(f"LFM3-1.7B · {weight_labels.LABELS[variant]}")
     cpu = cpu_info(args.threads)
     print(f"{cpu['system']} {cpu['machine']} · {cpu['model'] or 'CPU'} · потоков {args.threads}"
           f" · доступных CPU {len(cpu['affinity']) if cpu['affinity'] else 'неизвестно'}"
           f" · ширина дерева {args.draft_width or 'адаптивная'}")
     print("Доступные ISA ·", " ".join(cpu["isa"]) or "неизвестно")
     print("Режим проверяется по журналам движка. Нативность запуска не установлена.")
-    report = dict(status="incomplete", backend=args.backend, host=f"{cpu['system']} {cpu['machine']}", cpu=cpu,
+    report = dict(status="incomplete", variant=variant, sha256={"model": digest},
+                  backend=args.backend, host=f"{cpu['system']} {cpu['machine']}", cpu=cpu,
                   vnni=args.vnni, head4=args.head4, shortlist=args.shortlist, diagnostic=args.diagnostic, native_verified=False,
                   action=args.action, draft_width=args.draft_width, roles=roles, warmup_tokens=0 if args.action == "map" else 24,
                   context=args.context, threads=args.threads, ubatch=args.ubatch, runs=[], revision=m4.REVISION,

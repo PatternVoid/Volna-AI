@@ -199,7 +199,8 @@ def main():
     parser.add_argument("--output", type=Path, help="save benchmark details to a new local JSON file")
     args = parser.parse_args()
     if args.heretic and args.benchmark:
-        parser.error("Use Matrix.command --variant both --suite calls for a Heretic benchmark.")
+        parser.error("To benchmark both weight sets, choose a new output directory and run "
+                     "/bin/bash Matrix.command --model text --variant both --suite calls --output ./tool-results")
     if args.original and not args.input or args.output and not args.benchmark:
         parser.error("Use --original with --input, or --output with --benchmark.")
     if args.output and args.output.exists():

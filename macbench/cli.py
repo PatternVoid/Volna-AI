@@ -47,7 +47,8 @@ def options(argv):
     args.suite = args.suite or "standard"
     args.family = args.family or "all"
     args.variant = args.variant or "auto"
-    args.weights = (args.weights or profiles.weight_directory()).expanduser().resolve()
+    if args.weights is not None:
+        args.weights = args.weights.expanduser().resolve()
     return args
 
 
@@ -110,7 +111,7 @@ def plan(args):
         if args.variant != "heretic":
             jobs.append((family, "original"))
         if args.variant in ("heretic","both") or (args.variant == "auto"
-                and (args.weights/(family+".gguf")).is_file()):
+                and (profiles.weight_directory(family, args.weights)/(family+".gguf")).is_file()):
             jobs.append((family, "heretic"))
     return jobs
 
@@ -143,12 +144,13 @@ def execute(args, interactive):
             name = f"{family}-{variant}"
             print(f"\nModel {index}/{len(jobs)} · {schema.MODELS[family]} · {variant}",flush=True)
             install=["/bin/bash",str(ROOT/"macbench/install.sh"),str(CACHE),family,variant]
+            weights = profiles.weight_directory(family, args.weights)
             if variant == "heretic":
-                install.append(str(args.weights))
+                install.append(str(weights))
             try:
                 subprocess.run(install,cwd=ROOT,check=True)
                 payload,series,blocks=measure.run(CACHE,args.suite,family=family,variant=variant,
-                                                  weights=args.weights)
+                                                  weights=weights)
             except (ValueError, RuntimeError, OSError, subprocess.SubprocessError) as e:
                 print(f"{name} stopped. {e}",file=sys.stderr)
                 errors=max(errors,1)

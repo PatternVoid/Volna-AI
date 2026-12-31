@@ -13,9 +13,9 @@ import tempfile
 import time
 
 if __package__:
-    from . import app, gpu, m4
+    from . import app, gpu, m4, weight_labels
 else:
-    import app, gpu, m4
+    import app, gpu, m4, weight_labels
 
 
 WIDTHS = {"greedy": None, "tree8": 8, "tree15": 15, "adaptive": 0}
@@ -26,12 +26,7 @@ def display_mode(role):
     return "Original" if role == "greedy" else role
 
 
-def fingerprint(path):
-    digest = sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
+fingerprint = weight_labels.fingerprint
 
 
 def load_cases(args, directory):
@@ -239,7 +234,10 @@ def benchmark(args):
     with tempfile.TemporaryDirectory() as directory:
         cases, manifest = load_cases(args, Path(directory))
         files = {name: fingerprint(getattr(args, name)) for name in ("engine", "model", "draft", "mmproj")}
-        report = dict(status="incomplete", family=args.family, llama_cpp="b13368", sha256=files, cases=manifest,
+        variant = weight_labels.identify(args.family, files["model"], getattr(args, "variant", None))
+        print(f"Volna · {weight_labels.LABELS[variant]}")
+        report = dict(status="incomplete", family=args.family, variant=variant,
+                      llama_cpp="b13368", sha256=files, cases=manifest,
                       system=platform.system(), release=platform.release(), machine=platform.machine(),
                       context=args.context, threads=args.threads, ubatch=args.ubatch, rounds=args.rounds,
                       tree_cost_ratio=args.tree_cost_ratio, cap=args.cap, warm_media=args.warm_media,
@@ -271,9 +269,10 @@ def markdown_card(report):
     if not re.fullmatch(r"Apple M[0-9]+(?: Pro| Max| Ultra)?", gpu_name):
         gpu_name = "Apple Silicon"
     family = {"vl": "VL", "omni": "Omni"}[report["family"]]
+    weights = weight_labels.card_label(report, report["family"])
     cache = "cached" if report["warm_media"] else "recomputed"
     lines = [
-        f"### Volna · LFM3-{family}-2B · {gpu_name}",
+        f"### Volna · LFM3-{family}-2B · {weights} · {gpu_name}",
         "",
         f"Metal · llama.cpp b13368 · {len(report['cases'])} inputs · {report['rounds']} round(s) · "
         f"{report['cap']} token cap · media features {cache} · adaptive cost ratio {report['tree_cost_ratio']:.3g}",
@@ -304,6 +303,7 @@ def main():
         parser.add_argument("--" + key, type=Path, required=True)
     parser.add_argument("--cases", type=Path, help="Собственные задания. По токенам в отчёте можно восстановить текст.")
     parser.add_argument("--family", choices=("vl", "omni"), required=True)
+    parser.add_argument("--variant", choices=("original", "heretic"), help="verify the expected target weights")
     parser.add_argument("--rounds", type=int, choices=(1, 2, 4), default=1)
     parser.add_argument("--tree-cost-ratio", type=float, default=1.34)
     parser.add_argument("--cap", type=int, default=96)

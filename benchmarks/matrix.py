@@ -136,7 +136,7 @@ def main():
     variants = parser.add_mutually_exclusive_group()
     variants.add_argument("--heretic", dest="variant", action="store_const", const="heretic")
     variants.add_argument("--variant", choices=("original", "heretic", "both"), default="original")
-    parser.add_argument("--weights", type=Path, default=profiles.weight_directory())
+    parser.add_argument("--weights", type=Path, help="directory of local Heretic weights")
     parser.add_argument("--suite", choices=("all", "calls", "writing"), default="all")
     args = parser.parse_args()
     args.variant = args.variant or "original"
@@ -152,9 +152,10 @@ def main():
             for variant in ("original", "heretic")[::1 if i % 2 == 0 else -1]:
                 if args.variant not in ("both", variant):
                     continue
+                weights = profiles.weight_directory(family, args.weights)
                 subprocess.run(["/bin/bash", ROOT/"macbench/install.sh", CACHE, family, variant,
-                                args.weights.resolve()], cwd=ROOT, check=True)
-                profiles.verify_links(CACHE, family, variant, args.weights)
+                                weights], cwd=ROOT, check=True)
+                profiles.verify_links(CACHE, family, variant, weights)
                 for suite in ("calls", "writing"):
                     if args.suite in ("all", suite):
                         run(args.output/f"{family}-{variant}-{suite}.json", family, variant, hw, suite == "calls")

@@ -7,6 +7,11 @@ from pathlib import Path
 import re
 import sys
 
+if __package__:
+    from . import weight_labels
+else:
+    import weight_labels
+
 GROUPS = {"text": "Text", "code": "Code", "calls": "Tool calls", "familiar": "Familiar tool calls"}
 ROLES = {"greedy": "Original", "tree": "Tree", "linear": "Linear 8", "linear4": "Linear 4"}
 TREES = {0: "Adaptive tree (8/15)", 8: "Tree 8", 15: "Tree 15"}
@@ -100,9 +105,11 @@ def render(report):
     for paired in answers.values():
         require(set(paired) == set(roles) and all(a == paired["greedy"] for a in paired.values()))
 
-    result = ["## LFM3 · Linux x86-64 CPU", "", f"{cpu['model']} · {threads} threads", "",
+    weights = weight_labels.card_label(report, "text")
+    result = [f"## LFM3-1.7B · Linux x86-64 CPU · {weights}", "", f"{cpu['model']} · {threads} threads", "",
               "| Group | Mode | Passes | Matches Original | Decode (tok/s) | Mean total (ms) |",
               "|---|---|---:|---:|---:|---:|"]
+    combined = False
     for group in counts:
         summary = report["summary"][group]
         require(set(summary) == set(roles))
@@ -129,14 +136,18 @@ def render(report):
                     label += " + VNNI" if vnni == "1" else ""
                     label += " + HEAD4" if report["head4"] == "1" else ""
                     label += " + shortlist" if report["shortlist"] else ""
+            if label == "Wide80" and pooled[label]:
+                combined = True
             pooled[label].extend(rows)
         for label, rows in pooled.items():
             tps, ms = totals(rows)
             passes = sum(len(r["passes"]) for r in rows)
             result.append(f"| {GROUPS[group]} | {label} | {passes} | {len(rows)}/{len(rows)} | {tps:.2f} | {ms:.1f} |")
+    workers = ("Wide80 pools tool runs across worker configurations." if combined else
+               "Wide80 uses one accelerated worker configuration in this run.")
     result.extend(["", "Decode excludes the first token. Mean total includes prefill. "
-                   "Wide80 pools tool runs across worker configurations. These timings reflect "
-                   "the worker settings. No draft proposals were used for tool calls."])
+                   f"{workers} These timings reflect the worker settings. "
+                   "No draft proposals were used for tool calls."])
     return "\n".join(result)
 
 

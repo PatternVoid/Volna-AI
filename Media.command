@@ -8,7 +8,7 @@ ROOT=$(cd "$(dirname "$0")" && pwd -P)
 . "$ROOT/wide/launch.sh"
 . "$ROOT/wide/media_models.sh"
 usage() {
-    echo 'bash Media.command vl|omni [--rounds 1|2|4] [--warm-media] [--cap 96] [--card]'
+    echo 'bash Media.command vl|omni [--heretic] [--rounds 1|2|4] [--warm-media] [--cap 96] [--card]'
     echo 'bash Media.command vl|omni [--heretic] [--direct] [--tree8|--tree15|--adaptive|--original] [--cap 256] --ask "Question" FILE...'
     echo 'bash Media.command vl|omni [--tree-cost-ratio 1.34] --chat FILE...'
     echo 'VL and Omni accept images. Omni also accepts audio. Both respond in text. List files after all options.'
@@ -31,7 +31,7 @@ cap=
 ratio=1.34
 policy=
 task=bench
-heretic=0
+variant=original
 while (( $# )); do
     case "$1" in
         --original|--greedy) policy=greedy ;;
@@ -45,7 +45,7 @@ while (( $# )); do
             esac
             shift ;;
         --warm-media) warm=1 ;;
-        --heretic) heretic=1 ;;
+        --heretic) variant=heretic ;;
         --direct) DIRECT=1 ;;
         --card) card=1 ;;
         --ask)
@@ -83,7 +83,7 @@ trap cleanup EXIT
 trap 'exit 1' INT TERM HUP
 lock_session
 fetch_media_models "$family" "$weights"
-if (( heretic )); then
+if [[ $variant == heretic ]]; then
     "$PY" -I -B "$ROOT/macbench/variants.py" "$CACHE" "$family"
     MM_MODEL="heretic/$family.gguf"
 fi
@@ -98,7 +98,7 @@ if [[ $task == bench ]]; then
     mkdir -p "$CACHE/wide/reports"
     report="$CACHE/wide/reports/media-$family-$(date -u +%Y%m%dT%H%M%SZ)-$$.json"
     echo "Report • $report"
-    args+=(--output "$report" --rounds "${rounds:-1}" --cap "${cap:-96}")
+    args+=(--variant "$variant" --output "$report" --rounds "${rounds:-1}" --cap "${cap:-96}")
     if (( warm )); then args+=(--warm-media); fi
     if (( card )); then args+=(--card); fi
 else

@@ -248,7 +248,7 @@ def export(source, output):
     output.mkdir(mode=0o700, parents=True, exist_ok=False)
     for name, rows in (("pairs", pairs), ("summary", totals)):
         with (output/(name+".csv")).open("x", encoding="utf-8", newline="") as stream:
-            writer = csv.DictWriter(stream, fieldnames=list(rows[0]))
+            writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
             writer.writeheader()
             writer.writerows(rows)
     print(f"{len(pairs)} pairs · {len(totals)} groups · {sum(r['match'] for r in pairs)} exact matches")

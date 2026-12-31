@@ -13,4 +13,4 @@ Intel(R) Xeon(R) Gold 5412U · 16 threads
 | Familiar tool calls | Original | 1216 | 8/8 | 104.69 | 1812.9 |
 | Familiar tool calls | Wide80 | 16 | 8/8 | 350.28 | 680.5 |
 
-Decode excludes the first token. Mean total includes prefill. Wide80 pools tool runs across worker configurations. These timings reflect the worker settings. No draft proposals were used for tool calls.
+Decode excludes the first token. Mean total includes prefill. Wide80 uses one accelerated worker configuration in this run. These timings reflect the worker settings. No draft proposals were used for tool calls.

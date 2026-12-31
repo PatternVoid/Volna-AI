@@ -49,10 +49,11 @@ def install(args):
     # No benchmark or uploader is started. Only the local installer is shared.
     variant = "heretic" if args.heretic else "original"
     command = ["/bin/bash", ROOT/"macbench/install.sh", CACHE, args.family, variant]
-    if args.heretic:
-        command.append(profiles.weight_directory())
+    weights = profiles.weight_directory(args.family) if args.heretic else None
+    if weights is not None:
+        command.append(weights)
     subprocess.run(command, cwd=ROOT, check=True, stdout=sys.stderr, stdin=subprocess.DEVNULL)
-    profiles.verify_links(CACHE, args.family, variant)
+    profiles.verify_links(CACHE, args.family, variant, weights)
     cfg = profiles.configure(CACHE, args.mode, args.family)
     cfg.model = cfg.model.resolve(strict=True)
     if cfg.draft:

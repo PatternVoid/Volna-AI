@@ -12,7 +12,7 @@ action=check
 policy=8
 cpu_action=()
 mode=text
-heretic=0
+variant=original
 pin=0
 card=0
 extra=()
@@ -24,7 +24,7 @@ while (( $# )); do
     shift
     case "$arg" in
         --cpu) backend=cpu ;;
-        --heretic) heretic=1 ;;
+        --heretic) variant=heretic ;;
         --cuda) backend=cuda ;;
         --lab) action=lab ;;
         --tree8) policy=8 ;;
@@ -110,7 +110,7 @@ echo "Build complete · $engine"
 if [[ $action == build ]]; then exit 0; fi
 fetch_models
 profile=cpu-profile
-if (( heretic )); then
+if [[ $variant == heretic ]]; then
     python3 -I -B "$ROOT/macbench/variants.py" "$CACHE" text
     TARGET=heretic/text.gguf
     profile=heretic-cpu-profile
@@ -137,7 +137,7 @@ mkdir -p "$CACHE/reports"
 report="$CACHE/reports/linux-$(date -u +%Y%m%dT%H%M%SZ)-$backend-$$.json"
 echo "Report · $report"
 python3 -B "$ROOT/wide/portable.py" "$engine" "$CACHE/$TARGET" "$CACHE/$DRAFT" "$RUN/lab" "$report" \
-    --backend "$backend" --action "$action" --threads "${VOLNA_THREADS:-4}" --draft-width "$policy" "${extra[@]}"
+    --backend "$backend" --variant "$variant" --action "$action" --threads "${VOLNA_THREADS:-4}" --draft-width "$policy" "${extra[@]}"
 if (( card )); then
     python3 -B "$ROOT/wide/cpu_card.py" "$report" > "$RUN/card.md"
     mv "$RUN/card.md" "${report%.json}.md"

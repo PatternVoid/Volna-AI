@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070f22">
+<meta name="description" content="Explore 312 paired M4 Max comparisons of LFM3. Select English or Russian, stock or Heretic, and compare token speed, latency, heat and correctness checks.">
+<title>Volna AI · Performance reports</title>
+<style>
+*{box-sizing:border-box}body{background:#070f22;color:#eaf1ff;margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+main{max-width:1160px;margin:auto;padding:36px 28px 60px}header,nav,.bar{display:flex;align-items:center;gap:12px}
+header{font-size:21px;font-weight:700}header svg{width:38px;height:38px}header span{margin-left:auto;color:#a5bde6;font-size:13px;font-weight:500}
+h1{font-size:clamp(30px,5vw,55px);line-height:1.05;letter-spacing:-.045em;margin:30px 0 12px}h2{font-size:23px;margin:0}
+p{color:#adc2e1;margin:8px 0 18px}strong{color:#eff6ff}nav{flex-wrap:wrap;margin:22px 0}
+section{padding:24px;border-radius:18px;background:#101d3a;border:1px solid #263960}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th,td{padding:10px 8px;border-top:1px solid #283a5c}th:first-child{text-align:left;padding-left:0}thead th{font-size:13px;color:#a2bce4}
+small{font-size:12px;display:block;color:#a5b9db}td div:first-child{color:#a6b9d8}td div:last-child{font-weight:bold}
+.bar{width:245px;justify-content:space-between;gap:6px;padding-right:63px;position:relative;min-height:22px}
+.bar span{position:absolute;right:0}.bar i{height:9px;border-radius:6px;display:inline-block;background:#829ac2}
+.bar:last-child i{background:linear-gradient(90deg,#6279ff,#24d8e2)}.ok,.hot{color:#50ead6}.warn{color:#ffc080}
+.key{display:inline-block;margin-left:10px}.key:before{content:"";display:inline-block;background:#829ac2;width:10px;height:10px;border-radius:50%;margin-right:6px}.key.hot:before{background:#24d8e2}
+footer{padding-top:22px;max-width:980px}footer p{font-size:14px;margin-bottom:8px}
+@media(max-width:750px){main{padding:20px 12px}header span{max-width:140px;text-align:right}section{padding:16px 12px}select{min-width:100px}h2{font-size:18px}}
+:root{color-scheme:dark;scroll-padding:20px}main{padding-top:20px}a{color:#7eeae7;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:white}header a{font-size:14px;color:#e8efff;text-decoration:none}header>a:first-of-type{margin-left:auto}
+#home{font-size:23px;font-weight:750;color:white;margin:0 auto 0 0;letter-spacing:-.8px}
+.hero{position:relative;isolation:isolate;border-radius:24px;overflow:hidden;background:#09152b;padding:42px;margin:17px 0 30px;border:1px solid #203152}
+.hero>svg{position:absolute;right:-1%;top:0;width:104%;height:100%;z-index:-2}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#071128 6%,#08132bdb 28%,transparent 71%);z-index:-1}
+.hero p{color:#dce8f9;max-width:500px;font-size:17px}.hero h1{margin:12px 0;font-size:clamp(28px,5.1vw,66px)}
+.tag{font:600 12px/1.4 ui-monospace,Menlo,monospace;color:#62efdd;letter-spacing:1.6px}
+.btn{display:inline-block;color:#051627;background:#69f1da;font-weight:700;padding:11px 18px;border-radius:9px;text-decoration:none;margin:5px 13px 0 0}
+.btn:hover{background:#afffef;color:#071027}.hero a:not(.btn){color:#f3f9ff}
+h2{letter-spacing:-.65px;font-size:28px}section h2{font-size:21px}h3{margin:0 0 16px;letter-spacing:-.4px}
+.wrapper{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:18px}
+article{padding:18px;border-radius:14px;background:#101e39;border:1px solid #27385b}
+article table{font-size:14px}article th,article td{padding:9px 3px}article svg{display:block;margin-bottom:10px}
+nav{display:flex;gap:24px;align-items:end}nav small{margin:0 0 6px 3px;font-size:13px}
+.tabs{display:flex;background:#101d34;padding:4px;border-radius:11px;gap:3px}
+.tabs label{border-radius:8px;cursor:pointer;padding:8px 14px;font-weight:600;font-size:14px;color:#b9c8eb}
+.tabs label:hover{color:white;background:#1a2b4e}
+input[type=radio]{position:absolute;opacity:0;pointer-events:none;width:1px;height:1px}
+.panel{display:none}.panel>p:last-child{margin:12px 0 0}.panel tr:hover{background:#162746}
+thead th{vertical-align:bottom}.scroll th:first-child{background:#101d3a;position:sticky;left:0;padding-right:8px;z-index:1}
+.note{max-width:860px}#reports,.group{padding-top:24px;margin:8px 0 0}
+.group p{max-width:860px}details{padding:16px 0;border-bottom:1px solid #253853}summary{font-weight:600;cursor:pointer}
+code{font:14px/1.4 ui-monospace,Menlo,monospace;background:#132540;color:#c5f6ff;padding:3px 5px;border-radius:5px;overflow-wrap:anywhere}
+.stat{font-size:34px;color:#69f1da;font-weight:750;letter-spacing:-1px}.metric p{margin:4px 0 0;font-size:14px}
+footer{max-width:100%;border-top:1px solid #2c4062;margin-top:28px;padding-bottom:12px}.foot{display:flex;gap:20px;flex-wrap:wrap;align-items:center}
+@media(max-width:880px){.wrapper{grid-template-columns:1fr}.metric{display:grid;grid-template-columns:110px auto;gap:7px;align-items:center}.metric p{margin:0}.stat{font-size:26px}article svg{max-width:410px;margin:0 auto}nav{gap:12px}header a{font-size:13px}.tabs label{padding:9px 11px;font-size:13px}.hero{padding:26px}.hero:after{background:linear-gradient(90deg,#08132bf5,#08132bb0)}.hero p{font-size:15px}.bar{width:182px}.scroll{font-size:13px}.scroll th:first-child{min-width:76px}h2{font-size:23px}.panel h2{font-size:18px}}
+@media(max-width:520px){header{gap:9px}header a:first-of-type{margin-left:auto}header svg{width:31px}#home{font-size:19px}.hero{padding:20px;margin:14px 0}.hero>svg{width:190%}.hero .tag{font-size:10px}.btn{font-size:13px}.metric{padding:12px}.tabs label{padding:9px 8px;font-size:12px}.key{font-size:12px;margin-left:4px}section{padding:14px 10px}.bar{width:145px}.panel p{font-size:13px}article p{font-size:13px}}
+.jump{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin:24px 0 0;font-size:14px}.jump a{font-weight:600}
+.group tbody tr:hover{background:#162746}.group thead th{white-space:normal;min-width:95px}
+#standard tbody tr:nth-child(even){color:#71ead7}.group section{padding:15px 20px}
+#tools .scroll,#media .scroll,#standard .scroll{font-size:14px}
+@media(max-width:520px){.group section{padding:12px}.jump{font-size:13px;gap:9px 17px}.group thead th{min-width:76px}}
+@media(max-width:370px){header{gap:6px}header a{font-size:12px}#home{font-size:16px}.tabs label{padding:8px 5px}}
+{{rules}}
+</style>
+<main>
+<header>{{logo}}<a id="home" href="/">Volna AI</a><a href="#reports">Results</a><a href="#thermals">Thermals</a><a href="https://github.com/PatternVoid/Volna-AI">GitHub ↗</a></header>
+<div class="hero">
+<svg viewBox="0 0 1440 466" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">{{backdrop}}</svg>
+<div class="tag">PATTERN VOID &nbsp; / &nbsp; APPLE SILICON</div>
+<h1>Volna AI reports</h1>
+<p>See how fast LFM3 runs on an M4 Max. Compare six workloads across three models, then run the same tests on your Mac.</p>
+<a class="btn" href="#reports">Explore results ↓</a> <a href="https://github.com/PatternVoid/Volna-AI/releases/latest">Download Volna AI ↗</a>
+</div>
+<div class="tag">M4 MAX &nbsp; / &nbsp; 32 GPU CORES &nbsp; / &nbsp; 36 GiB</div>
+<div class="wrapper">
+<article class="metric"><div class="stat">9.13×</div><p>Tool-call decoding on two repeated English schemas. Time per batch fell from 731 to 137 ms.</p></article>
+<article class="metric"><div class="stat">351.2</div><p>Tokens/s on English prose with Flow. Original reached 216.6 on the same LFM3-1.7B weights.</p></article>
+<article class="metric"><div class="stat">312 / 312</div><p>Exact matches in the extended test. This counts matching tokens and stops, including truncated outputs.</p></article>
+</div>
+<div class="jump"><a href="#reports">Workloads</a><a href="#standard">Prose</a><a href="#tools">Tool calls</a><a href="#media">Images &amp; audio</a><a href="#thermals">Temperature</a><a href="#run">Benchmark your Mac →</a></div>
+<div id="reports">
+<h2>Compare workloads</h2>
+<p class="note">Extended run · 624 timed generations. Original is the top line, with one token generated at a time. The second line uses acceleration on the same weights. Each selection covers 26 paired prompts including repeats. Scroll the table for checks and temperatures.</p>
+{{fields}}
+<nav aria-label="Choose measurement set">{{nav}}</nav>
+{{panels}}
+<details open><summary>How to read these numbers</summary>
+<p><strong>Exact</strong> compares input and output token IDs and the stop reason. Matching a model's answer cannot establish whether it was correct. <strong>Reached EOS</strong> counts generations that ended naturally. Each task allows up to 192 tokens, or 320 for tools. The table keeps every measured sample.</p>
+<p><strong>Checks</strong> require the requested data and format for tables and JSON, and exact arguments in order for tools. Python checks syntax only. Two math tasks check for a numerical result anywhere in the output. Two require the exact requested integer alone. Prose has no automatic grade. No generated code or function was executed.</p>
+<p>For function calls, use the 1.7B model. In this template the VL and Omni outputs failed the argument or format checks even when they matched Original. The timings include those failed attempts. A mode may fall back to single steps.</p>
+</details>
+<details><summary>Why the headline numbers differ from the grid</summary>
+<p>Two focused benchmarks are shown above the grid. Both use stock LFM3-1.7B. The prose run reverses the order of modes and prompts in a second round. The tool test uses four English batches containing 18 proposed calls. Wide80 proposes entire structured sequences from identifiers in the input. LFM3 verifies them. Tool execution and network time are excluded.</p>
+<p>The extended test runs a separate set of pairs, alternating which mode goes first. Token rates exclude the first token. First token means internal generation latency. Times cover a warm local worker, excluding startup. Time to stop ends at the token cap or the model's end marker. Peak temperatures are the highest available before and after samples. The bars start at zero and share the fastest rate in the selected view as their upper bound.</p>
+<p><a href="https://github.com/PatternVoid/Volna-AI/tree/main/benchmarks/workloads">Prompts, results and raw timings ↗</a></p></details>
+</div>
+<div id="standard" class="group">
+<h2>Prose · Original vs Volna</h2>
+<p>Flow is the default for LFM3-1.7B and VL. Spark is the default for Omni. All three models received text only. Each row covers 12 English and 12 Russian generations on stock weights. Timings combine both languages. TTFT measures time to the first token inside the engine. Generation stops at 192 tokens or an earlier end marker.</p>
+{{standard}}
+<details><summary>Why do the temperature charts include Fast and Fusion?</summary>
+<p>These extra runs show how much each new optimization contributes on the same chip. Fast already checks several candidate tokens at once. Flow adds a Metal verifier and parallel matrix work. On Omni, Spark builds on Fusion by reusing predictions and changing the order of GPU operations. The benchmark runs all three modes automatically. <a href="https://github.com/PatternVoid/Volna-AI/tree/main/benchmarks">See all nine rows ↗</a></p></details>
+</div>
+<div id="tools" class="group">
+<h2>Tool calls · LFM3-1.7B</h2>
+<p>Each row covers 18 proposed calls across four batches. A stock model checks inventory for four items or arrival times for five trucks. Wide80 predicts repeated fields from the schema and identifiers. Time per batch includes prompt processing and ends before any function executes.</p>
+{{tools}}
+<p>The release and earlier runs used different worker setups. Heat alone cannot explain their differences. <a href="https://github.com/PatternVoid/Volna-AI/tree/main/benchmarks/tool-calls">Inspect the protocol ↗</a></p>
+</div>
+<div id="media" class="group">
+<h2>Images and audio</h2>
+<p>Three diagrams and one synthesized voice memo, tested twice. Adaptive used the eight-position tree for 724 of 726 passes. All 96 accelerated outputs matched Original. Of 128 timed generations, 88 reached the 96-token limit. We did not grade the answers.</p>
+{{media}}
+<p>Decode speed excludes the first token and media processing. <a href="https://github.com/PatternVoid/Volna-AI/tree/main/benchmarks/media">See timings including media processing ↗</a></p>
+</div>
+<div id="thermals" class="group">
+<h2>GPU temperature and power</h2><p>Standard prose run · 12 prompts per round in English and Russian, stock weights. Each trace starts after warm-up and continues after each generation. Missing sensor samples are left blank. Power covers the GPU only.</p>
+<div class="wrapper">{{thermal}}</div>
+<p>Original is the baseline. Flow and Spark are the defaults for text generation. Fast and Fusion are included as comparison modes. J / 1k reports GPU energy per 1,000 output tokens.</p>
+</div>
+<div class="group" id="run">
+<h2>Help us measure more Macs</h2>
+<p><strong>Our reference machine is a single M4 Max.</strong> We need measurements from M1 through M5, including MacBook Air, Mac mini and Macs with Pro, Max or Ultra chips. Even a slowdown helps us tune the defaults. One command is enough. No GitHub account or manual upload is needed.</p>
+<p>Install Apple Command Line Tools and open the <a href="https://github.com/PatternVoid/Volna-AI#run-on-a-mac">Volna AI project folder</a> in Terminal. For comparable results, plug in your Mac, disable Low Power Mode and close other GPU workloads.</p>
+<p><strong>The standard benchmark automatically sends a validated hardware and performance summary to Volna.</strong> A private Telegram chat receives the summary and receipt ID for operator review. Add <code>--local</code> to keep results on your Mac.</p>
+<p><code>/bin/bash Benchmark.command --standard --variant original --open</code></p>
+<p>For tool-call decoding run <code>/bin/bash Tools.command --benchmark</code>. For the extended comparison run <code>/bin/bash Matrix.command --variant both --output my-run</code>. These two tests stay local.</p>
+</div>
+<div id="privacy" class="group"><h2>Data and review</h2>
+<p>This page shows Pattern Void's release tests. Community submissions are reviewed separately. The standard client sends Mac family, chip, RAM, GPU core count when available, macOS major version, power mode, model, weight variant, test settings, token counts, agreement, speed, latency, temperatures, thermal state and GPU energy statistics.</p>
+<p>Prompts, replies, serial numbers, account names, paths and persistent device identifiers stay off the submission. The service uses the network address for delivery and rate limiting. It retains temporary keyed network counters in memory for up to 24 hours. SQLite stores summaries, content hashes and aggregate write counts. No IP addresses are stored in SQLite.</p>
+<p>Each upload requires a single-use ticket bound to the summary hash. Reports enter comparisons only after approval. Rejected reports leave the queue and their hashes can block repeat uploads for up to seven days. Community results are self-reported. Aggregates may be published. Individual submissions remain private.</p>
+</div>
+<footer class="foot"><a href="https://patternvo.id/">Pattern Void ↗</a><a href="https://github.com/PatternVoid/Volna-AI">Source code</a><a href="https://github.com/PatternVoid/Volna-AI/tree/main/benchmarks">Methodology</a><a href="#privacy">Data policy</a></footer>
+</main></html>
