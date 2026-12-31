@@ -20,7 +20,7 @@ Run Liquid AI’s LFM3 models locally on **Apple silicon**. Write text, prepare 
 
 **Have an Apple silicon Mac?** [Benchmark your chip](#benchmark-your-mac) and help us find where Volna speeds up or slows down. We need results from every chip and cooling design, especially MacBook Air and Mac mini.
 
-[Models and modes](#modes) · [Heretic](#turn-on-heretic) · [Six workloads](#six-workloads-on-the-same-m4-max) · [Images and audio](#images-and-audio) · [Model quality](#quality) · [Linux CPU](#cpu) · [iPhone 15 Pro](#iphone)
+[Models and modes](#modes) · [Heretic](#turn-on-heretic) · [Six workloads](#six-workloads-on-the-same-m4-max) · [Images and audio](#images-and-audio) · [Model quality](#quality) · [Linux CPU](#cpu) · [iPhone 15 Pro](#iphone) · [Samsung](#android)
 
 ## Run on a Mac
 
@@ -247,6 +247,22 @@ Flow verifies eight-position DFlash2 trees for prose. Wide80 verifies batches bu
 [All six measurements and thermal notes](benchmarks/iphone/README.md) · [Build the iPhone benchmark on a Mac](ios/README.md) · [Russian results](docs/README.ru.md#iphone)
 
 The iPhone benchmark is available as source for development signing. It uses about **1.28 GB** of model files. There is no App Store, TestFlight or signed IPA release.
+
+<a id="android"></a>
+
+## Volna Lab on Samsung SM-G986B
+
+**Four inventory checks took 5.37 seconds instead of 10.47** on the Exynos 990 with four CPU threads. Wide80 helped both English batches. Original was faster on prose. The table shows the same stock LFM3-1.7B weights on Android 13, with the same CPU optimizations on both sides.
+
+| English prompt | Original tok/s | Volna tok/s | Decode ratio | Request ms | Full ratio |
+|:---|---:|---:|---:|---:|---:|
+| Prose · Tree8 | 15.58 | 8.48 | 0.54× | 13299 → 23590 | 0.56× |
+| 4 inventory checks | 15.67 | 39.13 | 2.50× | 10474 → 5370 | 1.95× |
+| 5 truck arrival queries | 16.37 | 41.35 | 2.53× | 10563 → 5355 | 1.97× |
+
+All four bilingual tool batches passed before a thermal stop on prose. The prose result comes from a separate run with 45-second rests before each response. An intermittent test used one command at a time with the models in memory. The phone stayed at light thermal pressure over four commands with 30-second pauses. No external tools ran.
+
+[Samsung results and thermal traces](android/measurements/README.md) · [Build the Android benchmark](android/README.md) · [Russian results](docs/README.ru.md#android)
 
 ## Contribute
 
