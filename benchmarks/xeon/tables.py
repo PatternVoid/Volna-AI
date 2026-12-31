@@ -47,7 +47,7 @@ def verify(root):
         if stable != {"original": 12, "volna": 12} or len(differences) != sum(
                 g["pairs"] - g["matches"] for groups in results.values() for g in groups.values()):
             raise ValueError("Prose replay differs from the reported release measurements")
-        for lang, page in (("en", root/"README.md"), ("ru", root/"docs"/"README.ru.md")):
+        for lang, page in (("en", cpu/"README.md"), ("ru", root/"docs"/"README.ru.md")):
             if writing(results[lang], lang) not in page.read_text(encoding="utf-8"):
                 raise ValueError(f"CPU {lang} table mismatch for {variant} weights")
             matched += sum(g["matches"] for g in results[lang].values())

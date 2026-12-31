@@ -1,4 +1,4 @@
-"""Compare LFM3 models on RU/EN text. Automatic summary upload unless you use --local."""
+"""Compare LFM3 models across six English and Russian workloads. Automatic summary upload unless you use --local."""
 import argparse
 import datetime
 import fcntl
@@ -11,12 +11,12 @@ import subprocess
 import sys
 from tempfile import mkdtemp
 
-from . import measure, profiles, report, schema, share
+from . import measure, profiles, report, schema, share, workloads
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = Path.home()/"Library/Application Support/Volna/macbench"
 NOTICE = ("Volna requests a single-use ticket with the summary hash. It then sends model and weight variant, Mac specifications, "
-          "test settings, performance, token agreement, temperature and energy metrics for review at "
+          "test settings, performance, token agreement, task check counts, temperature and energy metrics for review at "
           f"{share.URL}\n"
           "New measurements also notify the operator via Telegram.\n"
           "Prompts, generated text, file paths, serial numbers and raw traces stay on your Mac.")
@@ -25,8 +25,9 @@ NOTICE = ("Volna requests a single-use ticket with the summary hash. It then sen
 def options(argv):
     p = argparse.ArgumentParser(prog="bash Benchmark.command",description=__doc__)
     suite=p.add_mutually_exclusive_group()
-    suite.add_argument("--quick",dest="suite",action="store_const",const="quick",help="4 prompts per mode, one round")
-    suite.add_argument("--standard",dest="suite",action="store_const",const="standard",help="12 prompts twice per mode with cooldowns (default)")
+    suite.add_argument("--quick",dest="suite",action="store_const",const="quick",help="4 prose prompts per mode, one round, no matrix")
+    suite.add_argument("--standard",dest="suite",action="store_const",const="standard",help="12 prose prompts twice per mode, then 52 paired workload comparisons (default)")
+    p.add_argument("--prose-only",action="store_true",help="skip the extra workload comparisons")
     p.add_argument("--model","--family",dest="family", choices=("all", *schema.MODELS),
                    help="model family (default: all three, on the same RU/EN text tasks)")
     weights_group = p.add_mutually_exclusive_group()
@@ -42,7 +43,7 @@ def options(argv):
     p.add_argument("--open",action="store_true",help="open the standalone HTML report")
     p.set_defaults(share=True)
     args=p.parse_args(argv)
-    if args.send and (args.suite or args.open or args.family or args.variant or args.weights):
+    if args.send and (args.suite or args.open or args.family or args.variant or args.weights or args.prose_only):
         p.error("--send needs only the path of an existing share.json")
     args.suite = args.suite or "standard"
     args.family = args.family or "all"
@@ -81,11 +82,12 @@ def save(folder, payload, series, blocks):
     write("details.json", dict(summary=payload,temperatures=series,blocks=blocks))
     (folder/"report.html").write_text(report.render(payload,series),encoding="utf-8")
     try:
-        share.encode(payload)
+        raw = share.encode(payload)
     except ValueError as e:
         print(f"Local report only. {e}",file=sys.stderr)
         return None
-    write("share.json",payload)
+    # Store the compact wire form so --send can read it within the 8 KiB limit.
+    (folder/"share.json").write_bytes(raw)
     return folder/"share.json"
 
 
@@ -121,7 +123,11 @@ def execute(args, interactive):
         print(NOTICE,flush=True)
         return send(share.load(args.send),args.send)
     jobs = plan(args)
+    extended = args.suite == "standard" and not args.prose_only
     print("Volna Mac Benchmark · Russian and English text")
+    if extended:
+        print("Standard adds 52 pairs per model and weight set across prose, math, Python, tables, JSON and tool calls.")
+        print("No generated code or tools are executed. Use --prose-only to skip these pairs.")
     print("Queue · " + ", ".join(f"{family} {variant}" for family,variant in jobs))
     if args.share:
         print("Automatic upload is on for this run. Press Ctrl+C and rerun with --local to skip it.")
@@ -163,6 +169,18 @@ def execute(args, interactive):
             folder = root/name if len(jobs)>1 else root
             folder.mkdir(mode=0o700,exist_ok=True)
             path=save(folder,payload,series,blocks)
+            stop = False
+            if path and extended:
+                try:
+                    full = workloads.collect(folder, payload)
+                except (ValueError, RuntimeError, OSError, subprocess.SubprocessError, ImportError) as e:
+                    print(f"{name} workload comparison stopped. Keeping only the prose report. {e}", file=sys.stderr)
+                    errors = max(errors, 1)
+                    stop = "thermal pressure" in str(e).lower()
+                else:
+                    payload = full
+                    workloads.display(payload["workloads"])
+                    path = save(folder, payload, series, blocks)
             print("Local report",folder/"report.html")
             items.append((payload, name+"/report.html"))
             if len(jobs)>1:
@@ -176,6 +194,8 @@ def execute(args, interactive):
                 errors=max(errors,send(payload,path))
             else:
                 print("Summary not sent.")
+            if stop:
+                break
     if items:
         print("Benchmark report",root/"report.html")
         if args.open or interactive:

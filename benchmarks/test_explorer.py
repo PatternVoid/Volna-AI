@@ -101,6 +101,36 @@ class WorkloadExplorer(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             explorer.page(self.data[:-1] + [dict(self.data[0])])
 
+    def test_site_navigation_and_isolation(self):
+        for route in ("index", "mac", "linux", "community"):
+            with self.subTest(route=route):
+                html = explorer.page(self.data, route)
+                self.assertNotIn("{{", html)
+                self.assertNotIn("<script", html)
+                self.assertEqual(html.count('aria-current="page"'), 1)
+                for name in ("mac", "linux", "community"):
+                    self.assertIn(f'href="https://volna.patternvo.id/{name}"', html)
+                for href in re.findall(r'href="#([^"]+)"', html):
+                    self.assertIn(f'id="{href}"', html)
+                mac = route in ("mac", "index")
+                linux = route in ("linux", "index")
+                self.assertEqual(html.count('class="panel"'), 12 if mac else 0)
+                self.assertEqual(html.count('class="cpu-grid '), 4 if linux else 0)
+                for anchor in ("reports", "tools", "media", "thermals", "standard"):
+                    self.assertEqual(f'id="{anchor}"' in html, mac)
+                self.assertEqual('id="cpu"' in html, linux)
+                self.assertEqual("<!--community:start-->" in html, route == "community")
+                self.assertEqual("<!--community:end-->" in html, route == "community")
+                if route == "community":
+                    self.assertNotIn("9.13×", html)
+                    self.assertIn("--local", html)
+                    self.assertIn("Waiting for comparable runs", html)
+                if route == "index":
+                    self.assertIn('class="legacy"', html)
+                    self.assertIn('.legacy #cpu:not(:target)', html)
+        with self.assertRaises(ValueError):
+            explorer.page(self.data, "unknown")
+
     def test_invalid_group_size_or_metric(self):
         for key, value in (("n", "7"), ("matches", "3.5"), ("tps", "100000"),
                            ("original_tps", "inf"), ("tps", "-1"), ("speedup", "0"), ("wall_ms", "nan"), ("wall_ms", "bad")):

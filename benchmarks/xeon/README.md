@@ -1,14 +1,60 @@
 # LFM3-1.7B on Linux x86-64
 
-[Volna AI](../../README.md) · [Interactive CPU reports](https://volna.patternvo.id/#cpu) · [Release v1.0.1](https://github.com/PatternVoid/Volna-AI/releases/tag/v1.0.1) · [Build and hardware](environment.json)
+[Volna AI](../../README.md) · [Interactive CPU reports](https://volna.patternvo.id/linux) · [Release v1.0.1](https://github.com/PatternVoid/Volna-AI/releases/tag/v1.0.1) · [Build and hardware](environment.json)
 
-**On this Xeon, use Original for open-ended prose.** Tree 8 checked multiple candidates at a time, but those checks cost more than they saved on the four writing prompts in the built-in test. Code benefited in every round. The biggest time saving came from batches of structured tool calls. On stock weights, preparing four to eight calls took **680 ms** on average in the main tool group, down from **1,790 ms**.
+**Use Original for open-ended prose on this Xeon.** Tree 8 slowed down writing in both tests and changed some replies in the longer test. Structured requests benefited most.
+
+[Run on Ubuntu](#run-on-ubuntu) · [English results](#english-results) · [Four-round benchmark](#four-rounds-with-the-release-installer) · [Bilingual data](#six-workloads-in-english-and-russian)
 
 We downloaded the v1.0.1 archive from the PatternVoid release, verified its SHA-256 and built it from scratch on the server. This release adds checks for the weight variant on Linux. Its CPU inference kernels are unchanged from v1.0.0.
 
-The two tests below use the same CPU executable. The first measures the Linux benchmark shipped in the archive. The second uses a separate measurement script and the bilingual prompts from the Mac suite. Each pair keeps the target weights fixed.
+## Run on Ubuntu
+
+Use an Ubuntu x86-64 machine. From a terminal, run
+
+```bash
+sudo apt install git build-essential cmake python3 curl tar libdigest-sha-perl ca-certificates
+git clone https://github.com/PatternVoid/Volna-AI.git
+cd Volna-AI
+/bin/bash Ubuntu.command --cpu --original --ask "Explain binary search."
+```
+
+For local calibration, run `/bin/bash Ubuntu.command --cpu --tune`. The built-in `--lab` benchmark uses a separate four-round schedule with different prompts and token limits. [Reproduce the measurements](#reproduce-the-release-test)
+
+## English results
+
+We built [v1.0.1](https://github.com/PatternVoid/Volna-AI/releases/tag/v1.0.1) on an Intel Xeon Gold 5412U using 16 threads and no GPU. We tested LFM3-1.7B with the **English prompts from the six-workload test** using a separate Linux measurement script. Each row compares the same weights in the same binary. Original generates one token at a time. Volna uses Wide80 for tool calls and Tree 8 for the other tasks.
+
+**Stock weights.** Decode speed rose **3.49× for tool calls** and **2.21× for tables**. Mean time to prepare a batch of four or five tool calls fell from 1,710 to 630 ms. All 18 calls had the expected arguments. On prose, Tree 8 was slower and reproduced only **3/6** outputs exactly.
+
+| Task | Original tok/s | Volna tok/s | Ratio | Time to stop (ms) | Exact | Passed |
+|:---|---:|---:|---:|---:|---:|---:|
+| Prose | 106.3 | 99.5 | — | 2010 → 2108 | 3/6 | — |
+| Python | 106.8 | 155.3 | 1.45× | 1795 → 1260 | 4/4 | 1/4 |
+| Math | 105.6 | 163.5 | 1.55× | 1944 → 1262 | 4/4 | 0/4 |
+| JSON | 105.6 | 210.4 | 1.99× | 1127 → 649 | 4/4 | 4/4 |
+| Tables | 106.9 | 235.9 | 2.21× | 965 → 486 | 4/4 | 3/4 |
+| Tool calls | 102.6 | 358.4 | 3.49× | 1710 → 630 | 4/4 | 4/4 |
+
+<details>
+<summary><strong>See the same six tasks with Heretic weights</strong></summary>
+
+| Task | Original tok/s | Volna tok/s | Ratio | Time to stop (ms) | Exact | Passed |
+|:---|---:|---:|---:|---:|---:|---:|
+| Prose | 104.0 | 90.5 | — | 2068 → 2320 | 2/6 | — |
+| Python | 106.3 | 163.6 | 1.54× | 1820 → 1211 | 4/4 | 1/4 |
+| Math | 105.3 | 178.4 | 1.69× | 1855 → 1121 | 4/4 | 0/4 |
+| JSON | 104.6 | 225.1 | 2.15× | 1162 → 601 | 4/4 | 3/4 |
+| Tables | 106.7 | 231.3 | 2.17× | 891 → 454 | 4/4 | 3/4 |
+| Tool calls | 103.4 | 345.5 | 3.34× | 1718 → 651 | 4/4 | 4/4 |
+
+</details>
+
+On [repeat](#repeating-the-prose-differences), the same three stock and four Heretic prose pairs differed. Exact counts pairs with identical tokens and stop reasons. A dash in Ratio means at least one output differed. Passed counts task checks for Volna. We checked syntax for Python, graded the requested format and values for JSON and tables, and checked the proposed tool calls without executing them. Prose was ungraded. The tiny math sample is sensitive to truncation and formatting. Generations stop at 192 tokens or 320 for calls.
 
 ## Four rounds with the release installer
+
+The built-in test uses the same CPU executable as the six-workload test. In the main tool group, preparing four to eight calls on stock weights took **680 ms** on average, down from **1,790 ms**.
 
 **112 of 112 pairs matched** across the two weight sets. Every pair had identical input tokens, output tokens and stop reason. The table shows decode tokens per second. Original is the same binary generating one token at a time. Tree 8 uses DFlash2 for prose and code. Wide80 proposes repeated fields from a schema and identifiers in the prompt, then asks LFM3 to verify up to 80 positions together.
 
@@ -41,7 +87,7 @@ The round columns show the ratio of Volna to Original decode speed in that round
 
 ## Six workloads in English and Russian
 
-**90/104 pairs matched.** The two modes agreed on all 80 pairs outside prose. On prose they matched on 6/12 pairs with stock weights and 4/12 with Heretic. We report those rates for diagnosis only. The results do not establish whether one continuation was better.
+The English rows below are the same measurements as the [English results](#english-results). **90/104 pairs matched** across both languages. The two modes agreed on all 80 pairs outside prose. On prose they matched on 6/12 pairs with stock weights and 4/12 with Heretic. We report those rates for diagnosis only. The results do not establish whether one continuation was better.
 
 The [Linux measurement script](matrix_cpu.py) runs the same [writing tasks](../tasks.py) and [tool schemas](../../public_cli/tools.py) as the Mac matrix on LFM3-1.7B. Each language and weight set has 26 pairs. The six prose prompts run once. Tables, JSON, Python and math each have four prompts. Two tool prompts run twice each. The four tool batches contain 18 requested calls in total.
 
@@ -114,7 +160,7 @@ The four-round test used different prompts and a shorter limit. It cannot rule o
 
 ## Reproduce the release test
 
-Use Ubuntu x86-64 with AVX-512 BW and VNNI for this exact configuration. From the Volna AI folder, install the dependencies once. For a general CPU setup, see the [Linux quick start](../../README.md#cpu).
+Use Ubuntu x86-64 with AVX-512 BW and VNNI for this exact configuration. From the Volna AI folder, install the dependencies once. For a general CPU setup, see the [Linux quick start](#run-on-ubuntu).
 
 ```bash
 sudo apt install build-essential cmake python3 curl tar libdigest-sha-perl ca-certificates

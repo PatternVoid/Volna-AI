@@ -1,0 +1,34 @@
+<div class="tag">STOCK LFM3-1.7B &nbsp; / &nbsp; ENGLISH &nbsp; / &nbsp; SIX WORKLOADS</div>
+<div class="wrapper">
+<article class="metric"><div class="stat">3.49×</div><p>Faster tool-call decoding. Wide80 prepared a batch in 630 ms on average, down from 1,710 ms.</p></article>
+<article class="metric"><div class="stat">2.21×</div><p>Faster Markdown table decoding. All four replies matched Original and three passed the task checks.</p></article>
+<article class="metric"><div class="stat warn">3 / 6</div><p>Prose replies matched Original. Tree 8 also slowed down from 106.3 to 99.5 tok/s. Use Original for prose.</p></article>
+</div>
+<div class="group" id="cpu">
+<div class="tag">VOLNA AI v1.0.1 &nbsp; / &nbsp; CPU ONLY</div>
+<h2>Linux x86-64 · Xeon Gold 5412U</h2>
+<p><strong>LFM3-1.7B · Ubuntu 24.04 · 16 threads · AVX-512 VNNI</strong><br>
+We built the verified v1.0.1 archive on a shared server. Original generates one token at a time. Volna uses Tree 8 for five workloads and Wide80 for calls on the same weights.</p>
+<p><strong>For prose, start with Original.</strong> Tree 8 was slower on average in the four-round test. It changed 14 of the 24 prose outputs in the separate bilingual test. All 80 pairs outside prose matched. The largest gains came from repeated tool calls.</p>
+<p>Choose the weights for both tables. The language selector filters the six workloads only. On small screens, scroll each table for timings and checks.</p>
+<input type="radio" name="cpu-weights" id="cpu-stock" checked>
+<input type="radio" name="cpu-weights" id="cpu-heretic">
+<input type="radio" name="cpu-language" id="cpu-en" checked>
+<input type="radio" name="cpu-language" id="cpu-ru">
+<nav aria-label="Choose Linux measurements">
+<div><small>Weights</small><div class="tabs"><label for="cpu-stock">Stock</label><label for="cpu-heretic">Heretic</label></div></div>
+<div><small>Workload language</small><div class="tabs"><label for="cpu-en">English</label><label for="cpu-ru">Russian</label></div></div>
+</nav>
+{{cpu}}
+<details open><summary>What the two tests measure</summary>
+<p><strong>Six workloads</strong> use the Mac test prompts through a separate Linux measurement script. Each selection contains 26 pairs. Outputs stop at 192 tokens or 320 for tool calls. Passed and EOS count accelerated results that passed the task check or ended naturally, respectively. Prose is ungraded. Python checks syntax. Tool checks compare the order and arguments in each batch. No functions or generated code were run.</p>
+<p><strong>Ubuntu.command</strong> is the built-in release test. It repeats 14 tasks in four rounds. Prose and code mix English and Russian. Both tool groups use Russian. They cover different prompts from the six-workload test. Limits are 128 tokens for prose and code and 320 for calls.</p>
+<p>A dash in the ratio column means the replies differed. Exact counts matches on input and generated tokens and the stop reason. A ratio below 1 means Original was faster. Times are means from Original to Volna. Time to stop includes prompt processing and local communication with a warm worker. Decode rates exclude the first token. This shared server exposed no CPU temperature sensor to the container.</p></details>
+<p><a href="https://github.com/PatternVoid/Volna-AI/tree/main/benchmarks/xeon">Reproduce the CPU tests and inspect each round ↗</a></p>
+</div>
+<div id="ubuntu" class="group">
+<h2>Run on Ubuntu</h2>
+<p>Install the <a href="https://github.com/PatternVoid/Volna-AI/tree/main/benchmarks/xeon#run-on-ubuntu">build dependencies and Volna AI</a>. Open the project folder in a terminal and run the four-round benchmark on your CPU.</p>
+<p class="command"><code>/bin/bash Ubuntu.command --cpu --lab</code></p>
+<p>Use <code>--original</code> for writing. The <a href="https://github.com/PatternVoid/Volna-AI/tree/main/benchmarks/xeon#six-workloads-in-english-and-russian">six-workload comparison</a> uses a separate script. Both tests keep results on your machine.</p>
+</div>

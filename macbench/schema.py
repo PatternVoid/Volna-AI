@@ -6,6 +6,7 @@ import re
 
 PROTOCOL = "volna-mac-v1"
 PROTOCOL_V2 = "volna-mac-v2"
+PROTOCOL_V3 = "volna-mac-v3"
 MODEL = "LFM3-1.7B-QAD-Q4_0"
 MODELS = {"text": MODEL, "vl": "LFM3-VL-2B-QAD-Q4_0", "omni": "LFM3-Omni-2B-Q4_0"}
 VARIANTS = ("original", "heretic")
@@ -20,6 +21,10 @@ HARDWARE = {"chip", "device", "ram_gb", "gpu_cores", "macos"}
 RUN = {"mode", "responses", "matches", "tokens", "tps", "ru_tps", "en_tps", "ttft_ms",
        "wall_ms", "temp_start_c", "temp_end_c", "temp_peak_c", "gpu_watts", "joules_1k",
        "gpu_top_pct", "thermal_max"}
+WORKLOADS = ("prose", "math", "python", "table", "json", "calls")
+LANGUAGES = ("en", "ru")
+WORKLOAD = {"category", "lang", "n", "original_tps", "tps", "original_wall_ms", "wall_ms",
+            "matches", "valid", "completed", "thermal_max", "peak_c"}
 
 
 def modes(family):
@@ -37,10 +42,12 @@ def family_of(model):
 
 def canonical(payload):
     """Encode a validated report, normalizing integral metrics including negative zero."""
-    rows = [{k: int(v) if type(v) is float and v.is_integer() else v
-             for k, v in row.items()} for row in payload["runs"]]
-    return json.dumps(dict(payload, runs=rows), sort_keys=True, separators=(",", ":"),
-                      allow_nan=False).encode("ascii")
+    data = dict(payload)
+    for section in ("runs", "workloads"):
+        if section in data:
+            data[section] = [{k: int(v) if type(v) is float and v.is_integer() else v
+                              for k, v in row.items()} for row in payload[section]]
+    return json.dumps(data, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("ascii")
 
 
 def _require(condition, field):
@@ -61,12 +68,39 @@ def _bounded(obj, key, low, high, *, integer=False, nullable=False):
     _require(valid and low <= value <= high, key)
 
 
+def _workloads(rows):
+    order = [(task, lang) for task in WORKLOADS for lang in LANGUAGES]
+    _require(type(rows) is list and len(rows) == len(order), "workloads")
+    for row, (category, lang) in zip(rows, order):
+        _exact(row, WORKLOAD, "workload")
+        _require(row["category"] == category and row["lang"] == lang, "workload order")
+        count = 6 if category == "prose" else 4
+        _bounded(row, "n", count, count, integer=True)
+        for field in ("matches", "completed"):
+            _bounded(row, field, 0, count, integer=True)
+        if category == "prose":
+            _require(row["valid"] is None, "prose grade")
+        else:
+            _bounded(row, "valid", 0, count, integer=True)
+        for prefix in ("", "original_"):
+            _bounded(row, prefix+"tps", .01, 100000)
+            _bounded(row, prefix+"wall_ms", .01, 3600000)
+        _bounded(row, "thermal_max", 0, 3, integer=True, nullable=True)
+        _bounded(row, "peak_c", 12, 124.99, nullable=True)
+        _require(all(type(v) is not float or v == round(v, 2) for v in row.values()),
+                 "workload precision")
+
+
 def validate(payload):
     """Validate the full wire object on both sides, or raise ValueError."""
-    if type(payload) is dict and payload.get("protocol") == PROTOCOL_V2:
-        _exact(payload, FIELDS | {"variant"}, "submission")
+    if type(payload) is dict and payload.get("protocol") in (PROTOCOL_V2, PROTOCOL_V3):
+        extended = payload["protocol"] == PROTOCOL_V3
+        _exact(payload, FIELDS | ({"variant", "workloads"} if extended else {"variant"}), "submission")
         _require(payload["variant"] in VARIANTS, "weight variant")
         family = family_of(payload["model"])
+        if extended:
+            _require(payload["suite"] == "standard", "workload suite")
+            _workloads(payload["workloads"])
     else:
         _exact(payload, FIELDS, "submission")
         _require(payload["protocol"] == PROTOCOL and payload["model"] == MODEL, "protocol or model")

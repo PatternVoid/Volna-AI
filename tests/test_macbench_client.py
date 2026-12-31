@@ -14,6 +14,8 @@ from unittest.mock import Mock, patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from macbench import cli, measure, machine, schema, share
+from benchmarks import summarize
+from benchmarks.test_matrix import fixture
 
 ARCHIVE = ROOT/"diagnostics/macbench/m4-max-standard"
 
@@ -39,8 +41,15 @@ class PublicMacTest(unittest.TestCase):
                     b["counters"]["joules"]=None
             payload,series=measure.summarize(self.hw,suite,blocks)
             return payload,series,blocks
+        def matrix_run(path, family, variant, hardware, calls):
+            data = fixture(family, variant, "calls" if calls else "writing")
+            data["hardware"] = hardware
+            for proof in data["proof"].values():
+                proof["gpu"] = hardware["chip"]
+            path.write_text(json.dumps(data))
         with patch.object(cli,"CACHE",self.tmp), patch.object(cli,"plan",return_value=[("text","original")]), patch.object(cli.subprocess,"run"), \
              patch.object(cli.measure,"run",side_effect=measured), \
+             patch.object(summarize.matrix,"run",side_effect=matrix_run), patch.object(cli.workloads.time,"sleep"), \
              redirect_stdout(self.out), redirect_stderr(self.out):
             return cli.execute(cli.options(argv),interactive)
 
@@ -54,17 +63,24 @@ class PublicMacTest(unittest.TestCase):
 
     def test_default_upload_and_finder_launch_do_not_prompt(self):
         for argv,interactive in [([],False),([],True),(["--share"],False),
-                                  (["--quick"],False),(["--standard","--open"],False)]:
+                                  (["--quick"],False),(["--prose-only"],False),(["--standard","--open"],False)]:
             self.out=io.StringIO()
             with self.subTest(argv=argv,interactive=interactive), \
                  patch.object(share,"upload",return_value=("ok",True)) as post, \
                  patch("builtins.input",side_effect=AssertionError("Unexpected prompt")):
                 self.assertEqual(self.simulation(argv,interactive),0)
                 post.assert_called_once()
+                submitted = post.call_args.args[0]
                 if "--quick" in argv:
-                    self.assertEqual(post.call_args.args[0]["suite"],"quick")
-                else:
+                    self.assertEqual(submitted["suite"], "quick")
+                    self.assertNotIn("workloads", submitted)
+                elif "--prose-only" in argv:
                     post.assert_called_once_with(self.expected)
+                else:
+                    self.assertEqual(submitted["protocol"], schema.PROTOCOL_V3)
+                    self.assertEqual(submitted["runs"], self.expected["runs"])
+                    self.assertEqual(len(submitted["workloads"]), 12)
+                    self.assertNotIn("private", str(submitted))
                 self.assertTrue(all(v not in str(post.call_args) for v in ("prompt","signature","/Users/","serial")))
                 before=self.out.getvalue().split("Decode after first token")[0]
                 for text in ("Automatic upload is on","--local",share.URL,"temperature"):
@@ -117,9 +133,13 @@ class PublicMacTest(unittest.TestCase):
         with patch.object(share,"upload",side_effect=OSError("offline")):
             self.assertEqual(self.simulation([]),3)
         path=next(self.tmp.rglob("share.json"))
+        submitted=share.load(path)
+        self.assertEqual(submitted["protocol"], schema.PROTOCOL_V3)
+        self.assertEqual(submitted["runs"], self.expected["runs"])
+        self.assertEqual(path.read_bytes(), share.encode(submitted))
         with patch.object(share,"upload",return_value=("ok",False)) as post:
             self.assertEqual(self.simulation(["--send",str(path)]),0)
-            post.assert_called_once_with(self.expected)
+            post.assert_called_once_with(submitted)
         self.assertRaises(ValueError,share.load,path.with_name("details.json"))
         path.write_text('{"data":1,"data":2}')
         self.assertRaises(ValueError,share.load,path)

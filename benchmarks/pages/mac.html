@@ -1,0 +1,47 @@
+<div class="tag">APPLE M4 MAX &nbsp; / &nbsp; 32 GPU CORES &nbsp; / &nbsp; 36 GiB &nbsp; / &nbsp; STOCK LFM3-1.7B</div>
+<div class="wrapper">
+<article class="metric"><div class="stat">9.13×</div><p>Faster tool-call decoding on two repeated English schemas. All 18 calls passed the argument checks.</p></article>
+<article class="metric"><div class="stat">351.2</div><p>Tokens/s on English prose with Flow. Original reached 216.6 on the same LFM3-1.7B weights.</p></article>
+<article class="metric"><div class="stat">81%</div><p>Less time to prepare a batch of calls. Mean latency fell from 731 to 137 ms before tool execution.</p></article>
+</div>
+<div class="jump"><a href="#reports">Workloads</a><a href="#standard">Prose</a><a href="#tools">Tool calls</a><a href="#media">Images &amp; audio</a><a href="#thermals">Temperature</a><a href="#run">Benchmark your Mac →</a></div>
+<div id="reports">
+<h2>Compare workloads · M4 Max</h2>
+<p class="note"><strong>312 of 312 pairs matched</strong> on token IDs and stop reason, including generations that hit the length limit. Original is the top line, with one token generated at a time. The second line uses acceleration on the same weights. Each selection covers 26 paired prompts including repeats. Scroll the table for checks and temperatures.</p>
+{{fields}}
+<nav aria-label="Choose measurement set">{{nav}}</nav>
+{{panels}}
+<details open><summary>How to read these numbers</summary>
+<p><strong>Exact</strong> compares input and output token IDs and the stop reason. Matching a model's answer cannot establish whether it was correct. <strong>Reached EOS</strong> counts generations that ended naturally. Each task allows up to 192 tokens, or 320 for tools. The table keeps every measured sample.</p>
+<p><strong>Checks</strong> require the requested data and format for tables and JSON, and exact arguments in order for tools. Python checks syntax only. Two math tasks check for a numerical result anywhere in the output. Two require the exact requested integer alone. Prose has no automatic grade. No generated code or function was executed.</p>
+<p>For function calls, use the 1.7B model. In this template the VL and Omni outputs failed the argument or format checks even when they matched Original. The timings include those failed attempts. A mode may fall back to single steps.</p>
+</details>
+<details><summary>Why the headline numbers differ from the grid</summary>
+<p>The three figures above come from two focused benchmarks. Both use stock LFM3-1.7B. The prose run reverses the order of modes and prompts in a second round. The tool test uses four English batches containing 18 proposed calls. Wide80 proposes entire structured sequences from identifiers in the input. LFM3 verifies them. Tool execution and network time are excluded.</p>
+<p>The extended test runs a separate set of pairs, alternating which mode goes first. Token rates exclude the first token. First token means internal generation latency. Times cover a warm local worker, excluding startup. Time to stop ends at the token cap or the model's end marker. Peak temperatures are the highest available before and after samples. The bars start at zero and share the fastest rate in the selected view as their upper bound.</p>
+<p><a href="https://github.com/PatternVoid/Volna-AI/tree/main/benchmarks/workloads">Prompts, results and raw timings ↗</a></p></details>
+</div>
+<div id="standard" class="group">
+<h2>Prose · Original vs Volna</h2>
+<p>Flow is the default for LFM3-1.7B and VL. Spark is the default for Omni. All three models received text only. Each row covers 12 English and 12 Russian generations on stock weights. Timings combine both languages. TTFT measures time to the first token inside the engine. Generation stops at 192 tokens or an earlier end marker.</p>
+{{standard}}
+<details><summary>Why do the temperature charts include Fast and Fusion?</summary>
+<p>These extra runs show how much each new optimization contributes on the same chip. Fast already checks several candidate tokens at once. Flow adds a Metal verifier and parallel matrix work. On Omni, Spark builds on Fusion by reusing predictions and changing the order of GPU operations. The benchmark runs all three modes automatically. <a href="https://github.com/PatternVoid/Volna-AI/tree/main/benchmarks">See all nine rows ↗</a></p></details>
+</div>
+<div id="tools" class="group">
+<h2>Tool calls · LFM3-1.7B</h2>
+<p>Each row covers 18 proposed calls across four batches. A stock model checks inventory for four items or arrival times for five trucks. Wide80 predicts repeated fields from the schema and identifiers. Time per batch includes prompt processing and ends before any function executes.</p>
+{{tools}}
+<p>The release and earlier runs used different worker setups. Heat alone cannot explain their differences. <a href="https://github.com/PatternVoid/Volna-AI/tree/main/benchmarks/tool-calls">Inspect the protocol ↗</a></p>
+</div>
+<div id="media" class="group">
+<h2>Images and audio</h2>
+<p>Three diagrams and one synthesized voice memo, tested twice. Adaptive used the eight-position tree for 724 of 726 passes. All 96 accelerated outputs matched Original. Of 128 timed generations, 88 reached the 96-token limit. We did not grade the answers.</p>
+{{media}}
+<p>Decode speed excludes the first token and media processing. <a href="https://github.com/PatternVoid/Volna-AI/tree/main/benchmarks/media">See timings including media processing ↗</a></p>
+</div>
+<div id="thermals" class="group">
+<h2>GPU temperature and power</h2><p>Standard prose run · 12 prompts per round in English and Russian, stock weights. Each trace starts after warm-up and continues after each generation. Missing sensor samples are left blank. Power covers the GPU only.</p>
+<div class="wrapper">{{thermal}}</div>
+<p>Original is the baseline. Flow and Spark are the defaults for text generation. Fast and Fusion are included as comparison modes. J / 1k reports GPU energy per 1,000 output tokens.</p>
+</div>

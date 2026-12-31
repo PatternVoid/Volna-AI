@@ -1,4 +1,4 @@
-"""Build the Mac and Linux report page from published measurements."""
+"""Build the Volna AI reports from published measurements."""
 from argparse import ArgumentParser
 from pathlib import Path
 from html import escape
@@ -71,7 +71,7 @@ def chart(rows):
     return "".join(parts)
 
 
-def page(data):
+def workloads(data):
     groups = {}
     for r in data:
         g = groups.setdefault((r["family"],r["variant"],r["lang"]),{})
@@ -95,16 +95,60 @@ def page(data):
         rules.append(f"#pick-{f}:checked ~ #pick-{v}:checked ~ #pick-{l}:checked ~ #panel-{f}-{v}-{l}"+' {display:block}')
         panels.append(f'<section id="panel-{f}-{v}-{l}" class="panel"><h2>{escape(name)}</h2>'+
                       chart(groups[f,v,l])+'</section>')
-    logo = (HERE.parent/"assets/brand/mark.svg").read_text()
-    cover = (HERE.parent/"assets/volna.svg").read_text()
+    return dict(fields="".join(fields), nav="".join(menu), rules="".join(rules), panels="".join(panels))
+
+
+PAGES = {
+    "mac": dict(title="Volna AI on Mac", tag="APPLE SILICON",
+                description="Compare local LFM3 inference on one M4 Max. Explore text, code, tool calls, images and audio across three models with stock or Heretic weights.",
+                action="Compare results", target="#reports", guide="#run", guide_label="Test your Mac"),
+    "linux": dict(title="Linux CPU results", tag="LINUX x86-64",
+                  description="See how LFM3-1.7B performs on one Intel Xeon Gold 5412U using 16 threads and no GPU. Compare stock and Heretic weights in English and Russian.",
+                  action="Compare results", target="#cpu", guide="#ubuntu", guide_label="Run on Ubuntu"),
+    "community": dict(title="Benchmark your Mac", tag="COMMUNITY",
+                      description="Help us find which Macs benefit most from Volna AI. Test text generation with three LFM3 models and compare speed, token agreement and heat.",
+                      action="Run the benchmark", target="#run", guide="#results", guide_label="View results")
+}
+
+
+def page(data, route="offline"):
+    """Build a standalone comparison or one of the four public routes."""
+    if route not in (*PAGES, "index", "offline"):
+        raise ValueError("Unknown report page")
+    active = route if route in PAGES else "mac"
+    sections = [active]
+    # Preserve /#cpu in existing releases. The root only shows it when targeted.
+    if route in ("index", "offline"):
+        sections.append("linux")
+    if active != "linux":
+        sections.append("run")
+    sections.append("privacy")
+    body = "".join((HERE/"pages"/(name+".html")).read_text(encoding="utf-8") for name in sections)
+
+    targets = {name: "https://volna.patternvo.id/"+name for name in PAGES}
+    if route == "offline":
+        targets.update(mac="#reports", linux="#cpu")
+    links = []
+    for name, label in (("mac", "Mac"), ("linux", "Linux"), ("community", "Community")):
+        current = ' aria-current="page"' if active == name and route != "offline" else ""
+        links.append(f'<a href="{targets[name]}"{current}>{label}</a>')
+
+    logo = (HERE.parent/"assets/brand/mark.svg").read_text(encoding="utf-8")
+    cover = (HERE.parent/"assets/volna.svg").read_text(encoding="utf-8")
     backdrop = cover[cover.index("<defs>"):cover.index('<g transform="translate(80 47)')]+'</g>'
-    content = {"logo":logo,"fields":"".join(fields),"nav":"".join(menu),"rules":"".join(rules),
-               "panels":"".join(panels),"backdrop":backdrop,"thermal":temperatures(),
-               "standard":report_tables.standard(),"tools":report_tables.tools(),"media":report_tables.media(),
-               "cpu":report_tables.cpu()}
-    template = (HERE/"site.html").read_text()
-    for k,v in content.items():
-        template = template.replace("{{"+k+"}}",v)
+    content = dict(PAGES[active], links="".join(links), logo=logo, backdrop=backdrop,
+                   route="legacy" if route == "index" else route, canonical=active, rules="",
+                   community_link="#results" if active == "community" else targets["community"])
+    if "mac" in sections:
+        content.update(workloads(data), thermal=temperatures(), standard=report_tables.standard(),
+                       tools=report_tables.tools(), media=report_tables.media())
+    if "linux" in sections:
+        content["cpu"] = report_tables.cpu()
+    template = (HERE/"site.html").read_text(encoding="utf-8").replace("{{body}}", body)
+    for k, v in content.items():
+        template = template.replace("{{"+k+"}}", v)
+    if "{{" in template:
+        raise ValueError("Unfilled report template")
     return template
 
 
@@ -141,8 +185,16 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("summary",type=Path)
     parser.add_argument("report",type=Path)
+    parser.add_argument("--site", action="store_true", help="Write the four web pages to a new directory")
     args = parser.parse_args()
     with args.summary.open(encoding="utf-8",newline="") as f:
-        html = page(list(csv.DictReader(f)))
-    with args.report.open("x",encoding="utf-8") as f:
-        f.write(html)
+        rows = list(csv.DictReader(f))
+    if args.site:
+        pages = {route: page(rows, route) for route in ("index", *PAGES)}
+        args.report.mkdir()
+        for route, html in pages.items():
+            (args.report/(route+".html")).write_text(html, encoding="utf-8")
+    else:
+        html = page(rows)
+        with args.report.open("x", encoding="utf-8") as f:
+            f.write(html)

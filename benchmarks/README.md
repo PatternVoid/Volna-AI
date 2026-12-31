@@ -1,6 +1,6 @@
 # Volna benchmark results
 
-[Live reports](https://volna.patternvo.id/#reports) · [Six workloads](workloads/README.md) · [Media](media/README.md) · [Source measurements](m4-max/) · [Verification script](verify.py) · [Xeon CPU](#xeon-cpu)
+[Live reports](https://volna.patternvo.id/mac#reports) · [Six workloads](workloads/README.md) · [Media](media/README.md) · [Source measurements](m4-max/) · [Verification script](verify.py) · [Xeon CPU](#xeon-cpu)
 
 **216 timed replies** on one MacBook Pro with an Apple M4 Max, 32 GPU cores and 36 GiB of unified memory. All 144 accelerated replies matched the corresponding Original result. These measurements cover English and Russian prose on stock weights, including **text input only** for VL and Omni.
 
@@ -58,22 +58,22 @@ The script also checks the English prose and tool-call rows in the main README a
 
 | Stock weights | Per-reply data | Summary | Online report |
 |:---|:---|:---|:---|
-| LFM3-1.7B-QAD-Q4_0 | [Details](m4-max/text-original/details.json) | [JSON](m4-max/text-original/share.json) | [View](https://volna.patternvo.id/#standard) |
-| LFM3-VL-2B-QAD-Q4_0 | [Details](m4-max/vl-original/details.json) | [JSON](m4-max/vl-original/share.json) | [View](https://volna.patternvo.id/#standard) |
-| LFM3-Omni-2B-Q4_0 | [Details](m4-max/omni-original/details.json) | [JSON](m4-max/omni-original/share.json) | [View](https://volna.patternvo.id/#standard) |
+| LFM3-1.7B-QAD-Q4_0 | [Details](m4-max/text-original/details.json) | [JSON](m4-max/text-original/share.json) | [View](https://volna.patternvo.id/mac#standard) |
+| LFM3-VL-2B-QAD-Q4_0 | [Details](m4-max/vl-original/details.json) | [JSON](m4-max/vl-original/share.json) | [View](https://volna.patternvo.id/mac#standard) |
+| LFM3-Omni-2B-Q4_0 | [Details](m4-max/omni-original/details.json) | [JSON](m4-max/omni-original/share.json) | [View](https://volna.patternvo.id/mac#standard) |
 
 To run the same suite on an Apple silicon Mac, plug it in, turn off Low Power Mode and close GPU-heavy apps. The first run downloads and verifies the required files. This command keeps the results local. Omitting `--local` enables [automatic summary submission](../macbench/README.md#automatic-submission-and-local-reports).
 
 ```bash
-/bin/bash Benchmark.command --standard --variant original --local --open
+/bin/bash Benchmark.command --standard --prose-only --variant original --local --open
 ```
 
-### Rebuild the live report page
+### Rebuild the report pages
 
-Use a new output path. The generator combines the extended CSV with the published prose, tool-call and media summaries. It reads no community submissions.
+Use a new directory for the [Mac](https://volna.patternvo.id/mac), [Linux](https://volna.patternvo.id/linux) and [community](https://volna.patternvo.id/community) pages. The generator reads published test results. The live service fills the community page with moderated aggregates. For a single self-contained report, omit `--site` and supply a new filename ending in `.html`.
 
 ```bash
-python3 -I -B benchmarks/explorer.py benchmarks/workloads/summary.csv reports.html
+python3 -I -B benchmarks/explorer.py benchmarks/workloads/summary.csv --site reports
 python3 -I -B benchmarks/test_explorer.py
 ```
 
@@ -90,4 +90,4 @@ python3 -I -B benchmarks/test_explorer.py
 
 Original finished prose sooner on average. Code ran faster with Tree 8 in all eight rounds across the two weight sets. On stock weights, Wide80 reduced the mean time to prepare a batch of tool calls from **1,790 to 680 ms**. The code and prose tasks use both languages. All tool prompts here are Russian. The separate six-workload test covers both languages on the same prompts as the Mac.
 
-[Interactive CPU results](https://volna.patternvo.id/#cpu) · [Test design, timing by round and reproduction](xeon/README.md) · [Stock card](xeon/card.md) · [Heretic card](xeon/heretic.md) · [Aggregate JSON](xeon/results.json)
+[Interactive CPU results](https://volna.patternvo.id/linux) · [Test design, timing by round and reproduction](xeon/README.md) · [Stock card](xeon/card.md) · [Heretic card](xeon/heretic.md) · [Aggregate JSON](xeon/results.json)

@@ -1,22 +1,26 @@
-[![Volna AI · Local LFM3 inference on Apple silicon and Linux x86-64](assets/cover.png)](https://volna.patternvo.id/)
+[![Volna AI · Local LFM3 inference on Apple silicon](assets/cover.png)](https://volna.patternvo.id/mac)
 
 <div align="center">
 
-**[Download Volna AI](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.1/Volna-AI-v1.0.1.zip)** &nbsp; · &nbsp; [Benchmark your Mac](#benchmark-your-mac) &nbsp; · &nbsp; [Live reports](https://volna.patternvo.id/#reports) &nbsp; · &nbsp; [Russian results](docs/README.ru.md) &nbsp; · &nbsp; [MIT](LICENSE)
+**[Download Volna AI](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.2/Volna-AI-v1.0.2.zip)** &nbsp; · &nbsp; [Run on a Mac](#run-on-a-mac) &nbsp; · &nbsp; [Benchmark your Mac](#benchmark-your-mac) &nbsp; · &nbsp; [Mac reports](https://volna.patternvo.id/mac#reports) &nbsp; · &nbsp; [Russian results](docs/README.ru.md) &nbsp; · &nbsp; [MIT](LICENSE)
 
 </div>
 
 # Volna AI
 
-**9.13× faster decoding on two repeated English tool-call schemas on Apple M4 Max.** Volna AI prepared a batch of four or five function calls in **137.4 ms** on average, down from **730.8 ms** with the same LFM3-1.7B weights. A local agent gets its next actions about **0.59 seconds sooner**.
+Run Liquid AI’s LFM3 models locally on **Apple silicon**. Write text, prepare tool calls for a personal agent, read images or transcribe audio. Volna uses Metal and keeps your prompts and files on your Mac.
 
-[![Wide80 on LFM3-1.7B · 9.13× decode speed, 81.2% less time per batch, 4/4 exact English replies and 18 calls](assets/agent-en.svg)](benchmarks/tool-calls/README.md)
+| Apple M4 Max · stock LFM3-1.7B | What we measured in English |
+|:---|:---|
+| **[9.13× faster tool-call decoding](#why-local-agents-benefit)** | 216.27 → 1,974.44 tok/s on two repeated schemas. All four batches matched Original. |
+| **[351 tok/s on prose](#apple-m4-max-results)** | 216.6 → 351.2 tok/s with Flow. All 12 replies matched Original and reached the 192-token limit. |
+| **[81% less time to prepare calls](https://volna.patternvo.id/mac#tools)** | 730.8 → 137.4 ms per batch of four or five calls, including the prompt and first token. Execution is separate. |
 
-Volna runs Liquid AI’s LFM3 models locally on Apple silicon and Linux x86-64. Use the Mac runtime to draft tool calls, read images, transcribe recordings or generate text at **351.2 tok/s** on our M4 Max. On Linux, the text model runs entirely on CPU. The Mac results below use English prompts.
+**Original** uses the same engine and weights, one token at a time. Decode speed excludes the first token. The two tool metrics describe the same run on one MacBook Pro with 32 GPU cores.
 
-[How it helps a local agent](#why-local-agents-benefit) · [Text results](#apple-m4-max-results) · [CPU results](#cpu) · [Model quality](#quality)
+**Have an Apple silicon Mac?** [Benchmark your chip](#benchmark-your-mac) and help us find where Volna speeds up or slows down. We need results from every chip and cooling design, especially MacBook Air and Mac mini.
 
-**Have an Apple silicon Mac?** [Run one benchmark](#benchmark-your-mac) to help us compare chips and cooling systems. We especially need results from MacBook Air and Mac mini, including runs where Volna slows down.
+[Models and modes](#modes) · [Heretic](#turn-on-heretic) · [Six workloads](#six-workloads-on-the-same-m4-max) · [Images and audio](#images-and-audio) · [Model quality](#quality) · [Linux CPU](#cpu)
 
 ## Run on a Mac
 
@@ -61,21 +65,11 @@ Use `--cap 192` to match the benchmark output limit.
 
 </details>
 
-## Turn on Heretic
-
-Double-click **Heretic.command** on a Mac or add one flag. Switch back by omitting it.
-
-```bash
-/bin/bash Volna.command --heretic --stats
-/bin/bash Volna.command --family vl --heretic --ask "Draft a catalog entry."
-/bin/bash Volna.command --family omni --heretic --ask "Write a radio script."
-```
-
-Heretic uses modified LFM3 weights intended to reduce refusals. On first use Volna downloads a **17–20 MB** model-specific update, applies it to a separate local copy and checks the result. Allow an extra 1.05 GB per model. Responses can change and refusals can still occur. [Setup, behavior and model license](docs/HERETIC.md)
-
 ## Why local agents benefit
 
 Ask a personal assistant to check four inventory records. The language model writes a structured request for each item. Your app can validate the requests, query the inventory system and summarize the results. Volna shortens the first step.
+
+[![Wide80 on LFM3-1.7B · 9.13× decode speed, 81.2% less time per batch, 4/4 exact English replies and 18 calls](assets/agent-en.svg)](benchmarks/tool-calls/README.md)
 
 **Original** writes one token at a time. **Wide80** uses the tool schema and the identifiers in your question to propose repeated fields in advance. LFM3 checks up to 80 positions in one pass. The model still decides which tokens to accept. No additional draft model runs for these calls.
 
@@ -96,30 +90,7 @@ Try the benchmark and read the `EN` row, or supply a [schema and request](exampl
 
 **Why use this model for an agent?** The target file is about 1.05 GB. In [Liquid AI’s BFCL v4 evaluation](https://arxiv.org/pdf/2612.00514v1#page=25), LFM3-1.7B scored **71.39** on function calling, compared with **55.12** for Qwen3.5-4B and **62.83** for Qwen3.5-9B. Those scores measure BF16 model quality. The speed ratios above compare two ways to run the same quantized LFM3 locally. Other models have no head-to-head timing in this test.
 
-[Inspect the protocol and limits](benchmarks/tool-calls/README.md) · [Read the predictor](wide/predict.py) · [Read the verifier](wide/verify.h)
-
-## Benchmark your Mac
-
-**We need measurements from more chips.** Our reference is one M4 Max with 32 GPU cores. How much speed does a fanless MacBook Air sustain? Does the same optimization help a Mac mini? We need runs across M1 through M5, from base chips to Pro, Max and Ultra. A slowdown helps us decide where to change the default.
-
-**One command is enough.** After installation, plug in your Mac, turn off Low Power Mode and close GPU-heavy apps. Run the command below in the Volna-AI folder. No GitHub account, manual upload or pull request is needed.
-
-> [!IMPORTANT]
-> **Benchmark.command automatically submits a validated summary** to [Volna](https://volna.patternvo.id/) for review. The operator receives it in a private Telegram chat. It includes Mac specs, test settings, speed, token agreement, power and thermal metrics. Prompts, replies, paths, serial numbers and raw traces stay local. Add `--local` to skip submission. [Details and data fields](macbench/README.md#automatic-submission-and-local-reports)
-
-```bash
-/bin/bash Benchmark.command --standard --variant original --open
-```
-
-The first run downloads any missing stock weights (about **3.8 GB** for all three models). Volna runs every mode twice, checks the tokens against Original and opens a report on your Mac. Compare speed, time to first token, time to the output limit or natural stop, and GPU temperature and energy where available. [Explore our M4 Max results](https://volna.patternvo.id/#standard).
-
-| What you want | Command |
-|:---|:---|
-| Quick sample on the text model | `/bin/bash Benchmark.command --quick --model text --open` |
-| Full run with no submission | `/bin/bash Benchmark.command --standard --variant original --local --open` |
-| Compare stock and Heretic | `/bin/bash Benchmark.command --variant both --open` |
-
-[Download the standalone Mac benchmark](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.1/Volna-Mac-Benchmark-v1.0.1.zip) · [Read the instructions](macbench/README.md) · [See the prompts](experiments/stride/corpus.py)
+[View tool-call results](https://volna.patternvo.id/mac#tools) · [Inspect the protocol and limits](benchmarks/tool-calls/README.md) · [Read the predictor](wide/predict.py) · [Read the verifier](wide/verify.h)
 
 ## Apple M4 Max results
 
@@ -127,7 +98,7 @@ The first run downloads any missing stock weights (about **3.8 GB** for all thre
 
 [![M4 Max · LFM3-1.7B on English prose · Original 216.6 to Flow 351.2 tok/s](assets/decode-en.svg)](benchmarks/m4-max/text-original/details.json)
 
-[Explore the results online](https://volna.patternvo.id/#standard) · [Inspect the measurements](benchmarks/m4-max) · [Read the protocol](benchmarks/README.md)
+[Explore the results online](https://volna.patternvo.id/mac#standard) · [Inspect the measurements](benchmarks/m4-max) · [Read the protocol](benchmarks/README.md)
 
 **108 timed English generations** across three models, three modes and two passes over six writing prompts. All **72 accelerated outputs** matched Original on token IDs and stop conditions. **96 of 108 reached the 192-token cap.** The table compares the default on each model with Original.
 
@@ -159,7 +130,7 @@ For everyday use, omit `--mode`. To isolate the difference, try `--mode fast` or
 
 </details>
 
-MacBook Pro · Apple M4 Max · 32 GPU cores · 36 GiB · AC power · nominal macOS thermal state throughout the samples. [All nine results, including temperature and energy](benchmarks/README.md)
+MacBook Pro · Apple M4 Max · 32 GPU cores · 36 GiB · AC power · nominal macOS thermal state throughout the samples. [Compare temperature and energy](https://volna.patternvo.id/mac#thermals) · [All nine results](benchmarks/README.md)
 
 ### Six workloads on the same M4 Max
 
@@ -176,13 +147,13 @@ A separate run compared stock and Heretic weights across all three models. All *
 
 **For this tool format, choose LFM3-1.7B.** VL and Omni each passed 0/4 batch checks on both weight sets. The scripts check Python syntax only. All four stock 1.7B math outputs hit the 192-token limit. Matching Original measures consistency, and these small task checks give no general accuracy score.
 
-[Compare all models and weights online](https://volna.patternvo.id/#reports) · [English timings and checks](benchmarks/workloads/README.md) · [Download paired timings](benchmarks/workloads/pairs.csv)
+[Compare all models and weights online](https://volna.patternvo.id/mac#reports) · [English timings and checks](benchmarks/workloads/README.md) · [Download paired timings](benchmarks/workloads/pairs.csv)
 
 ### Images and audio
 
 On three images, stock VL decoded at **470.2 tok/s** with an eight-position tree, up from 220.1. Mean time including image processing fell from 515 to 301 ms. Across the media suite, all 96 accelerated outputs matched Original. Of 128 timed generations, 88 reached the 96-token limit. The test measures speed and agreement. We did not grade transcription or image understanding.
 
-[Compare images, audio and combined input](https://volna.patternvo.id/#media) · [Media test protocol](benchmarks/media/README.md)
+[Compare images, audio and combined input](https://volna.patternvo.id/mac#media) · [Media test protocol](benchmarks/media/README.md)
 
 ## How Volna gets faster
 
@@ -192,47 +163,17 @@ On three images, stock VL decoded at **470.2 tok/s** with an eight-position tree
 
 Explore the [tree implementation](wide/tree.h), [Metal kernels](metal), [mode settings](wide/draft_profile.py) and [verification code](macbench/measure.py).
 
-<a id="cpu"></a>
+## Turn on Heretic
 
-## Linux x86-64 · CPU only
-
-**Choose Original for prose on this Xeon.** On six English writing prompts, Tree 8 ran slower overall and reproduced only **3/6** outputs exactly. The biggest savings came from predictable formats. Volna prepared a batch of four or five tool calls in **630 ms** on average, down from **1,710 ms**. All 18 calls had the expected arguments.
-
-We built [v1.0.1](https://github.com/PatternVoid/Volna-AI/releases/tag/v1.0.1) on an Intel Xeon Gold 5412U using 16 threads and no GPU. These are the **English prompts from the six-workload test**, run with a separate Linux measurement script on that release binary. Only LFM3-1.7B was tested on Linux. Stock weights are shown first.
-
-| Task | Original tok/s | Volna tok/s | Ratio | Time to stop (ms) | Exact | Passed |
-|:---|---:|---:|---:|---:|---:|---:|
-| Prose | 106.3 | 99.5 | — | 2010 → 2108 | 3/6 | — |
-| Python | 106.8 | 155.3 | 1.45× | 1795 → 1260 | 4/4 | 1/4 |
-| Math | 105.6 | 163.5 | 1.55× | 1944 → 1262 | 4/4 | 0/4 |
-| JSON | 105.6 | 210.4 | 1.99× | 1127 → 649 | 4/4 | 4/4 |
-| Tables | 106.9 | 235.9 | 2.21× | 965 → 486 | 4/4 | 3/4 |
-| Tool calls | 102.6 | 358.4 | 3.49× | 1710 → 630 | 4/4 | 4/4 |
-
-<details>
-<summary><strong>See the same six tasks with Heretic weights</strong></summary>
-
-| Task | Original tok/s | Volna tok/s | Ratio | Time to stop (ms) | Exact | Passed |
-|:---|---:|---:|---:|---:|---:|---:|
-| Prose | 104.0 | 90.5 | — | 2068 → 2320 | 2/6 | — |
-| Python | 106.3 | 163.6 | 1.54× | 1820 → 1211 | 4/4 | 1/4 |
-| Math | 105.3 | 178.4 | 1.69× | 1855 → 1121 | 4/4 | 0/4 |
-| JSON | 104.6 | 225.1 | 2.15× | 1162 → 601 | 4/4 | 3/4 |
-| Tables | 106.7 | 231.3 | 2.17× | 891 → 454 | 4/4 | 3/4 |
-| Tool calls | 103.4 | 345.5 | 3.34× | 1718 → 651 | 4/4 | 4/4 |
-
-</details>
-
-On [repeat](benchmarks/xeon/README.md#repeating-the-prose-differences), the same three stock and four Heretic prose pairs differed. A dash in Ratio means the outputs differed. Passed counts task checks for Volna. We checked syntax for Python, graded the requested format and values for JSON and tables, and checked the proposed tool calls without executing them. Prose was ungraded. The tiny math sample is sensitive to truncation and formatting. Generations stop at 192 tokens or 320 for calls.
-
-### Run on Ubuntu
+Double-click **Heretic.command** on a Mac or add one flag. Switch back by omitting it.
 
 ```bash
-sudo apt install build-essential cmake python3 curl tar libdigest-sha-perl ca-certificates
-/bin/bash Ubuntu.command --cpu --original --ask "Explain binary search."
+/bin/bash Volna.command --heretic --stats
+/bin/bash Volna.command --family vl --heretic --ask "Draft a catalog entry."
+/bin/bash Volna.command --family omni --heretic --ask "Write a radio script."
 ```
 
-For local calibration, run `/bin/bash Ubuntu.command --cpu --tune`. The built-in `--lab` benchmark uses a separate four-round schedule with different prompts and token limits. [Inspect both CPU tests online](https://volna.patternvo.id/#cpu) · [See the CPU flags, checks and reproduction steps](benchmarks/xeon/README.md)
+Heretic uses modified LFM3 weights intended to reduce refusals. On first use Volna downloads a **17–20 MB** model-specific update, applies it to a separate local copy and checks the result. Allow an extra 1.05 GB per model. Responses can change and refusals can still occur. [Setup, behavior and model license](docs/HERETIC.md)
 
 <a id="quality"></a>
 
@@ -252,10 +193,47 @@ In Liquid AI’s evaluation, LFM3-1.7B led the five models below on IFEval, BFCL
 
 **Math on the 1.05 GB model.** In [Liquid AI’s quantization study](https://arxiv.org/pdf/2612.00514v1#page=45), LFM3-1.7B scored **95.0** on MATH-500 with QAD-Q4_0, versus 94.2 with Q4_K_M and 96.6 with BF16. The study used thinking mode on AMD MI325X GPUs. File size excludes the draft model and runtime memory.
 
+## Benchmark your Mac
+
+**We need measurements from more chips.** Our reference is one M4 Max with 32 GPU cores. How much speed does a fanless MacBook Air sustain? Does the same optimization help a Mac mini? Every Apple silicon chip helps, from base models to Pro, Max and Ultra. A slowdown helps us decide where to change the default.
+
+Plug in your Mac, turn off Low Power Mode and close GPU-heavy apps. **Double-click `Benchmark.command`** for all three models and any Heretic weights already installed. To test only stock weights, run the command below. The first run downloads up to 3.8 GB of stock weights.
+
+> [!IMPORTANT]
+> **Volna automatically sends one validated summary per model and weight set** for review. The operator receives it in a private Telegram chat. It covers Mac specs, settings, power, temperatures, speed, timing and counts of matches, passed checks and natural stops by task and language. Prompts, replies, paths, serial numbers and raw reports stay local. Add `--local` to skip submission. [Details and data fields](macbench/README.md#automatic-submission-and-local-reports)
+
+```bash
+/bin/bash Benchmark.command --standard --variant original --open
+```
+
+**New in v1.0.2.** After 72 timed prose replies per model and weight set, Standard adds 52 paired comparisons in English and Russian (104 more replies). Each pair uses the same prompt and weights for Original and Volna.
+
+**Open “Six workloads” in the report** to compare prose, math, Python, tables, JSON and tool calls by language. **Ratio** compares decoding after the first token. **To stop** measures the average wait including the prompt. A mismatch hides the ratio for that row. Check **Passed** and **EOS** for task checks and natural stops. Matching replies can still be wrong. The test checks Python syntax and proposed calls without executing either.
+
+| What you want | Command |
+|:---|:---|
+| Four prose prompts per mode | `/bin/bash Benchmark.command --quick --model text --open` |
+| Earlier two-round prose test | `/bin/bash Benchmark.command --standard --prose-only --variant original --open` |
+| Full run with no submission | `/bin/bash Benchmark.command --standard --variant original --local --open` |
+| Compare stock and Heretic | `/bin/bash Benchmark.command --variant both --open` |
+
+The standalone `Matrix.command` and `Tools.command` tests stay local. [Compare with the M4 Max](https://volna.patternvo.id/mac#reports) or [see community prose medians](https://volna.patternvo.id/community). Each group needs three approved reports under stable conditions with the same configuration. One Mac can contribute multiple runs.
+
+[Mac benchmark guide](https://volna.patternvo.id/mac#run) · [Download the standalone Mac benchmark](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.2/Volna-Mac-Benchmark-v1.0.2.zip) · [Read the instructions](macbench/README.md) · [Prose prompts](experiments/stride/corpus.py) · [Task checks](benchmarks/tasks.py)
+
+<a id="cpu"></a>
+<a id="run-on-ubuntu"></a>
+
+## Linux x86-64 · CPU only
+
+In our [v1.0.1 test](benchmarks/xeon/README.md#english-results) on one Xeon Gold 5412U with 16 threads, stock LFM3-1.7B decoded **English tool calls 3.49× faster** and **tables 2.21× faster** in the six-workload test. **Use Original for prose on this CPU.** Tree 8 was slower and matched only 3/6 English replies.
+
+[Run on Ubuntu](benchmarks/xeon/README.md#run-on-ubuntu) · [CPU measurements and checks](benchmarks/xeon/README.md#english-results) · [Interactive Linux reports](https://volna.patternvo.id/linux)
+
 ## Contribute
 
 Run the [Mac benchmark](#benchmark-your-mac) or [open an issue](https://github.com/PatternVoid/Volna-AI/issues) with your chip, OS, mode and a minimal reproduction. Please remove private paths and content from logs. To check a change without downloading weights, run `/bin/bash tests/run.sh`. To verify the published measurements, run `python3 benchmarks/verify.py`.
 
-[Volna AI brand kit](assets/brand/README.md) · [Releases](https://github.com/PatternVoid/Volna-AI/releases) · [Live reports](https://volna.patternvo.id/#reports)
+[Volna AI brand kit](assets/brand/README.md) · [Releases](https://github.com/PatternVoid/Volna-AI/releases) · [Mac reports](https://volna.patternvo.id/mac#reports) · [Community](https://volna.patternvo.id/community)
 
 [Pattern Void](https://patternvo.id/) publishes the Volna AI code under the [MIT license](LICENSE). The [model weights and third-party components](THIRD_PARTY_NOTICES.md) have their own terms. The release contains source and installers. Weights download separately.

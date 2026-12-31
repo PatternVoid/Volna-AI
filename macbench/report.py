@@ -12,6 +12,8 @@ _POWER = {"ac": "AC power", "battery": "Battery", "mixed": "Power source changed
           "unknown": "Unknown power source"}
 _STATES = ("Nominal", "Fair", "Serious", "Critical")
 _NA = '<span class="na" aria-label="Unavailable">—</span>'
+_TASKS = {"prose": "Prose", "math": "Math", "python": "Python", "table": "Tables",
+          "json": "JSON", "calls": "Tool calls"}
 
 _STYLE = """
 :root { color-scheme:light; --ink:#132b43; --muted:#51667b; --line:#d8e2eb; --green:#006758; --amber:#8c400d }
@@ -84,6 +86,29 @@ code { font:inherit; font-family:ui-monospace,monospace }
   .pair { gap:16px; margin:14px 0 }
   td, th, thead th { padding:4px 2px; font-size:10px }
   .note, .warn, .legend, figcaption, .model, .summary p, .status, footer { font-size:10px }
+}
+"""
+
+_WORKLOAD_STYLE = """
+.jump { color:#174da2; font-weight:650; text-underline-offset:3px }
+#workloads { margin:28px 0 20px; scroll-margin-top:20px }
+#workloads h2 { font-size:24px }
+#workloads h3 { margin:20px 0 6px; font-size:16px }
+#workloads .warn { padding:10px 14px }
+.tasks { overflow-x:auto; margin-bottom:16px }
+.tasks table { white-space:nowrap }
+.tasks th:first-child { position:sticky; left:0; background:white; padding-right:10px }
+.tasks th[scope=row] { color:var(--ink); font-weight:600 }
+.tasks td strong { font-weight:650 }
+.tasks .gain { color:var(--green); background:#e6f7f2 }
+.tasks .issue { color:var(--amber); background:#fff2de }
+.tasks .gain,.tasks .issue { text-align:center; font-weight:650; border-radius:4px }
+@media print {
+  #workloads { break-before:page; margin-top:0 }
+  #workloads h2 { font-size:17px }
+  #workloads h3 { font-size:13px }
+  .tasks { overflow:visible }
+  .tasks th:first-child { position:static }
 }
 """
 
@@ -239,6 +264,69 @@ def _runs(payload):
     return family, modes, rows, exact
 
 
+def _workloads(rows, mode):
+    """Compare like-for-like decodes only, with independent checks on the outputs."""
+    parts = ['<div id="workloads"><h2>Speed by workload</h2>',
+             f'<p>Original → Volna on the same weights. Wide80 handles tool calls and {mode} handles the other five tasks. '
+             'These measurements are separate from the two-round prose test above.</p>']
+    if any(r["valid"] is not None and r["valid"] < r["n"] for r in rows):
+        parts.append('<p class="warn"><strong>Some task checks failed.</strong> '
+                     'Timings include these attempts. A faster answer can still be incorrect.</p>')
+    if any(r["thermal_max"] for r in rows):
+        parts.append('<p class="warn">macOS reported elevated thermal pressure during the workload test. '
+                     'This can affect speed.</p>')
+    if any(r["matches"] < r["n"] for r in rows):
+        parts.append('<p class="warn">Some workload replies differed from Original. '
+                     'Affected rows show both timings without a speed ratio.</p>')
+    headings = ("Task", "Decode · tok/s", "Ratio", "To stop · ms", "Exact", "Passed", "EOS", "Peak °C", "Thermal")
+    header = "".join(f'<th scope="col">{label}</th>' for label in headings)
+    for lang, title in (("en", "English"), ("ru", "Russian")):
+        parts.append(f'<section><h3>{title}</h3><div class="tasks" role="region" aria-label="{title} tasks" '
+                     f'tabindex="0"><table aria-label="{title} workload results"><thead><tr>{header}</tr></thead><tbody>')
+        for row in rows:
+            if row["lang"] != lang:
+                continue
+            n = row["n"]
+            exact = row["matches"] == n
+            ratio = f'<td>{_NA}</td>'
+            if exact:
+                factor = row["tps"] / row["original_tps"]
+                color = "gain" if factor >= 1 else "issue"
+                ratio = f'<td class="{color}">{factor:.2f}×</td>'
+            valid = row["valid"]
+            checks = _NA if valid is None else f'{valid:d}/{n:d}'
+            mismatch = ' class="issue"' if not exact else ""
+            failed = ' class="issue"' if valid not in (None, n) else ""
+            thermal = row["thermal_max"]
+            state = _STATES[thermal] if thermal is not None else _NA
+            parts.append(
+                f'<tr><th scope="row">{_TASKS[row["category"]]}</th>'
+                f'<td>{_num(row["original_tps"])} → <strong>{_num(row["tps"])}</strong></td>{ratio}'
+                f'<td>{_num(row["original_wall_ms"], 0)} → {_num(row["wall_ms"], 0)}</td>'
+                f'<td{mismatch}>{row["matches"]:d}/{n:d}</td>'
+                f'<td{failed}>{checks}</td>'
+                f'<td>{row["completed"]:d}/{n:d}</td><td>{_num(row["peak_c"])}</td><td>{state}</td></tr>')
+        parts.append('</tbody></table></div></section>')
+    parts.append("""<div class="note">
+<p><strong>Ratio</strong> compares decode rates after the first token. Below 1.00× means Original was faster.
+<strong>Exact</strong> counts pairs with identical tokens and stop reasons. A single mismatch hides the ratio for that row.</p>
+<p><strong>To stop</strong> measures mean time from the prompt to the last token. <strong>EOS</strong> counts Volna replies that ended naturally.
+Other replies hit the limit of 320 tokens for calls or 192 for other tasks.</p>
+<p><strong>Passed</strong> counts Volna replies that met the task check. Prose is ungraded. Python checks syntax only.
+Math checks the requested number. Tables and JSON must contain the requested data in the expected format.
+Tool calls must match the expected arguments and order. No functions or generated code were executed.</p>
+<p><strong>Peak</strong> is the highest available GPU temperature sampled for Volna. <strong>Thermal</strong> is the highest macOS thermal state across both modes.
+Dashes indicate missing or inapplicable values.</p></div></div>""")
+    return "".join(parts)
+
+
+def _badge(exact, extended):
+    label = "Prose · " if extended else ""
+    if exact:
+        return f'<span class="ok">{label}Token IDs matched</span>'
+    return f'<span class="bad">{label}Token mismatch</span>'
+
+
 def render(payload, series):
     """Return an offline HTML document for a completed local run, including mismatches."""
     hw = payload["hardware"]
@@ -246,7 +334,10 @@ def render(payload, series):
     greedy, _, candidate = rows
     count = greedy["responses"]
     model = escape(payload["model"])
-    if payload["protocol"] == schema.PROTOCOL_V2:
+    tasks = payload.get("workloads")
+    if tasks:
+        model += f' · {_VARIANTS[payload["variant"]]} · Six workloads'
+    elif payload["protocol"] == schema.PROTOCOL_V2:
         model += f' · {_VARIANTS[payload["variant"]]} · Text only'
     draft = "DSpark" if family == "omni" else "DFlash2"
     score, throughput = "", '<p class="empty">See the raw timings in the table below.</p>'
@@ -255,7 +346,8 @@ def render(payload, series):
         score = (f'<div class="score{" neutral" if ratio < 1 else ""}"><strong>{ratio:.2f}×</strong>'
                  f'{_NAMES[candidate["mode"]]} vs. Original</div>')
         throughput = _speed(rows)
-    match = '<span class="ok">Token IDs matched</span>' if exact else '<span class="bad">Token mismatch</span>'
+    match = _badge(exact, tasks)
+    jump = '<a class="jump" href="#workloads">Compare six workloads ↓</a>' if tasks else ""
     low = {True: "Low Power Mode on", False: "Low Power Mode off", None: "Low Power Mode unknown"}
     status = " · ".join((_POWER[payload["power"]], low[payload["low_power"]]))
     details = [escape(hw["device"]), f'{hw["ram_gb"]:d} GiB memory',
@@ -273,13 +365,13 @@ def render(payload, series):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
-<title>Volna benchmark · {escape(hw['chip'])}</title><style>{_STYLE}</style></head>
+<title>Volna benchmark · {escape(hw['chip'])}</title><style>{_STYLE}{_WORKLOAD_STYLE if tasks else ""}</style></head>
 <body><main>
 <header><div class="brand">{_LOGO} Volna <span>Mac benchmark</span></div>
 <div class="model">{model}</div></header>
-<div class="summary"><div><div class="kicker">{escape(payload['suite'].title())} run · {count:d} replies per mode</div>
+<div class="summary"><div><div class="kicker">{escape(payload['suite'].title())} {"prose " if tasks else ""}run · {count:d} replies per mode</div>
 <h1>{escape(hw['chip'])}</h1><p>{' · '.join(details)}</p></div>{score}</div>
-<div class="status">{match}<span>{status}</span><span>Russian and English · up to 192 tokens per reply</span></div>
+<div class="status">{match}<span>{status}</span><span>Russian and English · up to 192 tokens per reply</span>{jump}</div>
 {_warnings(payload, rows, exact, series)}
 <div class="pair">
 <figure><h2>Decoding speed</h2><figcaption>Tokens per second after the first token</figcaption>{throughput}</figure>
@@ -291,7 +383,7 @@ def render(payload, series):
 Decode speed excludes the first token of each reply. Reply times are averages.</p>
 <p>Power covers the whole GPU during measurement. Top state shows the average share of active GPU time in its highest performance state.
 Start and end temperatures are round averages. Peak temperature and thermal state show the highest readings.</p></div>
-<footer><span>Volna · {escape(payload['protocol'])}</span><span>Summaries upload automatically unless you use <code>--local</code>.</span></footer>
+{_workloads(tasks, _NAMES[modes[2]]) if tasks else ""}<footer><span>Volna · {escape(payload['protocol'])}</span><span>Summaries upload automatically unless you use <code>--local</code>.</span></footer>
 </main></body></html>
 """
 
@@ -337,10 +429,13 @@ def overview(items):
         power = _POWER[payload["power"]]
         if payload["low_power"] is not False:
             power += " · " + ("Low Power Mode" if payload["low_power"] else "Power mode unknown")
-        badge = '<span class="ok">Token IDs matched</span>' if exact else '<span class="bad">Token mismatch</span>'
+        badge = _badge(exact, payload.get("workloads"))
+        jump = ""
+        if payload.get("workloads"):
+            jump = f'<a href="{escape(href)}#workloads">Six workloads →</a>'
         body = [f'<tbody><tr class="group"><th scope="rowgroup" colspan="11"><div class="status">'
                 f'<a href="{escape(href)}">{model} · {_VARIANTS[variant]}</a>'
-                f'<span>{suite} · {power}</span>{badge}</div></th></tr>']
+                f'<span>{suite} · {power}</span>{jump}{badge}</div></th></tr>']
         for mode, row in zip(modes, rows):
             speedup = _NA
             if exact and mode != "greedy":

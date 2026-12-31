@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import sys
 import unittest
+from xml.etree import ElementTree as ET
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from macbench import report, schema
@@ -35,6 +36,20 @@ def variant_example(family, variant):
         if mode != row["mode"]:
             traces[mode] = traces.pop(row["mode"])
             row["mode"] = mode
+    schema.validate(payload)
+    return payload, traces
+
+
+def extended_example(family="text", variant="original"):
+    payload, traces = variant_example(family, variant)
+    payload.update(protocol=schema.PROTOCOL_V3, variant=variant, workloads=[])
+    for task in schema.WORKLOADS:
+        n = 6 if task == "prose" else 4
+        for lang in schema.LANGUAGES:
+            payload["workloads"].append(dict(
+                category=task, lang=lang, n=n, original_tps=100, tps=150 if lang == "en" else 95,
+                original_wall_ms=1350, wall_ms=950, matches=n, valid=None if task == "prose" else n,
+                completed=n, thermal_max=0, peak_c=72.5))
     schema.validate(payload)
     return payload, traces
 
@@ -95,6 +110,56 @@ class MacReportTest(unittest.TestCase):
             self.assertNotIn("×", page)
             self.assertIn("Token mismatch", page)
             self.assertIn('aria-label="Unavailable"', page)
+
+    def test_extended_workloads_for_all_models(self):
+        items = []
+        for family in schema.MODELS:
+            for variant in schema.VARIANTS:
+                p, traces = extended_example(family, variant)
+                items.append((p, f"{family}-{variant}/report.html"))
+                html = report.render(p, traces)
+                self.assertIn('href="#workloads"', html)
+                self.assertIn("Wide80 handles tool calls", html)
+                self.assertIn(("Spark" if family == "omni" else "Flow") + " handles the other five tasks", html)
+                self.assertIn("No functions or generated code were executed", html)
+                self.assertNotIn("Some task checks failed", html)
+                self.assertNotIn("elevated thermal pressure", html)
+                self.assertNotIn("<script", html)
+                self.assertNotIn("https://", html)
+                block = html[html.index('<div id="workloads">'):html.index("<footer>")]
+                tables = ET.fromstring(block).findall(".//table")
+                self.assertEqual(len(tables), 2)
+                for table, lang, speed, ratio in zip(tables, ("English", "Russian"),
+                                                     ("150.0", "95.0"), ("1.50×", "0.95×")):
+                    self.assertEqual(table.get("aria-label"), lang + " workload results")
+                    rows = table.findall("./tbody/tr")
+                    self.assertEqual([r.findtext("th") for r in rows],
+                                     ["Prose", "Math", "Python", "Tables", "JSON", "Tool calls"])
+                    for i, row in enumerate(rows):
+                        count = "4/4" if i else "6/6"
+                        self.assertEqual(["".join(td.itertext()) for td in row.findall("td")],
+                                         ["100.0 → "+speed, ratio, "1,350 → 950", count, count if i else "—",
+                                          count, "72.5", "Nominal"])
+        overview = report.overview(items)
+        for _, href in items:
+            self.assertIn(f'href="{href}"', overview)
+            self.assertIn(f'href="{href}#workloads"', overview)
+
+    def test_workload_mismatch_and_failed_checks_are_separate(self):
+        p, traces = extended_example()
+        p["workloads"][2].update(matches=3, tps=425, thermal_max=1)
+        p["workloads"][-1].update(valid=0, tps=550, completed=1, peak_c=None, thermal_max=None)
+        schema.validate(p)
+        html = report.render(p, traces)
+        self.assertIn("Some task checks failed", html)
+        self.assertIn("elevated thermal pressure", html)
+        self.assertNotIn("4.25×", html)
+        self.assertIn("425.0", html)
+        self.assertIn("5.50×", html)
+        self.assertIn('class="issue">3/4', html)
+        self.assertIn('class="issue">0/4', html)
+        self.assertIn("1/4", html)
+        self.assertEqual(html.count('aria-label="Unavailable"'), 5)
 
     def test_overview_link_allowlist(self):
         p, _ = variant_example("vl", "original")

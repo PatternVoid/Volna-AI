@@ -1,8 +1,8 @@
-[![Volna AI · PatternVoid](../assets/cover.png)](https://volna.patternvo.id/)
+[![Volna AI · PatternVoid](../assets/cover.png)](https://volna.patternvo.id/mac)
 
 <div align="center">
 
-**[Скачать Volna AI](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.1/Volna-AI-v1.0.1.zip)** &nbsp; · &nbsp; [Проверить свой Mac](#benchmark) &nbsp; · &nbsp; [Сайт Volna](https://volna.patternvo.id/) &nbsp; · &nbsp; [English](../README.md) &nbsp; · &nbsp; [Лицензия MIT](../LICENSE)
+**[Скачать Volna AI](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.2/Volna-AI-v1.0.2.zip)** &nbsp; · &nbsp; [Проверить свой Mac](#benchmark) &nbsp; · &nbsp; [Сайт Volna](https://volna.patternvo.id/mac) &nbsp; · &nbsp; [English](../README.md) &nbsp; · &nbsp; [Лицензия MIT](../LICENSE)
 
 </div>
 
@@ -122,46 +122,43 @@ bash Volna.command --mode flow --stats --ask "Зачем оркестру дир
 
 </details>
 
-[Задания теста](../experiments/stride/corpus.py) · [Сравнить модели на сайте](https://volna.patternvo.id/#standard) · [Температура и расход энергии](https://volna.patternvo.id/#thermals)
+[Задания теста](../experiments/stride/corpus.py) · [Сравнить модели на сайте](https://volna.patternvo.id/mac#standard) · [Температура и расход энергии](https://volna.patternvo.id/mac#thermals)
 
 <a id="benchmark"></a>
 
 ## Помогите сравнить разные поколения Mac
 
-**Нам нужны замеры на разных чипах Apple, от M1 до M5.** Пока у нас есть подробные данные с одного M4 Max. Сохранится ли выигрыш на MacBook Air без вентилятора? Как поведёт себя Mac mini под длительной нагрузкой? Полезны и результаты с замедлением. По ним мы сможем понять, для каких чипов стоит изменить настройки.
+**Нужны результаты с любых Mac на чипах Apple.** Пока мы подробно проверили один M4 Max. Особенно интересны MacBook Air без вентилятора и Mac mini. Даже замедление поможет подобрать настройки для вашего чипа.
 
-После установки достаточно одной команды. Аккаунт GitHub и ручная загрузка отчётов не нужны.
+Подключите питание, выключите режим энергосбережения и закройте приложения, которые нагружают GPU. **Дважды щёлкните по `Benchmark.command`** для проверки трёх моделей на исходных весах и уже установленных копиях Heretic. Для запуска только на исходных весах выполните команду ниже. Первая загрузка весов для всех трёх моделей займёт около 3,8 ГБ.
 
 > [!IMPORTANT]
-> **По умолчанию бенчмарк автоматически отправляет сводку на [сервер Volna](https://volna.patternvo.id/) без дополнительного подтверждения.** В неё входят конфигурация Mac, версия теста, модель, вариант весов, показатели скорости, нагрева, энергопотребления и совпадения токенов. Оператор получает сводку и номер результата в закрытом чате Telegram для проверки. Запросы, ответы и полные отчёты остаются на Mac. Чтобы отключить отправку, добавьте `--local` до запуска.
-
-Завершите чат, подключите питание, выключите режим энергосбережения и закройте приложения, которые активно используют GPU.
-
-**Сравнить три модели и отправить сводки**
+> **Бенчмарк автоматически отправляет на сервер Volna по одной сводке на каждую модель и вариант весов.** Оператор получает её в закрытом чате Telegram для проверки. В сводке есть параметры Mac и теста, энергопотребление, температура, скорость, время ответа, число совпадений, успешных проверок и естественных остановок по каждому типу заданий и языку. Запросы, ответы, пути к файлам, серийные номера и полные отчёты остаются на Mac. Добавьте `--local`, чтобы отключить отправку.
 
 ```bash
 bash Benchmark.command --standard --variant original --open
 ```
 
-**Провести тот же тест без отправки результатов**
+**В версии 1.0.2** после 72 ответов на обычном тексте бенчмарк дополнительно сравнивает Original и Volna на одних весах и одинаковых запросах. Это ещё 52 пары, или 104 ответа на каждое сочетание модели и весов. На каждом языке проверяются проза, математика, Python, таблицы, JSON и вызовы функций.
 
-```bash
-bash Benchmark.command --standard --variant original --open --local
-```
+**В отчёте откройте «Six workloads» и найдите таблицу «Russian».** Слева от стрелки показан Original, справа — Volna. В столбце **Ratio** видно ускорение после первого токена, в **To stop** — среднее время ожидания с учётом обработки запроса. Если в строке разошлась хотя бы одна пара, коэффициент скрывается. **Exact** показывает совпадения, **Passed** — сколько ответов Volna прошли проверку, **EOS** — сколько завершились естественно. Совпадение с Original не гарантирует правильность. Код и вызовы функций не исполняются.
 
-Обе команды проверяют генерацию текста на LFM3-1.7B, LFM3-VL-2B и LFM3-Omni-2B. Для трёх моделей вместе потребуется около 3,8 ГБ загрузок весов плюс место для сборки. Чтобы проверить только LFM3-1.7B, добавьте `--model text`.
+| Что проверить | Команда |
+|:---|:---|
+| Полный тест без отправки | `bash Benchmark.command --standard --variant original --local --open` |
+| Только прежний тест на прозе | `bash Benchmark.command --standard --prose-only --variant original --open` |
+| Четыре запроса на прозе в каждом режиме | `bash Benchmark.command --quick --model text --open` |
+| Исходные веса и Heretic | `bash Benchmark.command --variant both --open` |
 
-В бенчмарке `--variant original` выбирает исходные веса Liquid AI для всех режимов. **Heretic** — отдельные модифицированные веса. Для проверки обеих версий укажите `--variant both`. При первом запуске Volna подготовит недостающие копии в локальном кэше.
+Отчёты лежат в `~/Library/Application Support/Volna/macbench/reports`. При отдельном запуске `Matrix.command` и `Tools.command` ничего не отправляют. На [странице сообщества](https://volna.patternvo.id/community) медианы скорости на прозе появляются после трёх одобренных отчётов для одной конфигурации при стабильных условиях. Один Mac может дать несколько отчётов.
 
-Флаг `--open` откроет HTML-отчёт с графиками. Результаты сохраняются в `~/Library/Application Support/Volna/macbench/reports`. Если токены разошлись, бенчмарк не засчитает ускорение и не отправит результат для этой модели.
-
-[Скачать бенчмарк отдельно](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.1/Volna-Mac-Benchmark-v1.0.1.zip) · [Какие данные отправляются](../macbench/README.md#automatic-submission-and-local-reports) · [Сообщить об ошибке](https://github.com/PatternVoid/Volna-AI/issues)
+[Скачать бенчмарк отдельно](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.2/Volna-Mac-Benchmark-v1.0.2.zip) · [Какие данные отправляются](../macbench/README.md#automatic-submission-and-local-reports) · [Сообщить об ошибке](https://github.com/PatternVoid/Volna-AI/issues)
 
 <a id="workloads"></a>
 
 ## Шесть типов заданий на русском языке
 
-[Отчёты на сайте Volna](https://volna.patternvo.id/#reports) · [Сводная таблица CSV](../benchmarks/workloads/summary.csv) · [Замеры по парам](../benchmarks/workloads/pairs.csv)
+[Отчёты на сайте Volna](https://volna.patternvo.id/mac#reports) · [Сводная таблица CSV](../benchmarks/workloads/summary.csv) · [Замеры по парам](../benchmarks/workloads/pairs.csv)
 
 В отдельном прогоне на M4 Max **все 156 русскоязычных пар совпали токен в токен**. На исходных весах LFM3-1.7B режим Flow выдал **309,8 токена в секунду** на прозе. Wide80 подготовил пакет из четырёх или пяти вызовов в среднем за **147,7 мс**. На обоих вариантах весов LFM3-1.7B прошла все четыре проверки вызовов функций. **У VL и Omni результат составил 0/4 на каждом варианте весов**. При каждом сравнении оба режима дали одинаковый результат, который не прошёл проверку.
 
@@ -240,7 +237,7 @@ bash Benchmark.command --standard --variant original --open --local
 
 ### Как повторить расширенный тест
 
-Из корня проекта на Mac с чипом Apple запустите обе команды. Выберите имена двух новых каталогов. При первом запуске Volna загрузит недостающие веса и соберёт движок. **Matrix.command сохраняет замеры локально без отправки на сервер.** В исходных файлах прогона могут оставаться сгенерированные ответы. В экспортированные CSV их текст не попадает.
+Чтобы отдельно повторить второй этап стандартного бенчмарка и получить CSV, запустите обе команды из корня проекта на Mac с чипом Apple. Выберите имена двух новых каталогов. При первом запуске Volna загрузит недостающие веса и соберёт движок. **Matrix.command сохраняет замеры локально без отправки на сервер.** В исходных файлах прогона могут оставаться сгенерированные ответы. В экспортированные CSV их текст не попадает.
 
 ```bash
 /bin/bash Matrix.command --variant both --output my-run
@@ -291,4 +288,4 @@ sudo apt install build-essential cmake python3 curl tar libdigest-sha-perl ca-ce
 /bin/bash Ubuntu.command --cpu --original --ask "Объясни двоичный поиск."
 ```
 
-[Сравнить результаты на сайте](https://volna.patternvo.id/#cpu) · [Параметры запуска и данные по раундам](../benchmarks/xeon/README.md)
+[Сравнить результаты на сайте](https://volna.patternvo.id/linux) · [Параметры запуска и данные по раундам](../benchmarks/xeon/README.md)

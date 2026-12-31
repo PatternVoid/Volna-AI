@@ -1,6 +1,6 @@
 # Six workloads on Apple M4 Max
 
-[Volna AI](../../README.md) · [Live reports](https://volna.patternvo.id/#reports) · [Summary CSV](summary.csv) · [Paired measurements](pairs.csv)
+[Volna AI](../../README.md) · [Live reports](https://volna.patternvo.id/mac#reports) · [Summary CSV](summary.csv) · [Paired measurements](pairs.csv)
 
 **All 156 English pairs matched token for token.** The stock LFM3-1.7B generated English prose at **344.4 tok/s** with Flow and prepared four or five tool calls in **138.3 ms** on average with Wide80. That model passed all four tool checks on both weight sets. **VL and Omni passed 0/4 each on both weight sets**, even when the generated tokens matched their baselines.
 

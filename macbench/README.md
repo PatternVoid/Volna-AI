@@ -1,24 +1,53 @@
 # Volna Mac Benchmark
 
-Compare LFM3-1.7B, LFM3-VL-2B and LFM3-Omni-2B on the same Russian and English writing tasks. Each model runs with original weights and, when selected, modified Heretic weights. This suite measures text generation. Image and audio processing are outside the timing window. See speed, time to first token, exact token agreement, temperatures and GPU energy in the report on your Mac. [Explore the M4 Max results online](https://volna.patternvo.id/#standard).
+Compare **Original → Volna** on the same Mac, prompts and weights. Version **1.0.2** measures English and Russian prose, math, Python, tables, JSON and tool calls on LFM3-1.7B, LFM3-VL-2B and LFM3-Omni-2B. All three models receive text only. [Media tests](https://volna.patternvo.id/mac#media) run separately.
+
+[Download the Mac benchmark](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.2/Volna-Mac-Benchmark-v1.0.2.zip) · [M4 Max reference](https://volna.patternvo.id/mac#reports) · [Community medians](https://volna.patternvo.id/community) · [Linux CPU tests](https://volna.patternvo.id/linux)
 
 ## Help test more Apple chips
 
-We have detailed measurements from one M4 Max. We need results across M1 through M5, from fanless MacBook Air to Mac mini and Macs with Pro, Max and Ultra chips. Slower runs help identify when a different default would work better. Use the standard command below for a direct comparison. No account or manual upload is required.
+Our reference machine is a single M4 Max. We need measurements from every Apple silicon chip, especially fanless MacBook Air and Mac mini. A slowdown helps us identify where to change the defaults. Plug in your Mac, turn off Low Power Mode and close GPU-heavy apps for comparable results.
 
 ## Run from the project folder
 
-**The benchmark automatically sends a validated summary for each completed model and weight combination to [Volna](https://volna.patternvo.id/).** The operator receives each new summary and its receipt ID in a private Telegram chat for review. To keep all results on this Mac, use `bash Benchmark.command --local`. Full reports, prompts, generated text and per-answer traces stay local in every mode.
+Use an Apple silicon Mac with macOS 13.3+, at least 8 GiB of unified memory, native Python 3.9+ and Apple Command Line Tools (`xcode-select --install`). First launch verifies the downloads and builds locally. Allow about 3.8 GB for all three stock models and drafts (1.3 GB for text alone), plus build files. The installer uses CMake 3.24+ or downloads a pinned copy. Verified files live in `~/Library/Application Support/Volna`.
+
+> [!IMPORTANT]
+> **Benchmark.command automatically sends one validated summary per model and weight set to Volna.** The operator receives each new summary and receipt ID in a private Telegram chat for review. Prompts, replies and raw measurements stay local. Use `bash Benchmark.command --local --open` to skip submission. [See what gets sent](#automatic-submission-and-local-reports).
+
+Double-click `Benchmark.command` to run Standard on all three models, including any Heretic weights already installed. Use this command to test only stock weights.
 
 ```bash
 /bin/bash Benchmark.command --standard --variant original --open
 ```
 
-Double-clicking `Benchmark.command` also starts the standard test and opens the local HTML report. There is no confirmation prompt. The standard test runs twelve prompts twice per mode and weight set, reversing both the order of modes and prompts. Use standard for comparisons between machines. For a shorter run use `bash Benchmark.command --quick` to run four prompts per mode once. Quick and standard results are kept separate.
+### What Standard runs
 
-**Requirements** include an Apple silicon Mac with macOS 13.3 or newer, 8 GiB or more of unified memory, native Python 3.9+ and Apple Command Line Tools. Run `xcode-select --install` if they are missing. The installer uses CMake 3.24+ or downloads a pinned copy for the build. First use downloads about 3.8 GB of model and draft weights for all three originals (about 1.3 GB for text alone), plus build sources and about 56 MB if CMake is missing, verifies the files and builds locally. Allow extra disk space for compilation. No administrator access, Python packages, model account or separate GPU is required for the benchmark itself. The project caches verified files in `~/Library/Application Support/Volna`. Keep the Mac plugged in, turn off Low Power Mode and close heavy GPU jobs for the most comparable results.
+1. **72 timed prose replies.** Each of three modes runs six English and six Russian prompts twice. The second round reverses both mode and prompt order. This is the original two-round test.
+2. **104 more timed replies.** The same [suite as Matrix.command](https://github.com/PatternVoid/Volna-AI/blob/main/benchmarks/workloads/README.md) runs 52 pairs. Each pair compares Original with one accelerated mode on the same prompt. Each language gets six prose pairs and four pairs each for math, Python, tables, JSON and tool calls. Each of two tool requests runs twice. This stage reuses the prose prompts in a different order and times them separately.
 
-Hardware testing so far covers an M4 Max. Other M-series Macs, including Mac mini, can run the same protocol. Compatibility, sensor access, token agreement and speed need verification on each device. The launcher tries native arm64 Python even when started from a translated shell.
+| Run | Timed replies per model and weight set | All three stock models | All three with both weight sets |
+|:---|---:|---:|---:|
+| Standard (default) | 176 | 528 | 1,056 |
+| `--standard --prose-only` | 72 | 216 | 432 |
+| `--quick` | 12 | 36 | 72 |
+
+Use `bash Benchmark.command --standard --prose-only --variant original --open` to repeat the earlier stock test. Quick runs four prose prompts once per mode. Neither option runs the extra pairs. The standalone `Matrix.command` and `Tools.command` tests always keep results local.
+
+### Read the gains by task
+
+Select **Six workloads** in the overview or **Compare six workloads** in a model report. Under **Speed by workload**, use the English or Russian table. Each arrow shows Original → Volna on one weight set.
+
+| Column | What to look for |
+|:---|:---|
+| Decode and Ratio | Higher tok/s means faster generation after the first token. Below 1× means Original was faster. A single mismatch hides the ratio for the row. |
+| To stop | Lower is better. Mean milliseconds include processing the prompt and preparing the answer in a running engine. Loading weights, grading and executing tools are outside the timer. |
+| Exact | Pairs with identical input and output tokens and stop reasons. Both answers can still be wrong. |
+| Passed | Volna replies that passed the task check. Prose is ungraded. Failed checks still contribute to the timings. |
+| EOS | Volna replies that ended naturally. The remaining replies reached 320 tokens for calls or 192 for other tasks. |
+| Peak and Thermal | Highest available GPU temperature sampled for Volna and worst macOS thermal state across both modes. Missing measurements appear as dashes. |
+
+The [checks](https://github.com/PatternVoid/Volna-AI/blob/main/benchmarks/workloads/README.md#what-the-checks-measure) cover Python syntax, expected numbers in math and the requested values and structure in tables and JSON. Tool checks cover two repeated schemas and verify the ordered calls and arguments. The benchmark never executes generated code or functions. These small checks cannot establish general model accuracy or predict the speed of an entire agent.
 
 ## Choosing models and weights
 
@@ -32,11 +61,11 @@ bash Benchmark.command --model text --heretic
 
 `--model` accepts `all` (default), `text`, `vl` or `omni`. The default `--variant auto` includes each original and its local Heretic counterpart when present. Choose `original`, `heretic` or `both` to require a particular set. Use `--heretic` as a shortcut for `--variant heretic`. An explicit request for Heretic or both weight sets installs any missing variants in the Volna cache. Volna verifies a 17–20 MB change package from the release, builds a separate GGUF locally and checks SHA-256. Keep about 1.05 GB free per modified model. For existing verified `text.gguf`, `vl.gguf` and `omni.gguf` files, use a directory specified by `--weights` or `models/heretic` in the checkout. These custom locations require the files in advance. Model files are never uploaded. A failed model is reported separately. Excessive thermal pressure stops the remaining queue.
 
-The client runs one model at a time. A full six-way comparison generates 432 replies in standard mode or 72 in quick mode. The overview links to per-model reports with temperature charts. A cold start can include a second engine build for DSpark.
+The client tests one model and weight set at a time. Omni may require a separate engine build for DSpark.
 
 ## Automatic submission and local reports
 
-Each valid model and weight combination sends its summary over HTTPS after the measurements finish. The client never scans previous reports for upload. The legacy `--share` flag still works. For a local run with the report open and no submission, use the following command.
+The client sends each summary over HTTPS after measuring that model and weight set. It never scans previous reports for upload. The legacy `--share` flag still works. For a local run with the report open and no submission, use the following command.
 
 ```bash
 bash Benchmark.command --local --open
@@ -55,23 +84,34 @@ Each run creates a folder under `~/Library/Application Support/Volna/macbench/re
 | File | Contents |
 |---|---|
 | `report.html` | Standalone charts, comparison and warnings |
-| `details.json` | Local measurements by case, token comparison hashes, fan readings and Metal evidence |
+| `details.json` | Summary, prose measurements, token comparison hashes, fan readings and Metal evidence |
+| `matrix/` | Local measurements for all 52 pairs. These files can contain generated text. |
 | `share.json` | Summary for submission, created only for results passing the submission checks |
 
-The upload includes the chip, Mac family, GPU core count if available, RAM, macOS major version, power mode, test version, model, weight variant and aggregate performance, thermal and agreement statistics. No generated text, prompts, usernames, file paths, serial numbers, raw traces, per-case hashes or persistent device IDs are uploaded. The network endpoint sees a source address when delivering and rate-limiting requests. The database retains the submitted summary, its content hash and aggregate write counts. It stores no IP addresses.
+A full run uses `volna-mac-v3`. The **same summary** contains both stages.
 
-New summaries enter a review queue. Only approved results can affect aggregate comparisons. Identical summaries are counted once. Rejected summaries are removed from the queue and their hashes can block repeats for up to seven days. Individual reports have no public read endpoint. The collector validates structure and consistency. Community measurements remain self-reported.
+- Mac family, chip, RAM, GPU core count when available, macOS major version, power settings, model, weights and test protocol.
+- Per prose mode, token counts and agreement, decode rates overall and by language, first-token and total times, temperature, thermal state, GPU power and energy metrics where available.
+- Per workload and language, both decode rates and mean times to stop, pair and match counts, Volna task passes and natural stops, peak Volna GPU temperature and maximum thermal state across both modes.
+
+**If the initial prose test fails validation**, including a token mismatch, Volna skips the second stage and sends nothing for that combination. A mismatch in the second stage is included in the counts and hides only that row’s ratio. If the second stage fails to complete, Volna can still submit the validated prose results. Prose-only summaries use `volna-mac-v1` for stock LFM3-1.7B and `volna-mac-v2` for the other combinations.
+
+The upload excludes prompts, generated text, usernames, paths, serial numbers, raw traces, per-case hashes and persistent device IDs. The endpoint sees a source address for delivery and rate limiting. The database stores the summary, its hash and aggregate write counts without IP addresses. Individual reports have no public read endpoint. Duplicate summaries count once. Hashes of rejected reports can block retries for up to seven days.
+
+[Community comparisons](https://volna.patternvo.id/community) show **prose medians from at least three approved reports** under stable conditions. A single Mac can contribute several runs. Groups match Mac family, chip, GPU cores, RAM, macOS major version, model, weights, suite and baseline output token count. Quick and Standard stay separate. Eligible runs use AC power, Low Power Mode off and nominal thermal state. The workload breakdown requires at least three comparable extended reports with nominal thermal readings across all twelve rows. These results are self-reported.
 
 ## Why the extra modes?
 
-Volna chooses Flow for text with LFM3-1.7B and VL, and Spark for text with Omni. The benchmark adds one intermediate step on each model. Compare Fast with Flow to measure the additional Metal verifier and parallel matrix work. Compare Fusion with Spark to see how reusing predictions and scheduling GPU operations affect Omni. You can leave mode selection to Volna.
+**Original** (`greedy` in JSON) generates one token at a time with the selected target weights. Stock and Heretic refer to the weights. All ratios use the matching Original baseline.
+
+- On LFM3-1.7B and VL, **Fast** and **Flow** use DFlash2 with an eight-position tree. Comparing the two isolates Flow’s extra Metal verifier and parallel matrix work.
+- On Omni, **Fusion** and **Spark** use [DSpark](https://huggingface.co/Soulfate24/LFM3-Omni-2B-DSpark-Paretrix-GGUF). Spark reuses predictions and changes GPU scheduling. Both modes recheck close decisions using the accepted prefix. The timings include these checks.
+- The paired tasks use **Flow** on text and VL, **Spark** on Omni and **Wide80** for calls on every model. Wide80 proposes repeated fields from the schema and request. The target verifies up to 80 positions at a time.
 
 ## What the numbers mean
 
-- Each comparison uses one local Metal worker build and one target weight set. Original generates one token at a time with the selected weights. The JSON identifier is `greedy`. Stock and Heretic refer to the weights used in every mode. Text and VL compare Fast and Flow with the matching public DFlash2 draft and an eight-position tree. Omni uses the [DSpark draft](https://huggingface.co/Soulfate24/LFM3-Omni-2B-DSpark-Paretrix-GGUF) with Fusion and Spark. Each ratio uses the matching Original baseline. Both Omni text modes now recheck close decisions in a separate context using the accepted prefix. The timing includes that work. Counts and elapsed time are available in the local block data. The public summary format is unchanged.
-- The original 1.7B benchmark preserves `volna-mac-v1`. Additional targets and weight variants use `volna-mac-v2`. Each test uses a 4096-token context, four CPU threads, a 512-token microbatch and a maximum of 192 generated tokens per answer. Standard adds a 15-second pause before each block, with up to five additional pauses for thermal pressure. Each mode loads in its own process, runs warm-ups and exits before the next mode starts.
-- Decode throughput divides all tokens after each first token by their summed decode time. Time to first token and full wall time are averages per answer. Checks cover the exact input and output token IDs, the stop reason, GPU offload and actual tree dispatch. Token disagreement suppresses the speedup claim and prevents sharing. Agreement checks fidelity to the baseline. It cannot establish factual accuracy.
-- GPU energy and performance states use read-only IOReport counters. Power includes the GPU work during the measured block, including prompt processing. It covers the whole GPU. CPU, display and system energy are outside this measurement. The top GPU mode is derived from the available state indices on each device. [Temperature channels](https://github.com/vladkens/macmon/issues/12) vary across chips. Temperature is the median of available valid Tg readings, sampled after warm-up and after each answer. Start and end values average complete rounds. Peak is the highest sample. Fanless models or sleeping sensors may yield missing fields. Missing metrics appear as dashes. No fan or power setting is changed.
-- The server's primary summary includes AC-powered runs with Low Power Mode off and nominal thermal state throughout the samples. A warm Mac or a background job can still affect the result.
+Decode throughput divides the tokens after each first token by their summed decode time. Time to first token and time to stop are averages per answer. The initial prose test checks actual GPU offload and tree use, with a 4,096-token context, four CPU threads and a 512-token microbatch. Each mode runs in its own process with warm-ups. Standard pauses 15 seconds before each prose block and can pause five more times for thermal pressure.
+
+For prose, read-only IOReport counters measure whole-GPU energy and performance states during the timed block, including prompt processing. CPU, display and other system energy are excluded. The top GPU mode comes from the available state indices. [Temperature channels](https://github.com/vladkens/macmon/issues/12) vary by chip. We use the median of available valid Tg readings after warm-up and after each answer. Start and end values average complete rounds. The paired tasks sample before and after each generation. Volna never changes fan or power settings.
 
 Run `bash Benchmark.command --help` for all options. The bundle includes the client and build sources. Weights and the pinned llama.cpp source are fetched separately under their own terms.
