@@ -70,7 +70,7 @@ To run the same suite on an Apple silicon Mac, plug it in, turn off Low Power Mo
 
 ### Rebuild the report pages
 
-Use a new directory for the [Mac](https://volna.patternvo.id/mac), [Linux](https://volna.patternvo.id/linux), [iPhone](https://volna.patternvo.id/iphone) and [community](https://volna.patternvo.id/community) pages. The generator reads published test results and the [external iPhone data](iphone/results.json). The live service fills the community page with moderated aggregates. For a single self-contained report, omit `--site` and supply a new filename ending in `.html`.
+Use a new directory for the [Mac](https://volna.patternvo.id/mac), [Linux](https://volna.patternvo.id/linux), [iPhone](https://volna.patternvo.id/iphone) and [community](https://volna.patternvo.id/community) pages. The generator reads published test results and the [external iPhone data](iphone/results.json). The live service fills the community page with aggregates. For a single self-contained report, omit `--site` and supply a new filename ending in `.html`.
 
 ```bash
 python3 -I -B benchmarks/explorer.py benchmarks/workloads/summary.csv --site reports

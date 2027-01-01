@@ -32,6 +32,6 @@ Across 61 samples, the Android SKIN sensor ranged from 34.4–35.6 °C and the b
 
 ## Delivery check
 
-The iPhone sent its summary directly over HTTPS. The Samsung had no internet connection, so the connected Mac relayed its summary over USB and the phone confirmed the receipt. The server accepted both summaries and both Telegram notifications were confirmed. Delivery happened outside the request timers.
+The iPhone sent its summary directly over HTTPS. The Samsung had no internet connection, so the connected Mac relayed its summary over USB. Both summaries were delivered. Delivery happened outside the request timers.
 
-The [checker](mobile_control.py) recalculates both tables from durations in microseconds. Run `python3 -B benchmarks/platforms/mobile_control.py` from the repository root. With the original local files, append `--compare IPHONE_JSON SAMSUNG_JSON SENSORS_CSV` to check the sanitized projection. Endpoint receipts and notification content are outside the dataset.
+The [checker](mobile_control.py) recalculates both tables from durations in microseconds. Run `python3 -B benchmarks/platforms/mobile_control.py` from the repository root. With the original local files, append `--compare IPHONE_JSON SAMSUNG_JSON SENSORS_CSV` to check the sanitized projection.

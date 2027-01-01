@@ -50,7 +50,7 @@ The signing helper uses the local Keychain through `codesign`. Rebuilding create
 
 After a completed `paired`, `text` or `tools` run on a physical device with the standard eight-position tree, the app submits a summary to `https://volna.patternvo.id`. It includes the device model code, iOS major version, suite and order, task IDs, token counts, timings, thermal levels, token agreement and tool validation. The summary excludes prompts, answers, token IDs, start times, device names and serial numbers. The app skips simulator, smoke, experimental-width, cancelled and failed runs. Inference works offline.
 
-Enable **Только локально** before starting to disable uploads and clear the pending queue. This setting persists. For one launch from a Mac, append `--local` to `python3 -B ios/device.py run`. The app verifies the server receipt and keeps up to eight unconfirmed summaries for manual retries. Use **Повторить отправку** to retry one pending summary when back online. Opening a saved report never triggers a submission. The share icon exports the full local JSON through the system share sheet.
+Enable **Только локально** before starting to disable uploads and clear the pending queue. This setting persists. For one launch from a Mac, append `--local` to `python3 -B ios/device.py run`. The app checks that delivery succeeded and keeps up to eight unconfirmed summaries for manual retries. Use **Повторить отправку** to retry one pending summary when back online. Opening a saved report never triggers a submission. The share icon exports the full local JSON through the system share sheet.
 
 ## Measure on the phone
 

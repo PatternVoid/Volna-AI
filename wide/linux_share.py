@@ -84,10 +84,10 @@ def main(argv=None):
     try:
         key, created = share.upload_linux(data)
     except (OSError, http.client.HTTPException, ValueError):
-        print("No verified receipt. The result stays on disk. Retry with bash Ubuntu.command --send FILE.share.json",
+        print("Delivery was not confirmed. The result stays on disk. Retry with bash Ubuntu.command --send FILE.share.json",
               file=sys.stderr)
         return int(bool(args.send))
-    print("Queued for review" if created else "Already received", key)
+    print("Summary received." if created else "Summary already received.")
     return 0
 
 

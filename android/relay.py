@@ -76,7 +76,7 @@ def relay(current=None):
     # can remove its own pending record after matching the exact digest.
     subprocess.run(adb+["shell","run-as",APP,"sh","-c","'printf %s "+key+" > "+path+"'"],
                    check=True,timeout=10,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-    print("Volna received the Android summary over USB. Reopen Volna Lab to process the receipt.")
+    print("Volna received the Android summary over USB. Reopen Volna Lab to update its queue.")
 
 
 def main():

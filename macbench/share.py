@@ -50,12 +50,12 @@ def _failure(status, raw):
     error = data.get("error") if isinstance(data, dict) else None
     if status == 429:
         if error == "review queue full":
-            return OSError("HTTP 429, review queue full. Wait for space to become available")
+            return OSError("HTTP 429, the service is busy. Try again later")
         if error == "write limit":
             return OSError("HTTP 429, submission quota reached")
         return OSError("HTTP 429, too many requests")
     if status == 403 and error == "fresh upload ticket required":
-        return OSError("HTTP 403, a new upload ticket is required")
+        return OSError("HTTP 403, the upload expired. Send the summary again")
     if status in (408, 425) or 500 <= status <= 599:
         return OSError(f"Receiver temporarily unavailable, HTTP {status}")
     if status in (400, 411, 413, 415, 422):

@@ -13,7 +13,7 @@ Our reference machine is a single M4 Max. We need measurements from every Apple 
 Use an Apple silicon Mac with macOS 13.3+, at least 8 GiB of unified memory, native Python 3.9+ and Apple Command Line Tools (`xcode-select --install`). First launch verifies the downloads and builds locally. Allow about 3.8 GB for all three stock models and drafts (1.3 GB for text alone), plus build files. The installer uses CMake 3.24+ or downloads a pinned copy. Verified files live in `~/Library/Application Support/Volna`.
 
 > [!IMPORTANT]
-> **Benchmark.command automatically sends one validated summary per model and weight set to Volna.** The operator receives each new summary and receipt ID in a private Telegram chat for review. Prompts, replies and raw measurements stay local. Use `bash Benchmark.command --local --open` to skip submission. [See what gets sent](#automatic-submission-and-local-reports).
+> **Benchmark.command shares one summary per model and weight set with Volna by default.** Prompts, replies and raw measurements stay on your Mac. Use `bash Benchmark.command --local --open` to turn sharing off. [See what gets sent](#automatic-submission-and-local-reports).
 
 Double-click `Benchmark.command` to run Standard on all three models, including any Heretic weights already installed. Use this command to test only stock weights.
 
@@ -77,7 +77,7 @@ To submit a specific saved summary after reviewing it, or retry after a network 
 bash Benchmark.command --send "/path/to/share.json"
 ```
 
-The client first sends the SHA-256 digest of the summary to request a single-use ticket. It then sends the summary with that ticket. The ticket expires after 90 seconds. If your network changes during the upload, retry with `--send`.
+If your network changes during the upload, retry with `--send`.
 
 Each run creates a folder under `~/Library/Application Support/Volna/macbench/reports`. For a batch, open the top-level `report.html` for a comparison or a subfolder such as `omni-heretic` for the individual files.
 
@@ -96,7 +96,7 @@ A full run uses `volna-mac-v3`. The **same summary** contains both stages.
 
 **If the initial prose test fails validation**, including a token mismatch, Volna skips the second stage and sends nothing for that combination. A mismatch in the second stage is included in the counts and hides only that row’s ratio. If the second stage fails to complete, Volna can still submit the validated prose results. Prose-only summaries use `volna-mac-v1` for stock LFM3-1.7B and `volna-mac-v2` for the other combinations.
 
-The upload excludes prompts, generated text, usernames, paths, serial numbers, raw traces, per-case hashes and persistent device IDs. The endpoint sees a source address for delivery and rate limiting. The database stores the summary, its hash and aggregate write counts without IP addresses. Individual reports have no public read endpoint. Duplicate summaries count once. Hashes of rejected reports can block retries for up to seven days.
+The upload excludes prompts, generated text, usernames, paths, serial numbers, raw traces, per-case hashes and persistent device IDs. The endpoint sees a source address for delivery and rate limiting. The database stores the summary and its hash without IP addresses. Individual reports are not published. Duplicate summaries count once.
 
 [Community comparisons](https://volna.patternvo.id/community) show **prose medians from at least three approved reports** under stable conditions. A single Mac can contribute several runs. Groups match Mac family, chip, GPU cores, RAM, macOS major version, model, weights, suite and baseline output token count. Quick and Standard stay separate. Eligible runs use AC power, Low Power Mode off and nominal thermal state. The workload breakdown requires at least three comparable extended reports with nominal thermal readings across all twelve rows. These results are self-reported.
 

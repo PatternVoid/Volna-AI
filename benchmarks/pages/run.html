@@ -2,7 +2,7 @@
 <h2>Help us measure more Macs</h2>
 <p><strong>Our reference machine is a single M4 Max.</strong> We need measurements from M1 through M5, including MacBook Air, Mac mini and Macs with Pro, Max or Ultra chips. Even a slowdown helps us tune the defaults. No GitHub account or manual upload is needed.</p>
 <p><a href="https://github.com/PatternVoid/Volna-AI/releases/latest">Download Volna AI</a>, follow the <a href="https://github.com/PatternVoid/Volna-AI#run-on-a-mac">Mac setup steps</a> and open the project folder in Terminal. For comparable results, plug in your Mac, disable Low Power Mode and close other GPU workloads.</p>
-<p><strong>The benchmark automatically sends a validated summary to Volna for each model and weight set.</strong> A private Telegram chat receives the summary and receipt ID for operator review. Add <code>--local</code> to keep results on your Mac.</p>
+<p><strong>The benchmark shares a summary with Volna by default for each model and weight set.</strong> Prompts, replies, paths and serial numbers stay on your Mac. Add <code>--local</code> to turn sharing off.</p>
 <p class="command"><code>/bin/bash Benchmark.command --standard --variant original --open</code></p>
 <p>Use <code>--variant both</code> to include Heretic weights. Each model and weight set gets a separate report. <a href="{{community_link}}">See community results →</a></p>
 <p>Standard measures prose in two rounds. It then compares 52 pairs across prose, math, Python, tables, JSON and tool calls in English and Russian. The summary includes rates, time to stop, temperature, token agreement and task checks for each category and language. Add <code>--prose-only</code> to skip those pairs.</p>

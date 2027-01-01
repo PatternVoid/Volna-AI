@@ -15,10 +15,9 @@ from . import measure, profiles, report, schema, share, workloads
 
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = Path.home()/"Library/Application Support/Volna/macbench"
-NOTICE = ("Volna requests a single-use ticket with the summary hash. It then sends model and weight variant, Mac specifications, "
-          "test settings, performance, token agreement, task check counts, temperature and energy metrics for review at "
+NOTICE = ("Volna sends a summary with the model and weight variant, Mac specifications, "
+          "test settings, performance, token agreement, task check counts, temperature and energy metrics to "
           f"{share.URL}\n"
-          "New measurements also notify the operator via Telegram.\n"
           "Prompts, generated text, file paths, serial numbers and raw traces stay on your Mac.")
 
 
@@ -102,7 +101,7 @@ def send(payload,path):
         print(f"Upload not confirmed ({e}). Local file retained. Retry later with",file=sys.stderr)
         print("bash Benchmark.command --send",shlex.quote(str(path.absolute())),file=sys.stderr)
         return 3
-    print("Queued for review" if created else "Previously received",key)
+    print("Summary received." if created else "Summary already received.")
     return 0
 
 

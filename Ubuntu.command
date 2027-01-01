@@ -58,7 +58,7 @@ while (( $# )); do
             echo "  [--tree8|--tree15|--adaptive] [--linear] [--linear4] [--shortlist] [--head4|--check-head4] [--vnni|--check-vnni]"
             echo "  [--compact] [--diagnostic] [--card] · CPU chat · --tune or --ask 'question' [--code] [--original]"
             echo "The default run tests 8 tasks once and checks Wide80. Use --lab for four rounds."
-            echo "CPU checks and --lab submit verified metrics to https://volna.patternvo.id for review."
+            echo "CPU checks and --lab share verified metrics with https://volna.patternvo.id by default."
             echo "Use --local to skip both upload requests or --send FILE.share.json to retry."
             exit 0 ;;
         *) die "Unknown argument $arg" ;;
@@ -94,7 +94,7 @@ if [[ $backend == cpu && ( $action == check || $action == lab ) && ${#cpu_action
     submit_cpu=1
     if (( local_only == 0 )); then
         echo "Verified CPU benchmarks automatically send processor model, threads, settings, weight variant,"
-        echo "token counts and timings to https://volna.patternvo.id for review and private Telegram notification."
+        echo "token counts and timings to https://volna.patternvo.id."
         echo "No prompts, responses or raw reports. Use --local to disable submission."
     fi
 fi

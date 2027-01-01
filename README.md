@@ -214,7 +214,7 @@ In Liquid AI’s evaluation, LFM3-1.7B led the five models below on IFEval, BFCL
 
 [Liquid AI evaluated these models in BF16 using vLLM](https://arxiv.org/pdf/2612.00514v1#page=25). Higher scores are better. Volna measures local inference speed separately.
 
-**Benchmark sharing across devices.** Current Mac, Linux CPU, Android and iOS benchmark builds automatically submit eligible summaries for review. [What goes to the server, how to turn it off and how to retry](docs/BENCHMARK-SHARING.md).
+**Benchmark sharing across devices.** Current Mac, Linux CPU, Android and iOS benchmark builds share a short summary with Volna by default. [What goes to the server, how to turn it off and how to retry](docs/BENCHMARK-SHARING.md).
 
 ## Benchmark your Mac
 
@@ -223,7 +223,7 @@ In Liquid AI’s evaluation, LFM3-1.7B led the five models below on IFEval, BFCL
 Plug in your Mac, turn off Low Power Mode and close GPU-heavy apps. **Double-click `Benchmark.command`** for all three models and any Heretic weights already installed. To test only stock weights, run the command below. The first run downloads up to 3.8 GB of stock weights.
 
 > [!IMPORTANT]
-> **Volna automatically sends one validated summary per model and weight set** for review. The operator receives it in a private Telegram chat. It covers Mac specs, settings, power, temperatures, speed, timing and counts of matches, passed checks and natural stops by task and language. Prompts, replies, paths, serial numbers and raw reports stay local. Add `--local` to skip submission. [Details and data fields](macbench/README.md#automatic-submission-and-local-reports)
+> **The benchmark shares a summary with Volna by default:** your Mac specs, settings, temperatures, speed and check results. Prompts, replies, paths and serial numbers stay on your Mac. Add `--local` to turn sharing off. [What's included](macbench/README.md#automatic-submission-and-local-reports)
 
 ```bash
 /bin/bash Benchmark.command --standard --variant original --open

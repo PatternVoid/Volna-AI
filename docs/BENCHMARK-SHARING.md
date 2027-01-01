@@ -1,6 +1,6 @@
 # Where benchmark results go
 
-Current development builds save the full report on your device. By default, a completed, eligible benchmark submits a short summary to [Volna](https://volna.patternvo.id) for review. The operator receives a private Telegram notification. **You can disable submission before any run.** Existing installations and release archives retain their original behavior until updated.
+Current development builds save the full report on your device. By default, a completed, eligible benchmark submits a short summary to [Volna](https://volna.patternvo.id). **You can disable submission before any run.** Existing installations and release archives retain their original behavior until updated.
 
 | Platform | Standard sender | Keep this run local | After a network failure |
 |---|---|---|---|
@@ -19,4 +19,4 @@ Only benchmark flows have a sender. Personal chat, user files and prompts, model
 - **Linux CPU** sends a recognized CPU model, thread count, weight variant, tree width, kernel options, task group, number of requests, generated tokens after the first, and pooled engine timings. The sender compares Original with the tree worker or Wide80. Engine time excludes interprocess communication. It skips GPU runs, diagnostics, custom weights, unknown processor labels and failed comparisons.
 - **Mobile** sends a device model code or a generic class, major OS version, backend configuration, suite, order, fixed task IDs, token counts, timings and check flags. It includes OS thermal levels at the beginning and end of each response. The detailed temperature logs recorded by a connected Mac stay local. The single-command test includes just the accelerated times. Mobile uploads require stock model files and the standard eight-position configuration. Emulators, smoke tests, interrupted runs and incomplete suites are excluded. A completed pair with differing tokens is marked as such and receives no speedup claim.
 
-The receiver requires a one-use ticket tied to the summary, validates the fields and throttles writes. A receipt confirms intake or a duplicate. The service cannot independently verify the claimed hardware or measurements. New mobile and CPU reports are kept out of the public Mac aggregate. The current mobile apps are development builds. No application-store release is required to run a locally signed build.
+The server sees your network address during delivery. Results are self-reported. New mobile and CPU reports are kept out of the public Mac aggregate. The current mobile apps are development builds. No application-store release is required to run a locally signed build.
