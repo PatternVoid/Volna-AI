@@ -2,13 +2,15 @@
 
 <div align="center">
 
-**[Download Volna AI](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.2/Volna-AI-v1.0.2.zip)** &nbsp; · &nbsp; [Run on a Mac](#run-on-a-mac) &nbsp; · &nbsp; [Benchmark your Mac](#benchmark-your-mac) &nbsp; · &nbsp; [Mac reports](https://volna.patternvo.id/mac#reports) &nbsp; · &nbsp; [Russian results](docs/README.ru.md) &nbsp; · &nbsp; [MIT](LICENSE)
+**[Download Volna AI](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.2/Volna-AI-v1.0.2.zip)** &nbsp; · &nbsp; [Run on a Mac](#run-on-a-mac) &nbsp; · &nbsp; [Benchmark your Mac](#benchmark-your-mac) &nbsp; · &nbsp; [iPhone](#iphone) &nbsp; · &nbsp; [Android](#android) &nbsp; · &nbsp; [Mac reports](https://volna.patternvo.id/mac#reports) &nbsp; · &nbsp; [Russian results](docs/README.ru.md) &nbsp; · &nbsp; [MIT](LICENSE)
 
 </div>
 
 # Volna AI
 
 Run Liquid AI’s LFM3 models locally on **Apple silicon**. Write text, prepare tool calls for a personal agent, read images or transcribe audio. Volna uses Metal and keeps your prompts and files on your Mac.
+
+**Also runs on phones.** Volna Lab, a benchmark app you build from source, runs the same LFM3-1.7B weights on iPhone and Android. Across two tool schemas, calls decoded **7.07× faster on an iPhone 15 Pro** and **2.51× faster on a Samsung SM-G986B**. English prose ran 1.68× faster on the iPhone. [iPhone results](#iphone) · [Android results](#android)
 
 | Apple M4 Max · stock LFM3-1.7B | What we measured in English |
 |:---|:---|
@@ -280,6 +282,8 @@ The iPhone benchmark is available as source for development signing. It uses abo
 | 5 truck arrival queries | 16.37 | 41.35 | 2.53× | 10563 → 5355 | 1.97× |
 
 All four bilingual tool batches passed before a thermal stop on prose. The prose result comes from a separate run with 45-second rests before each response. An intermittent test used one command at a time with the models in memory. The phone stayed at light thermal pressure over four commands with 30-second pauses. No external tools ran.
+
+Build the APK from source on a Mac and install it on your phone over USB. [Step-by-step Android guide](android/README.md).
 
 [Why the Samsung CPU favored tool calls](docs/ANDROID.md) · [Samsung results and thermal traces](android/measurements/README.md) · [Build the Android benchmark](android/README.md) · [Russian results](docs/README.ru.md#android)
 
