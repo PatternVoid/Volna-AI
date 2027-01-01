@@ -210,8 +210,6 @@ In Liquid AI’s evaluation, LFM3-1.7B led the five models below on IFEval, BFCL
 
 [Liquid AI evaluated these models in BF16 using vLLM](https://arxiv.org/pdf/2612.00514v1#page=25). Higher scores are better. Volna measures local inference speed separately.
 
-**Math on the 1.05 GB model.** In [Liquid AI’s quantization study](https://arxiv.org/pdf/2612.00514v1#page=45), LFM3-1.7B scored **95.0** on MATH-500 with QAD-Q4_0, versus 94.2 with Q4_K_M and 96.6 with BF16. The study used thinking mode on AMD MI325X GPUs. File size excludes the draft model and runtime memory.
-
 **Benchmark sharing across devices.** Current Mac, Linux CPU, Android and iOS benchmark builds automatically submit eligible summaries for review. [What goes to the server, how to turn it off and how to retry](docs/BENCHMARK-SHARING.md).
 
 ## Benchmark your Mac
