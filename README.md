@@ -8,9 +8,11 @@
 
 # Volna AI
 
+**We got Liquid AI’s LFM3-1.7B running up to 9× faster, fully on-device.** It hits **1,974 tok/s on an M4 Max** and **261 tok/s on an iPhone 15 Pro** on repetitive tool calls. Ordinary text runs at **351 tok/s on the Mac (1.6×)** and **63 tok/s on the iPhone (1.7×)**.
+
 Run Liquid AI’s LFM3 models locally on **Apple silicon**. Write text, prepare tool calls for a personal agent, read images or transcribe audio. Volna uses Metal and keeps your prompts and files on your Mac.
 
-**Also runs on phones.** Volna Lab, a benchmark app you build from source, runs the same LFM3-1.7B weights on iPhone and Android. Across two tool schemas, calls decoded **7.07× faster on an iPhone 15 Pro** and **2.51× faster on a Samsung SM-G986B**. English prose ran 1.68× faster on the iPhone. [iPhone results](#iphone) · [Android results](#android)
+**iPhone and Android.** Build the Volna Lab benchmark from source to run the same weights on your phone. Tool calls decoded **2.51× faster on a Samsung SM-G986B**. [iPhone results](#iphone) · [Android results](#android)
 
 | Apple M4 Max · stock LFM3-1.7B | What we measured in English |
 |:---|:---|
