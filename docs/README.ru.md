@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**[Скачать Volna AI](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.2/Volna-AI-v1.0.2.zip)** &nbsp; · &nbsp; [Проверить свой Mac](#benchmark) &nbsp; · &nbsp; [iPhone](#iphone) &nbsp; · &nbsp; [Android](#android) &nbsp; · &nbsp; [Сайт Volna](https://volna.patternvo.id/mac) &nbsp; · &nbsp; [English](../README.md) &nbsp; · &nbsp; [Лицензия MIT](../LICENSE)
+**[Скачать Volna AI](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.3/Volna-AI-v1.0.3.zip)** &nbsp; · &nbsp; [Проверить свой Mac](#benchmark) &nbsp; · &nbsp; [iPhone](#iphone) &nbsp; · &nbsp; [Android](#android) &nbsp; · &nbsp; [Сайт Volna](https://volna.patternvo.id/mac) &nbsp; · &nbsp; [English](../README.md) &nbsp; · &nbsp; [Лицензия MIT](../LICENSE)
 
 </div>
 
@@ -173,7 +173,7 @@ bash Benchmark.command --standard --variant original --open
 
 Отчёты лежат в `~/Library/Application Support/Volna/macbench/reports`. При отдельном запуске `Matrix.command` и `Tools.command` ничего не отправляют. На [странице сообщества](https://volna.patternvo.id/community) медианы скорости на прозе появляются после трёх одобренных отчётов для одной конфигурации при стабильных условиях. Один Mac может дать несколько отчётов.
 
-[Скачать бенчмарк отдельно](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.2/Volna-Mac-Benchmark-v1.0.2.zip) · [Какие данные отправляются](../macbench/README.md#automatic-submission-and-local-reports) · [Сообщить об ошибке](https://github.com/PatternVoid/Volna-AI/issues)
+[Скачать бенчмарк отдельно](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.3/Volna-Mac-Benchmark-v1.0.3.zip) · [Какие данные отправляются](../macbench/README.md#automatic-submission-and-local-reports) · [Сообщить об ошибке](https://github.com/PatternVoid/Volna-AI/issues)
 
 <a id="workloads"></a>
 

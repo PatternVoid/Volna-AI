@@ -2,7 +2,7 @@
 
 <div align="center">
 
-**[Download Volna AI](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.2/Volna-AI-v1.0.2.zip)** &nbsp; · &nbsp; [Run on a Mac](#run-on-a-mac) &nbsp; · &nbsp; [Benchmark your Mac](#benchmark-your-mac) &nbsp; · &nbsp; [iPhone](#iphone) &nbsp; · &nbsp; [Android](#android) &nbsp; · &nbsp; [Mac reports](https://volna.patternvo.id/mac#reports) &nbsp; · &nbsp; [Russian results](docs/README.ru.md) &nbsp; · &nbsp; [MIT](LICENSE)
+**[Download Volna AI](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.3/Volna-AI-v1.0.3.zip)** &nbsp; · &nbsp; [Run on a Mac](#run-on-a-mac) &nbsp; · &nbsp; [Benchmark your Mac](#benchmark-your-mac) &nbsp; · &nbsp; [iPhone](#iphone) &nbsp; · &nbsp; [Android](#android) &nbsp; · &nbsp; [Mac reports](https://volna.patternvo.id/mac#reports) &nbsp; · &nbsp; [Russian results](docs/README.ru.md) &nbsp; · &nbsp; [MIT](LICENSE)
 
 </div>
 
@@ -242,7 +242,7 @@ Plug in your Mac, turn off Low Power Mode and close GPU-heavy apps. **Double-cli
 
 The standalone `Matrix.command` and `Tools.command` tests stay local. [Compare with the M4 Max](https://volna.patternvo.id/mac#reports) or [see community prose medians](https://volna.patternvo.id/community). Each group needs three approved reports under stable conditions with the same configuration. One Mac can contribute multiple runs.
 
-[Mac benchmark guide](https://volna.patternvo.id/mac#run) · [Download the standalone Mac benchmark](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.2/Volna-Mac-Benchmark-v1.0.2.zip) · [Read the instructions](macbench/README.md) · [Prose prompts](experiments/stride/corpus.py) · [Task checks](benchmarks/tasks.py)
+[Mac benchmark guide](https://volna.patternvo.id/mac#run) · [Download the standalone Mac benchmark](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.3/Volna-Mac-Benchmark-v1.0.3.zip) · [Read the instructions](macbench/README.md) · [Prose prompts](experiments/stride/corpus.py) · [Task checks](benchmarks/tasks.py)
 
 <a id="cpu"></a>
 <a id="run-on-ubuntu"></a>

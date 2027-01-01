@@ -1,8 +1,8 @@
 # Volna Mac Benchmark
 
-Compare **Original → Volna** on the same Mac, prompts and weights. Version **1.0.2** measures English and Russian prose, math, Python, tables, JSON and tool calls on LFM3-1.7B, LFM3-VL-2B and LFM3-Omni-2B. All three models receive text only. [Media tests](https://volna.patternvo.id/mac#media) run separately.
+Compare **Original → Volna** on the same Mac, prompts and weights. Version **1.0.3** measures English and Russian prose, math, Python, tables, JSON and tool calls on LFM3-1.7B, LFM3-VL-2B and LFM3-Omni-2B. All three models receive text only. [Media tests](https://volna.patternvo.id/mac#media) run separately.
 
-[Download the Mac benchmark](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.2/Volna-Mac-Benchmark-v1.0.2.zip) · [M4 Max reference](https://volna.patternvo.id/mac#reports) · [Community medians](https://volna.patternvo.id/community) · [Linux CPU tests](https://volna.patternvo.id/linux)
+[Download the Mac benchmark](https://github.com/PatternVoid/Volna-AI/releases/download/v1.0.3/Volna-Mac-Benchmark-v1.0.3.zip) · [M4 Max reference](https://volna.patternvo.id/mac#reports) · [Community medians](https://volna.patternvo.id/community) · [Linux CPU tests](https://volna.patternvo.id/linux)
 
 ## Help test more Apple chips
 
