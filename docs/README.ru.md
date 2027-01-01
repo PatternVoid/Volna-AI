@@ -346,6 +346,10 @@ sudo apt install build-essential cmake python3 curl tar libdigest-sha-perl ca-ce
 
 [Как ускорили подготовку команд на Samsung](ANDROID.md) · [Все результаты и график нагрева](../android/measurements/README.md) · [Сборка и установка](../android/README.md)
 
+## Что сделала Liquid AI и чего мы не сравнивали
+
+Liquid AI обучила LFM3 и черновые модели DFlash2. У неё есть собственный движок [lfm3-metal](https://github.com/Liquid4All/lfm3-metal), для которого она заявляет [1353 ток/с на M5 Max](https://www.liquid.ai/blog/lfm3-dflash2) против 400 без черновика. Там другой чип, другие запросы, сэмплирование и дерево на 15 позиций. Прямого сравнения Volna с lfm3-metal мы не проводили. Volna работает на доработанной llama.cpp, и все ускорения здесь считаются относительно Original в той же сборке.
+
 ## Внешние тесты Liquid AI и Private Mind
 
 У других разработчиков отличаются модели устройств, запросы, движки и настройки генерации. Сопоставлять ускорение можно внутри одной строки.

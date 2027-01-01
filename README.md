@@ -178,6 +178,8 @@ On three images, stock VL decoded at **470.2 tok/s** with an eight-position tree
 2. **Keep the target in control.** The engine commits the accepted prefix. For close decisions it rechecks the prediction against the accepted context. The benchmark compares token IDs and stop conditions against Original.
 3. **Reduce GPU work.** Flow combines paired quantized matrix loads, a native Metal verifier and concurrent feature projection. Spark adapts the tree for Omni. The shipped benchmark uses the same profile for every run of a given mode.
 
+**What comes from Liquid AI, and what we have not compared.** Liquid AI trained LFM3 and the DFlash2 draft models. It also publishes its own engine, [lfm3-metal](https://github.com/Liquid4All/lfm3-metal), and reports [1,353 tok/s on an M5 Max](https://www.liquid.ai/blog/lfm3-dflash2), up from 400 without a draft. That test uses a newer chip, different prompts, sampling and a 15-position tree. We have no head-to-head result against lfm3-metal. Volna builds on a patched llama.cpp, and every Volna ratio on this page is against Original in the same build.
+
 Explore the [tree implementation](wide/tree.h), [Metal kernels](metal), [mode settings](wide/draft_profile.py) and [verification code](macbench/measure.py).
 
 ## Turn on Heretic
